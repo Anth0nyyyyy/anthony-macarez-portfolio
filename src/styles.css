@@ -61,17 +61,8 @@ img { display: block; max-width: 100%; }
 .has-cur .btn { transition: background-color .15s, border-color .15s, translate .8s var(--spring); }
 .has-cur, .has-cur * { cursor: none !important; }
 
-.world__frame, .client { position: relative; --sx: -999px; --sy: -999px; }
-.world__frame::before, .world__frame::after, .client::after { content: ''; position: absolute; pointer-events: none; opacity: 0; transition: opacity .5s; }
-/* reflet dans la carte */
-.world__frame::before { inset: 0; z-index: 2; background: radial-gradient(200px circle at var(--sx) var(--sy), rgba(var(--accent-rgb), .09), transparent 70%); }
-/* bord qui s'allume : un dégradé masqué pour ne garder que le liseré de 1px */
-.world__frame::after {
-  inset: 0; z-index: 3; padding: 1px;
-  background: radial-gradient(180px circle at var(--sx) var(--sy), rgba(var(--accent-rgb), .85), transparent 75%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-}
+.client { position: relative; --sx: -999px; --sy: -999px; }
+.client::after { content: ''; position: absolute; pointer-events: none; opacity: 0; transition: opacity .5s; }
 /* projets : la ligne du haut s'allume et un reflet très léger suit la souris */
 .client::after {
   inset: -1px 0 0; z-index: -1;
@@ -79,8 +70,8 @@ img { display: block; max-width: 100%; }
     radial-gradient(220px circle at var(--sx) 0, rgba(var(--accent-rgb), .85), transparent 75%) top / 100% 1px no-repeat,
     radial-gradient(280px circle at var(--sx) var(--sy), rgba(var(--accent-rgb), .06), transparent 72%);
 }
-.world__frame.is-lit::before, .world__frame.is-lit::after, .client.is-lit::after { opacity: 1; }
-@media (hover: none) { .world__frame::before, .world__frame::after, .client::after { display: none; } }
+.client.is-lit::after { opacity: 1; }
+@media (hover: none) { .client::after { display: none; } }
 
 /* PETITS ÉLÉMENTS DES ANIMATIONS */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -105,18 +96,6 @@ img { display: block; max-width: 100%; }
 .burger.is-open i:nth-child(2) { scale: 0 1; }
 .burger.is-open i:nth-child(3) { translate: 0 -7px; rotate: -45deg; }
 @media (prefers-reduced-motion: reduce) { .burger i, .burger.is-open i { transition: none; } }
-
-/* Bouton « Rejouer » des scènes Univers : visible au survol de la scène, ou au clavier */
-.world__replay {
-  position: absolute; top: 10px; right: 10px; z-index: 4; display: inline-flex; align-items: center; gap: 6px;
-  min-height: 32px; padding: 0 10px; border: 1px solid var(--line-2); background: rgba(0, 0, 0, .72); color: var(--text);
-  font-size: 12.5px; font-weight: 600; cursor: pointer; opacity: 0; translate: 0 -4px; transition: opacity .25s, translate .5s var(--spring), border-color .2s;
-}
-.world__frame:hover .world__replay, .world__replay:focus-visible { opacity: 1; translate: 0 0; }
-.world__replay:hover { border-color: var(--accent); }
-.world__replay:hover .icon { rotate: -200deg; }
-.world__replay .icon { transition: rotate .7s var(--spring); }
-@media (hover: none) { .world__replay { opacity: .85; translate: 0 0; } }
 
 /* Ouverture (Intro) */
 .intro { position: fixed; inset: 0; z-index: 1000; cursor: pointer; }
@@ -199,60 +178,6 @@ img { display: block; max-width: 100%; }
 .work p + p { margin-top: 10px; }
 .work .work__pitch { color: var(--text); font-weight: 500; }
 
-/* UNIVERS : code, terrain, manette */
-.worlds { padding-top: 136px; }
-.worlds__title { padding-bottom: 28px; text-align: center; font: 800 clamp(40px, 5vw, 64px)/.9 var(--display); text-transform: uppercase; }
-.worlds__top { display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); column-gap: clamp(40px, 6vw, 88px); }
-.worlds__stem { background: var(--line-2); }
-.world { display: flex; flex-direction: column; }
-.world__frame { overflow: hidden; border: 1px solid var(--line-2); background: var(--surface); }
-.world figcaption { margin-top: 18px; max-width: 46ch; font-size: 15.5px; color: var(--muted); }
-.world__lead { color: var(--text); font-weight: 500; }
-.world__facts { display: grid; gap: 10px; margin-top: 16px; }
-.world__facts li { position: relative; padding-left: 20px; line-height: 1.5; }
-.world__facts li::before { content: ''; position: absolute; left: 0; top: .75em; width: 10px; height: 1px; background: var(--accent); }
-.world--game figcaption { max-width: none; width: 100%; }
-.world--game .world__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); text-align: left; }
-.world__name { font: 800 clamp(52px, 6.4vw, 92px)/.84 var(--display); text-transform: uppercase; }
-.world--code { padding-top: 88px; }
-.world--code .world__frame { aspect-ratio: 3 / 2; }
-.world--code .world__name { margin-top: auto; padding-top: 48px; align-self: flex-end; }
-.world--terrain figcaption { width: min(100%, 430px); align-self: flex-end; }
-.world--terrain .world__frame { aspect-ratio: 216 / 144; }
-.world--terrain .world__name { margin-top: auto; padding-top: 48px; align-self: flex-start; }
-.worlds__bottom { position: relative; padding: 40px 0 120px; }
-.worlds__arms { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.worlds__arms path { fill: none; stroke: var(--line-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.worlds__node { position: absolute; top: 0; left: 50%; width: 13px; height: 13px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 7px var(--black); translate: -50% -50%; }
-.world--game { position: relative; width: min(820px, 66%); margin-inline: auto; text-align: center; }
-.world--game .world__name { position: relative; align-self: center; margin-bottom: 28px; padding: 6px 24px 0; background: var(--black); }
-.world--game figcaption { align-self: center; }
-
-/* Terminal (cadre Code) */
-.term { display: flex; flex-direction: column; height: 100%; color: #d6d0c8; font: 400 clamp(13px, 1.25vw, 16px)/1.9 var(--mono); }
-.term__bar { padding: 10px 18px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; }
-.term__body { display: grid; gap: 2px; align-content: safe center; flex: 1; min-height: 0; padding: 20px 28px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; cursor: text; }
-.term__intro { display: grid; gap: 2px; }
-.term__prompt { color: var(--accent); }
-.term__step { display: flex; justify-content: space-between; gap: 12px; padding-left: 1.4em; color: #aaa298; }
-.term__ok { color: var(--text); }
-.term__done { margin-top: 8px; color: var(--text); font-weight: 600; }
-.term__hint, .term__dim { color: var(--muted); }
-/* Commandes tapées et réponses */
-.term__entry { margin-top: 6px; line-height: 1.6; }
-.term__out { display: grid; gap: 1px; padding-left: 1.4em; color: #aaa298; overflow-wrap: anywhere; }
-.term__out b { color: var(--text); font-weight: 600; }
-.term__out a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
-.term__out a:hover { color: var(--accent); }
-.term__row { display: grid; grid-template-columns: 9ch minmax(0, 1fr); gap: 12px; }
-.term__win { color: var(--text); }
-/* Ligne de saisie : le vrai champ est invisible par-dessus, on affiche le texte et un curseur bloc */
-.term__input { position: relative; display: flex; gap: .6em; margin-top: 6px; color: var(--text); }
-.term__typed { min-width: 0; white-space: pre; overflow: hidden; }
-.term__input input { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 16px; border: 0; padding: 0; background: none; color: transparent; caret-color: transparent; }
-.term__typed .term__cursor { margin-left: 1px; }
-.term__input:not(.is-focused) .term__cursor { background: none; outline: 1px solid var(--muted); outline-offset: -1px; }
-
 /* Aperçu des projets au survol (ProjectPeek) : la capture suit la souris */
 .peek {
   position: fixed; top: 0; left: 0; z-index: 60; width: clamp(260px, 26vw, 400px); aspect-ratio: 16 / 10;
@@ -263,32 +188,6 @@ img { display: block; max-width: 100%; }
 .peek img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .2s; }
 .peek img.is-active { opacity: 1; }
 [data-shot] { cursor: zoom-in; }
-
-/* Terrain (cadre Terrain) */
-.court { display: block; width: 100%; height: 100%; }
-.court__floor { fill: #6f5530; } /* parquet */
-.court__zone { fill: var(--surface); }
-.court__lines { fill: none; stroke: #f4efe8; stroke-width: .9; }
-.court__dashed { stroke-dasharray: 3 3; }
-.court__goal { stroke: #f4efe8; stroke-width: 1.2; }
-.court__net-mesh { stroke: rgba(244, 239, 232, .35); stroke-width: .35; }
-.court__defense circle { fill: var(--black); stroke: #f4efe8; stroke-width: .8; }
-.court__keeper { fill: #f4efe8; stroke: #000; stroke-width: .8; }
-.court__shot { fill: none; stroke: #f4efe8; stroke-width: 1.1; stroke-linecap: round; stroke-dasharray: 2.4 2; }
-.court__player-ring { fill: #f4efe8; stroke: #000; stroke-width: 1; }
-.court__ball { fill: #f4efe8; stroke: #000; stroke-width: .8; }
-
-/* Route du jeu vidéo (cadre Manette) */
-.road { padding: 32px 34px 30px; text-align: left; }
-.road__steps { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-.road__steps::before { content: ''; position: absolute; top: 6px; left: 0; right: 0; height: 1px; background: var(--line-2); }
-.road__step { position: relative; }
-.road__dot { position: relative; display: block; width: 13px; height: 13px; border: 1.5px solid var(--muted); border-radius: 50%; background: var(--surface); }
-.road__step.is-current .road__dot { border-color: var(--accent); background: var(--accent); }
-.road__when { margin-top: 18px; font-size: 14px; font-weight: 600; color: var(--muted); }
-.road__step.is-current .road__when { color: var(--accent); }
-.road__title { margin-top: 4px; font: 700 26px/.95 var(--display); text-transform: uppercase; }
-.road__detail { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--muted); }
 
 /* PARCOURS ET COMPÉTENCES */
 .cv-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 72px; }
@@ -357,36 +256,6 @@ img { display: block; max-width: 100%; }
   .contact__looking { padding: 28px 0 0; border-left: 0; border-top: 1px solid var(--line-2); }
   .footer { margin-top: 88px; }
 
-  /* UNIVERS sur tablette et téléphone : le Y est masqué, les trois cadres forment une rangée
-     qu'on fait glisser au doigt (scroll-snap). La rangée va jusqu'aux bords de l'écran
-     (marge négative = gouttière du .container) et le cadre suivant dépasse à droite. */
-  .worlds { padding-top: 104px; }
-  .worlds__title { text-align: left; padding-bottom: 28px; }
-  .worlds__stem, .worlds__arms, .worlds__node { display: none; }
-  .worlds__row {
-    display: flex; gap: 16px;
-    margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) 12px;
-    overflow-x: auto; overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
-  }
-  .worlds__top, .worlds__bottom { display: contents; }
-  .worlds .world { flex: 0 0 min(100% - 32px, 340px); width: auto; margin: 0; padding: 0; text-align: left; scroll-snap-align: start; }
-  .worlds .world__name { order: -1; align-self: flex-start; margin: 0 0 12px; padding: 0; font-size: 30px; background: none; }
-  .worlds .world__frame { width: 100%; height: 340px; aspect-ratio: auto; align-self: stretch; }
-  .worlds .world figcaption { width: auto; max-width: none; margin-top: 14px; align-self: stretch; font-size: 15px; }
-  .world--game .world__facts { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-top: 0; border-top: 0; }
-  .term { font-size: 12px; line-height: 1.75; }
-  .term__body { padding: 16px; }
-  .term__step { padding-left: 1em; }
-  .road { padding: 22px 20px; }
-  .road__steps { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .road__steps::before { top: 6px; bottom: 6px; left: 6px; right: auto; width: 1px; height: auto; }
-  .road__step { padding-left: 30px; }
-  .road__dot { position: absolute; left: 0; top: 0; }
-  .motion .road__steps::before { transform-origin: top; animation-name: draw-y; }
-  .road__when { margin-top: 0; line-height: 1; }
-  .road__title { font-size: 22px; }
-  .road__detail { margin-top: 6px; font-size: 14px; }
 }
 @media (max-width: 720px) {
   :root { --gutter: 20px; }
@@ -404,31 +273,18 @@ img { display: block; max-width: 100%; }
    (useReveal lui ajoute .is-in). Les animations des blocs sont en pause tant que .is-in n'est pas là,
    avec fill-mode backwards : l'état de départ ne s'applique que pendant l'attente.
    Tout dépend de .motion (posée par useReveal) et de prefers-reduced-motion: no-preference. */
-.court__shot-reveal { fill: none; stroke: #fff; stroke-width: 4; }
 .contact__title > span { display: block; }
-.term__cursor { display: inline-block; width: .55em; height: 1.05em; margin-left: 6px; vertical-align: -.18em; background: var(--text); }
 .nav__links a { position: relative; }
 .nav__links a::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 8px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; }
 .nav__links a.is-active { color: var(--text); }
 .nav__links a.is-active::after { transform: scaleX(1); }
-.road__dot::after { content: ''; position: absolute; inset: -1.5px; border: 1.5px solid var(--accent); border-radius: 50%; opacity: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   :root { --ease: cubic-bezier(.2, .7, .2, 1); }
 
   @keyframes fade-up { from { opacity: 0; transform: translateY(18px); } }
-  @keyframes appear { from { opacity: 0; } }
   @keyframes line-up { from { opacity: 0; transform: translateY(.3em); clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
   @keyframes draw-x { from { transform: scaleX(0); } }
-  @keyframes draw-y { from { transform: scaleY(0); } }
-  @keyframes pop { from { scale: 0; } 70% { scale: 1.25; } }
-  @keyframes ping { 0% { opacity: .7; transform: scale(1); } 80%, 100% { opacity: 0; transform: scale(2.8); } }
-  @keyframes type { from { width: 0; } }
-  @keyframes blink { 50% { opacity: 0; } }
-  @keyframes draw-path { from { stroke-dashoffset: 1; } }
-  @keyframes net { 35% { transform: scaleY(1.22); } 70% { transform: scaleY(.95); } }
-  @keyframes keeper { from { transform: translateX(-7px); } }
-  @keyframes jump { from { opacity: 0; transform: translate(8px, 10px); } }
 
   /* Survols */
   .nav__links a::after { transition: transform .35s var(--ease); }
@@ -443,8 +299,6 @@ img { display: block; max-width: 100%; }
   .hero__photo:hover img { filter: grayscale(.15) contrast(1.05) brightness(.9); }
   .work h4 { transition: color .25s; }
   .work:hover h4 { color: var(--accent); }
-  .world__frame { transition: border-color .3s; }
-  .world:hover .world__frame { border-color: rgba(238, 232, 224, .55); }
 
   /* Barre de lecture sous la nav (navigateurs qui gèrent animation-timeline) */
   @supports (animation-timeline: scroll()) {
@@ -491,43 +345,10 @@ img { display: block; max-width: 100%; }
   .motion .skills { animation: fade-up .8s .2s var(--ease) backwards paused; }
   .motion .contact__grid { animation: fade-up .8s .1s var(--ease) backwards paused; }
 
-  /* Univers : le Y pousse, puis les cadres s'animent */
-  .motion .world--code, .motion .world--terrain { animation: fade-up .9s var(--ease) backwards paused; }
-  /* le Y suit le défilement (variables posées par useScrollDraw) */
-  .motion .worlds__stem { transform-origin: top; transform: scaleY(var(--y-stem, 0)); }
-  .motion .worlds__arms { clip-path: inset(0 0 calc((1 - var(--y-arms, 0)) * 100%) 0); }
-  .motion .worlds__node { scale: var(--y-node, 0); }
-  .motion .world--game { animation: fade-up .9s .45s var(--ease) backwards paused; }
-
-  /* Terminal : la commande se tape, puis les étapes passent à « ok » une à une */
-  .motion .term__cmd { display: inline-block; width: 20ch; overflow: hidden; white-space: nowrap; vertical-align: bottom; animation: type .8s .6s steps(20) backwards paused; }
-  .motion .term__step { animation: appear .15s backwards paused; animation-delay: calc(1.6s + var(--i) * .7s); }
-  .motion .term__ok { animation: appear .2s backwards paused; animation-delay: calc(2.05s + var(--i) * .7s); }
-  .motion .term__done { animation: appear .2s 3.8s backwards paused; }
-  .motion .term__hint, .motion .term__input { animation: appear .2s 4s backwards paused; }
-  .motion .term__cursor { animation: blink 1.1s 4s steps(1) infinite paused; }
-
-  /* Terrain : l'ailier saute, le gardien ferme le premier poteau, le tir se dessine, filet */
-  .motion .court__defense { animation: appear .8s .2s backwards paused; }
-  .motion .court__player { animation: jump .7s .35s var(--ease) backwards paused; }
-  .motion .court__keeper { animation: keeper .6s .7s var(--ease) backwards paused; }
-  .motion .court__shot-reveal { stroke-dasharray: 1; animation: draw-path .8s 1.1s cubic-bezier(.5, 0, .3, 1) backwards paused; }
-  /* le ballon apparaît dans la main au moment du tir, puis vole (animateMotion dans Court) */
-  .motion .court__ball { animation: appear .1s 1.1s backwards paused; }
-  .motion .court__goal { transform-box: fill-box; transform-origin: center bottom; animation: net .6s 1.9s ease-out paused; }
-
-  /* Route du jeu vidéo : la ligne se trace, les étapes s'allument, l'étape en cours bat doucement */
-  .motion .road__steps::before { transform-origin: left; animation: draw-x 1.4s .7s var(--ease) backwards paused; }
-  .motion .road__dot { animation: pop .45s var(--ease) backwards paused; animation-delay: calc(.8s + var(--i) * .35s); }
-  .motion .road__when, .motion .road__title, .motion .road__detail { animation: fade-up .7s var(--ease) backwards paused; animation-delay: calc(.9s + var(--i) * .35s); }
-  .motion .road__step.is-current .road__dot::after { animation: ping 2.8s 2s ease-out infinite paused; }
-
   /* Hero : profondeur au défilement et photo qui s'incline vers la souris (variables posées par useHeroFx) */
   .hero__word { transform: translate3d(0, calc(var(--scroll, 0px) * .15), 0); opacity: calc(1 - var(--sp, 0) * .9); }
   .hero__photo { transform: translate3d(0, calc(var(--scroll, 0px) * .14), 0) perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
   .hero__left, .hero__right { opacity: calc(1 - var(--sp, 0) * 1.3); }
-  /* « Rejouer » : retire les animations de la scène le temps d'un recalcul (voir replay) */
-  .is-replay *, .is-replay *::before, .is-replay *::after { animation: none !important; }
   /* pendant l'ouverture, le hero attend */
   .intro-hold .hero *, .intro-hold .hero__word { animation-play-state: paused !important; }
 
