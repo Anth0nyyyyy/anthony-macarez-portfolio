@@ -1,9 +1,10 @@
 name: Deploy to GitHub Pages
 
-# Lancement manuel uniquement (onglet Actions → Deploy to GitHub Pages → Run workflow).
-# Repo privé : GitHub Pages exige un compte GitHub Pro, et le site publié reste public.
-# Avant le premier lancement : Settings → Pages → Source : « GitHub Actions ».
+# Chaque push sur main met le site en ligne : https://anth0nyyyyy.github.io/anthony-macarez-portfolio/
+# Relance manuelle possible : onglet Actions → Deploy to GitHub Pages → Run workflow.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
