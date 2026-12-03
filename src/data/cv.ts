@@ -20,10 +20,17 @@ export const cv = {
   title: 'Développeur web et applicatif',
   location: 'Mouscron, Belgique',
   email: 'antho.mcrz@gmail.com',
+  // Permis : affiché seulement sur le CV imprimé.
+  license: 'Permis B',
   github: 'https://github.com/ANTH0NYYYYY',
   linkedin: 'https://www.linkedin.com/in/anthony-macarez-7bb3363b9/',
   // URL d'un site en production à mettre en avant (bouton dans le hero). Vide = pas de bouton.
   liveSite: '', // ex. 'https://www.hcmouscron.be'
+  // Adresse du portfolio : cible du QR code du CV imprimé tant que liveSite est vide.
+  portfolio: 'https://anth0nyyyyy.github.io/anthony-macarez-portfolio/',
+
+  // Ligne de technos sous le titre du CV imprimé ; la dernière est en rouge.
+  tagline: ['HTML', 'CSS', 'JS', 'C#', 'React', 'Angular', 'Mise en prod'],
 
   intro:
     'Je code des sites et des applications qui tournent en production : quatre projets livrés, ' +
@@ -32,7 +39,7 @@ export const cv = {
   // Colonne de droite du hero.
   now: [
     'En stage chez Wappli jusqu’en décembre 2026.',
-    'En bachelier d’informatique à la HELHa, diplôme en 2027.',
+    'En bachelier d’informatique à la HELHa, diplôme en janvier 2027.',
     'En train de développer un jeu sur Roblox.',
     'Toujours en compétition avec le HC Mouscron.',
   ],
@@ -51,13 +58,13 @@ export const cv = {
   worlds: {
     code:
       'Chaque push sur main met le site du HC Mouscron en ligne. J’ai monté ce pipeline de bout en bout, du build à l’hébergement.',
-    terrain: '11 saisons en compétition au HC Mouscron, le club dont je code aussi le site et la caisse.',
+    terrain: 'Ailier droit, 11 saisons en compétition au HC Mouscron, le club dont je code aussi le site et la caisse.',
     game: 'Le jeu vidéo, c’est mon projet au long cours.',
   },
 
   gameRoad: [
     { when: 'Maintenant', title: 'Mon jeu Roblox', detail: 'Je le développe en Luau, dans Roblox Studio.' },
-    { when: 'Juin 2027', title: 'Fin du bachelier', detail: 'Dernière ligne droite à la HELHa.' },
+    { when: 'Janvier 2027', title: 'Fin du bachelier', detail: 'Dernière ligne droite à la HELHa.' },
     { when: 'Ensuite', title: 'Un gros jeu sur Unity', detail: 'En C#, le langage de mon stage chez Wappli.' },
   ] satisfies Step[],
 
@@ -153,12 +160,13 @@ export const cv = {
   ],
 
   languages: [
-    { name: 'Français', level: 'langue maternelle' },
-    { name: 'Anglais', level: 'niveau B2' },
+    // short et bar : libellé court et longueur de la barre sur le CV imprimé.
+    { name: 'Français', level: 'langue maternelle', short: 'natif', bar: 1 },
+    { name: 'Anglais', level: 'niveau B2', short: 'B2', bar: 0.72 },
   ],
 
   interests: [
-    { name: 'Handball', detail: '11 saisons en compétition au HC Mouscron' },
+    { name: 'Handball', detail: 'ailier droit, 11 saisons en compétition au HC Mouscron' },
     { name: 'Jeu vidéo', detail: 'un jeu Roblox en cours (Luau), puis un projet plus ambitieux sur Unity après le bachelier' },
   ],
 };
