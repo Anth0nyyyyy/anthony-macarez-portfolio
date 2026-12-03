@@ -56,12 +56,32 @@ export const cv = {
 
   contactLine: 'Ou juste une question : écris-moi directement, je réponds vite.',
 
-  // Section « Code, terrain, manette ».
+  // Section « Code, terrain, manette » : une phrase d'accroche, puis trois faits.
   worlds: {
-    code:
-      'Chaque push sur main met le site du HC Mouscron en ligne. J’ai monté ce pipeline de bout en bout, du build à l’hébergement.',
-    terrain: 'Ailier droit, 11 saisons en compétition au HC Mouscron, le club dont je code aussi le site et la caisse.',
-    game: 'Le jeu vidéo, c’est mon projet au long cours.',
+    code: {
+      lead: 'Chaque push sur main met le site du HC Mouscron en ligne. J’ai monté ce pipeline de bout en bout, du build à l’hébergement.',
+      facts: [
+        'Installation, build React et TypeScript, déploiement : tout s’enchaîne sans intervention.',
+        'Un build qui casse ne part pas en ligne : le site reste sur la dernière version qui marche.',
+        'Ce portfolio tourne pareil : vérifications puis mise en ligne sur GitHub Pages à chaque push.',
+      ],
+    },
+    terrain: {
+      lead: 'Ailier droit, 11 saisons en compétition au HC Mouscron, le club dont je code aussi le site et la caisse.',
+      facts: [
+        '11 saisons dans le même club : quand je m’engage, c’est sur la durée.',
+        'À l’aile, on touche peu de ballons : il faut être prêt au bon moment et ne pas rater l’occasion.',
+        'Ce que j’en garde au travail : jouer pour l’équipe, écouter les retours, rester calme quand ça presse.',
+      ],
+    },
+    game: {
+      lead: 'Le jeu vidéo, c’est mon projet au long cours. En ce moment, je développe un jeu sur Roblox, en Luau.',
+      facts: [
+        'Un jeu incrémental sur les dinosaures : on les entraîne, on les fait courir, on les capture, et leur enclos rapporte même hors ligne.',
+        'Construit comme une vraie application : le serveur fait foi contre la triche, les sauvegardes sont protégées, la logique est testée.',
+        'Une monétisation honnête : payer peut faire gagner du temps, jamais acheter la victoire.',
+      ],
+    },
   },
 
   gameRoad: [
