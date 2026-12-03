@@ -3,6 +3,8 @@ import { cv } from './data/cv';
 import { Icon } from './Icon';
 import { Worlds } from './scenes/Worlds';
 import { PrintCv } from './PrintCv';
+import { DotGrid } from './DotGrid';
+import { Pointer } from './Pointer';
 import { idx, useActiveSection, useReveal } from './useMotion';
 
 const sections = [
@@ -74,6 +76,8 @@ export default function App() {
   return (
     <>
       <div className="screen">
+        <DotGrid />
+        <Pointer />
         <a className="skip-link" href="#projets">Aller au contenu</a>
 
         <header className="nav">
