@@ -6,7 +6,8 @@ export type Experience = {
   context: string;
   period: string;
   // shot : nom de la capture dans src/assets/projets/ (sans extension) ; voir le README de ce dossier.
-  projects: { name: string; shot?: string; points: string[] }[];
+  // pitch : ce que le projet apporte au client ; points : ce que j'ai fait, avec des chiffres.
+  projects: { name: string; pitch: string; shot?: string; points: string[] }[];
   stack: string[];
 };
 
@@ -77,14 +78,23 @@ export const cv = {
       period: '09/2026 – 12/2026',
       projects: [
         {
-          name: 'Site B2B et particuliers pour un traiteur',
+          name: 'O’buro, groupe Moresto',
+          pitch: 'Le site de commande qui permet au groupe Moresto de développer sa livraison en France et en Belgique.',
           shot: 'traiteur',
-          points: ['Développé sur Odoo le site du client, pour ses ventes aux professionnels (B2B) et aux particuliers.'],
+          points: [
+            'Seul sur le projet : lancé le 29 septembre, en production depuis le 23 novembre, en 8 semaines.',
+            'Développé sur Odoo la boutique, les fiches produits, la commande et le paiement en ligne, avec deux parcours : professionnels (B2B) et particuliers.',
+          ],
         },
         {
-          name: 'Application métier pour une imprimerie',
+          name: 'Clap-online 2.0, Corelap',
+          pitch:
+            'La nouvelle version de l’application d’impression de PDF de Corelap : plus attractive, pour toucher d’autres clients que les établissements scolaires de la région mouscronnoise.',
           shot: 'imprimerie',
-          points: ['Développé une application sur mesure à partir d’un framework existant : gestion des tarifs, historique…'],
+          points: [
+            'Conçu le module de statistiques, la partie la plus poussée de l’application, sur environ 60 commandes par jour.',
+            'Développé la gestion des tarifs et leur historique, avec un système d’indexation qui fait gagner du temps à l’administrateur quand les prix changent.',
+          ],
         },
       ],
       stack: ['C#', 'Entity Framework', 'Odoo', 'HTML', 'CSS', 'JavaScript'],
@@ -97,18 +107,20 @@ export const cv = {
       projects: [
         {
           name: 'Site officiel du club',
+          pitch: 'La vitrine du HC Mouscron, qui donne aussi une vraie place à ses sponsors.',
           shot: 'site-club',
           points: [
             'Conçu et développé le site de A à Z en React et TypeScript : architecture en composants, responsive mobile-first.',
-            'Conçu le pipeline CI/CD (build, déploiement automatique) et mis en place l’hébergement.',
+            'Monté le pipeline CI/CD et l’hébergement : chaque push sur main met le site en ligne, sans intervention.',
           ],
         },
         {
           name: 'Application de gestion de caisse',
+          pitch: 'La caisse des afterworks et des événements du club.',
           shot: 'caisse',
           points: [
-            'Développé les modules ventes, stocks et comptes utilisateurs des événements du club.',
-            'Interface utilisable sans formation par des bénévoles, en plein rush au comptoir.',
+            'Développé les modules ventes, stocks et comptes utilisateurs.',
+            'Interface utilisable sans formation par les bénévoles, en plein rush au comptoir.',
           ],
         },
       ],

@@ -80,10 +80,7 @@ export default function App() {
   useScrollDraw();
   const [cheat, setCheat] = useState(0);
   const [tlFilter, setTlFilter] = useState<Filter>('all');
-  useKonami(() => {
-    window.dispatchEvent(new Event('dots:burst'));
-    setCheat(Date.now());
-  });
+  useKonami(() => setCheat(Date.now()));
   useEffect(() => {
     if (!cheat) return;
     const t = window.setTimeout(() => setCheat(0), 3200);
@@ -213,6 +210,7 @@ export default function App() {
                     <li key={p.name} className="work" style={idx(i)} data-shot={shotUrl(p.shot) ? p.shot : undefined}>
                       <h4>{p.name}</h4>
                       <div>
+                        <p className="work__pitch">{p.pitch}</p>
                         {p.points.map((pt) => (
                           <p key={pt}>{pt}</p>
                         ))}
