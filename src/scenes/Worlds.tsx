@@ -6,6 +6,20 @@ import { Icon } from '../Icon';
 import { Split } from '../Split';
 import { replay } from '../useFun';
 
+// Légende d'un cadre : la phrase d'accroche, puis les faits en liste.
+function Caption({ lead, facts }: { lead: string; facts: string[] }) {
+  return (
+    <figcaption>
+      <p className="world__lead">{lead}</p>
+      <ul className="world__facts">
+        {facts.map((f) => (
+          <li key={f}>{f}</li>
+        ))}
+      </ul>
+    </figcaption>
+  );
+}
+
 // Bouton « Rejouer » : relance l'animation de la scène qui le contient.
 function Replay({ what }: { what: string }) {
   return (
@@ -33,7 +47,7 @@ export function Worlds() {
               <Terminal />
               <Replay what="terminal" />
             </div>
-            <figcaption>{cv.worlds.code}</figcaption>
+            <Caption {...cv.worlds.code} />
             <h3 className="world__name">Code</h3>
           </figure>
   
@@ -44,7 +58,7 @@ export function Worlds() {
               <Court photo="./photo.jpg" name={fullName} />
               <Replay what="tir au but" />
             </div>
-            <figcaption>{cv.worlds.terrain}</figcaption>
+            <Caption {...cv.worlds.terrain} />
             <h3 className="world__name">Terrain</h3>
           </figure>
         </div>
@@ -71,7 +85,7 @@ export function Worlds() {
               </ol>
               <Replay what="route du jeu" />
             </div>
-            <figcaption>{cv.worlds.game}</figcaption>
+            <Caption {...cv.worlds.game} />
           </figure>
         </div>
       </div>
