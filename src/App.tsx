@@ -5,6 +5,7 @@ import { Worlds } from './scenes/Worlds';
 import { PrintCv } from './PrintCv';
 import { DotGrid } from './DotGrid';
 import { Pointer } from './Pointer';
+import { ProjectPeek, shotUrl } from './ProjectPeek';
 import { Intro } from './Intro';
 import { Split } from './Split';
 import { Throwable } from './Throwable';
@@ -100,6 +101,7 @@ export default function App() {
       <div className="screen">
         <DotGrid />
         <Pointer />
+        <ProjectPeek />
         <a className="skip-link" href="#projets">Aller au contenu</a>
 
         <header className="nav">
@@ -208,7 +210,7 @@ export default function App() {
                 </div>
                 <ul className="client__works">
                   {xp.projects.map((p, i) => (
-                    <li key={p.name} className="work" style={idx(i)}>
+                    <li key={p.name} className="work" style={idx(i)} data-shot={shotUrl(p.shot) ? p.shot : undefined}>
                       <h4>{p.name}</h4>
                       <div>
                         {p.points.map((pt) => (
