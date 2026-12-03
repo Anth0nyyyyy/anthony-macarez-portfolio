@@ -46,6 +46,19 @@ function usePrintTitle() {
   }, []);
 }
 
+// Heure locale à Mouscron, mise à jour chaque minute.
+const brusselsTime = () =>
+  new Intl.DateTimeFormat('fr-BE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Brussels' }).format(new Date()).replace(':', ' h ');
+
+function LocalTime() {
+  const [time, setTime] = useState(brusselsTime);
+  useEffect(() => {
+    const t = window.setInterval(() => setTime(brusselsTime()), 15000);
+    return () => window.clearInterval(t);
+  }, []);
+  return <span className="hero__time">, il est {time}</span>;
+}
+
 function CopyEmail() {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
@@ -176,7 +189,11 @@ export default function App() {
                   ))}
                 </ul>
                 <p className="hero__where">
-                  <Icon name="pin" /> {cv.location}
+                  <Icon name="pin" />
+                  <span>
+                    {cv.location}
+                    <LocalTime />
+                  </span>
                 </p>
               </div>
             </div>
