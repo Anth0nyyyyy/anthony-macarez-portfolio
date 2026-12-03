@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react';
 // Seulement avec une souris ; le curseur reste natif si « réduire les animations » est activé.
 const HOVERABLE = 'a, button, .is-throwable';
 const ON_RED = '.btn--primary'; // sur fond rouge, l'anneau passe en crème pour rester visible
-const SPOT = '.world__frame, .client';
+const SPOT = '.client';
 // Suivi du curseur par un ressort : il rattrape la souris et dépasse à peine quand elle s'arrête.
 const STIFFNESS = 520;
 const DAMPING = 38; // amortissement ≈ 0,83 du critique : un soupçon de rebond

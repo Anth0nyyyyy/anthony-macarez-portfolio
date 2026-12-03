@@ -56,51 +56,6 @@ export function useHeroFx() {
   }, []);
 }
 
-// Univers : le Y se trace au rythme du défilement, et s'efface si on remonte.
-// p va de 0 (le haut de la rangée entre par le bas de l'écran) à 1 (la rangée est bien montée).
-// La tige occupe le début de la course, le nœud éclot à la jonction, puis les deux branches.
-// Valeurs lissées pour que le tracé glisse au lieu de suivre la molette par à-coups.
-const clamp01 = (v: number) => Math.min(Math.max(v, 0), 1);
-
-export function useScrollDraw() {
-  useEffect(() => {
-    const row = document.querySelector<HTMLElement>('.worlds__row');
-    const host = document.querySelector<HTMLElement>('.worlds');
-    if (!row || !host || still()) return;
-
-    let p = 0;
-    let target = 0;
-    let raf = 0;
-
-    const measure = () => {
-      const r = row.getBoundingClientRect();
-      const vh = window.innerHeight;
-      target = clamp01((vh * 0.8 - r.top) / (r.height * 0.75));
-    };
-    const frame = () => {
-      p += (target - p) * 0.16;
-      if (Math.abs(target - p) < 0.001) p = target;
-      host.style.setProperty('--y-stem', clamp01(p / 0.42).toFixed(4));
-      host.style.setProperty('--y-node', clamp01((p - 0.38) / 0.1).toFixed(4));
-      host.style.setProperty('--y-arms', clamp01((p - 0.46) / 0.54).toFixed(4));
-      raf = p === target ? 0 : requestAnimationFrame(frame);
-    };
-    const onScroll = () => {
-      measure();
-      if (!raf) raf = requestAnimationFrame(frame);
-    };
-
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, []);
-}
-
 // Code Konami : ↑ ↑ ↓ ↓ ← → ← → B A.
 const KONAMI = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
 
@@ -121,17 +76,4 @@ export function useKonami(onWin: () => void) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
-}
-
-// Relance depuis le début toutes les animations CSS d'un bloc : .is-replay les retire le temps
-// d'un recalcul de style, puis le navigateur les recrée. (getAnimations ne suffit pas :
-// une animation terminée n'y figure plus.)
-// L'événement « replay » prévient la scène (le terminal se vide, par exemple).
-export function replay(el: HTMLElement | null) {
-  if (!el) return;
-  el.dispatchEvent(new Event('replay'));
-  if (still()) return;
-  el.classList.add('is-replay');
-  void el.offsetWidth;
-  el.classList.remove('is-replay');
 }

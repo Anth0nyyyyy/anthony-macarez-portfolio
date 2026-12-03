@@ -1,7 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { cv } from './data/cv';
 import { Icon } from './Icon';
-import { Worlds } from './scenes/Worlds';
 import { PrintCv } from './PrintCv';
 import { DotGrid } from './DotGrid';
 import { Pointer } from './Pointer';
@@ -11,12 +10,11 @@ import { Split } from './Split';
 import { Throwable } from './Throwable';
 import { Lines } from './Lines';
 import { TimelineFilter, TimelineList, type Filter, type TimelineItem } from './Timeline';
-import { useHeroFx, useKonami, useScrollDraw } from './useFun';
+import { useHeroFx, useKonami } from './useFun';
 import { idx, useActiveSection, useReveal } from './useMotion';
 
 const sections = [
   { id: 'projets', label: 'Projets' },
-  { id: 'univers', label: 'Univers' },
   { id: 'parcours', label: 'Parcours' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -77,7 +75,6 @@ export default function App() {
   usePrintTitle();
   useReveal();
   useHeroFx();
-  useScrollDraw();
   const [cheat, setCheat] = useState(0);
   const [tlFilter, setTlFilter] = useState<Filter>('all');
   useKonami(() => setCheat(Date.now()));
@@ -221,8 +218,6 @@ export default function App() {
               </article>
             ))}
           </section>
-
-          <Worlds />
 
           <section id="parcours" className="block container">
             <header className="block__head" data-reveal>

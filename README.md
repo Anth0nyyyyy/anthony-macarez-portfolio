@@ -32,7 +32,6 @@ src/
   data/cv.ts      contenu
   App.tsx         page principale
   PrintCv.tsx     CV au format A4
-  scenes/         section « Code, terrain, manette » (terminal, terrain de handball)
   Icon.tsx        icônes SVG
   styles.css      styles, responsive et impression
 public/
