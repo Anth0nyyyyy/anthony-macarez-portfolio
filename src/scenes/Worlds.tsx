@@ -1,6 +1,7 @@
 import { cv } from '../data/cv';
 import { Court } from './Court';
 import { Terminal } from './Terminal';
+import { idx } from '../useMotion';
 
 // Disposition en Y : code et terrain sur 2 colonnes, le jeu en dessous entre les 2 branches SVG.
 // Sous 960px, le Y est masqué et .worlds__row devient une rangée qu'on fait défiler au doigt.
@@ -9,13 +10,13 @@ export function Worlds() {
 
   return (
     <section id="univers" className="worlds container" aria-labelledby="worlds-title">
-      <h2 id="worlds-title" className="worlds__title">
+      <h2 id="worlds-title" className="worlds__title" data-reveal>
         Code, terrain, manette
       </h2>
 
       <div className="worlds__row">
         <div className="worlds__top">
-          <figure className="world world--code">
+          <figure className="world world--code" data-reveal>
             <div className="world__frame">
               <Terminal />
             </div>
@@ -23,9 +24,9 @@ export function Worlds() {
             <h3 className="world__name">Code</h3>
           </figure>
   
-          <span className="worlds__stem" aria-hidden="true" />
+          <span className="worlds__stem" aria-hidden="true" data-reveal />
   
-          <figure className="world world--terrain">
+          <figure className="world world--terrain" data-reveal>
             <div className="world__frame">
               <Court photo="./photo.jpg" name={fullName} />
             </div>
@@ -34,7 +35,7 @@ export function Worlds() {
           </figure>
         </div>
   
-        <div className="worlds__bottom">
+        <div className="worlds__bottom" data-reveal>
           <svg className="worlds__arms" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             <path d="M 50 0 C 34 3, 12 40, 0 100" />
             <path d="M 50 0 C 66 3, 88 40, 100 100" />
@@ -46,7 +47,7 @@ export function Worlds() {
             <div className="world__frame road">
               <ol className="road__steps">
                 {cv.gameRoad.map((s, i) => (
-                  <li key={s.title} className={i === 0 ? 'road__step is-current' : 'road__step'}>
+                  <li key={s.title} className={i === 0 ? 'road__step is-current' : 'road__step'} style={idx(i)}>
                     <span className="road__dot" aria-hidden="true" />
                     <p className="road__when">{s.when}</p>
                     <p className="road__title">{s.title}</p>

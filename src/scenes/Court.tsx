@@ -11,6 +11,10 @@ export function Court({ photo, name }: { photo: string; name: string }) {
         <clipPath id="player-clip">
           <circle cx="183" cy="42" r="15" />
         </clipPath>
+        {/* Masque qui dévoile la trajectoire en pointillés du joueur vers le but (animation CSS). */}
+        <mask id="shot-mask" maskUnits="userSpaceOnUse" x="-8" y="-16" width="216" height="144">
+          <path d="M 167 38 Q 124 42 91 -4" pathLength={1} className="court__shot-reveal" />
+        </mask>
         <pattern id="net" width="2.4" height="2.4" patternUnits="userSpaceOnUse">
           <path d="M0 0L2.4 2.4M2.4 0L0 2.4" className="court__net-mesh" />
         </pattern>
@@ -38,11 +42,13 @@ export function Court({ photo, name }: { photo: string; name: string }) {
       </g>
       <circle cx="112" cy="5" r="5" className="court__keeper" />
 
-      <path d="M 167 38 Q 124 42 91 -4" className="court__shot" />
+      <path d="M 167 38 Q 124 42 91 -4" className="court__shot" mask="url(#shot-mask)" />
       <circle cx="91" cy="-4.5" r="3" className="court__ball" />
 
-      <circle cx="183" cy="42" r="16.5" className="court__player-ring" />
-      <image href={photo} x="168" y="27" width="30" height="30" clipPath="url(#player-clip)" preserveAspectRatio="xMidYMid slice" />
+      <g className="court__player">
+        <circle cx="183" cy="42" r="16.5" className="court__player-ring" />
+        <image href={photo} x="168" y="27" width="30" height="30" clipPath="url(#player-clip)" preserveAspectRatio="xMidYMid slice" />
+      </g>
     </svg>
   );
 }

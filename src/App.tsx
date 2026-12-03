@@ -3,6 +3,7 @@ import { cv } from './data/cv';
 import { Icon } from './Icon';
 import { Worlds } from './scenes/Worlds';
 import { PrintCv } from './PrintCv';
+import { idx, useActiveSection, useReveal } from './useMotion';
 
 const sections = [
   { id: 'projets', label: 'Projets' },
@@ -10,6 +11,8 @@ const sections = [
   { id: 'parcours', label: 'Parcours' },
   { id: 'contact', label: 'Contact' },
 ];
+// « accueil » n'a pas de lien : en haut de page, aucun lien n'est souligné.
+const spiedIds = ['accueil', ...sections.map((s) => s.id)];
 
 const fullName = `${cv.firstName} ${cv.lastName}`;
 // ['a', 'b', 'c'] -> 'a, b et c'
@@ -63,7 +66,10 @@ function CopyEmail() {
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   usePrintTitle();
-  const printCv = () => window.print();
+  useReveal();
+  const active = useActiveSection(spiedIds);
+  // Le CV téléchargeable est le PDF de public/ ; Ctrl+P imprime toujours la version de PrintCv.
+  const cvPdf = './cv-anthony-macarez.pdf';
 
   return (
     <>
@@ -86,7 +92,13 @@ export default function App() {
             </button>
             <nav id="nav-links" className={`nav__links ${menuOpen ? 'open' : ''}`} aria-label="Sections">
               {sections.map((s) => (
-                <a key={s.id} href={`#${s.id}`} onClick={() => setMenuOpen(false)}>
+                <a
+                  key={s.id}
+                  href={`#${s.id}`}
+                  className={active === s.id ? 'is-active' : undefined}
+                  aria-current={active === s.id ? 'true' : undefined}
+                  onClick={() => setMenuOpen(false)}
+                >
                   {s.label}
                 </a>
               ))}
@@ -95,7 +107,7 @@ export default function App() {
         </header>
 
         <main id="top">
-          <section className="hero">
+          <section id="accueil" className="hero">
             <p className="hero__word" aria-hidden="true">
               Portfolio
             </p>
@@ -115,9 +127,9 @@ export default function App() {
                   <a className="btn btn--primary" href={`mailto:${cv.email}`}>
                     <Icon name="mail" /> Écrire un mail
                   </a>
-                  <button type="button" className="btn" onClick={printCv}>
+                  <a className="btn" href={cvPdf} download="CV Anthony Macarez.pdf">
                     <Icon name="download" /> Télécharger le CV
-                  </button>
+                  </a>
                   {cv.liveSite && (
                     <a className="btn" href={cv.liveSite} target="_blank" rel="noreferrer">
                       <Icon name="globe" /> Voir le site en ligne
@@ -129,8 +141,8 @@ export default function App() {
               <div className="hero__right">
                 <h2 className="hero__now-title">En ce moment</h2>
                 <ul className="hero__now">
-                  {cv.now.map((n) => (
-                    <li key={n}>{n}</li>
+                  {cv.now.map((n, i) => (
+                    <li key={n} style={idx(i)}>{n}</li>
                   ))}
                 </ul>
                 <p className="hero__where">
@@ -141,13 +153,13 @@ export default function App() {
           </section>
 
           <section id="projets" className="block container">
-            <header className="block__head">
+            <header className="block__head" data-reveal>
               <h2>Quatre projets, tous en production</h2>
               <p>Deux pendant mon stage chez Wappli, deux pour le HC Mouscron, où je suis développeur bénévole.</p>
             </header>
 
             {cv.experiences.map((xp) => (
-              <article key={xp.company} className="client">
+              <article key={xp.company} className="client" data-reveal>
                 <div className="client__head">
                   <h3>{xp.company}</h3>
                   <p>
@@ -157,8 +169,8 @@ export default function App() {
                   <p className="client__stack">Avec {list(xp.stack)}.</p>
                 </div>
                 <ul className="client__works">
-                  {xp.projects.map((p) => (
-                    <li key={p.name} className="work">
+                  {xp.projects.map((p, i) => (
+                    <li key={p.name} className="work" style={idx(i)}>
                       <h4>{p.name}</h4>
                       <div>
                         {p.points.map((pt) => (
@@ -175,13 +187,13 @@ export default function App() {
           <Worlds />
 
           <section id="parcours" className="block container">
-            <header className="block__head">
+            <header className="block__head" data-reveal>
               <h2>Parcours et compétences</h2>
             </header>
             <div className="cv-grid">
-              <ol className="timeline" aria-label="Parcours">
-                {timeline.map((t) => (
-                  <li key={t.title}>
+              <ol className="timeline" aria-label="Parcours" data-reveal>
+                {timeline.map((t, i) => (
+                  <li key={t.title} style={idx(i)}>
                     <span className="timeline__period">{t.period}</span>
                     <div>
                       <h3>{t.title}</h3>
@@ -191,7 +203,7 @@ export default function App() {
                 ))}
               </ol>
 
-              <div className="skills">
+              <div className="skills" data-reveal>
                 {cv.skills.map((g) => (
                   <div key={g.label} className="skills__group">
                     <h3>{g.label}</h3>
@@ -217,14 +229,12 @@ export default function App() {
 
         <section id="contact" className="contact">
           <div className="container">
-            <h2 className="contact__title">
-              Un stage,
-              <br />
-              un poste,
-              <br />
-              un projet&nbsp;?
+            <h2 className="contact__title" data-reveal>
+              <span style={idx(0)}>Un stage,</span>
+              <span style={idx(1)}>un poste,</span>
+              <span style={idx(2)}>un projet&nbsp;?</span>
             </h2>
-            <div className="contact__grid">
+            <div className="contact__grid" data-reveal>
               <div>
                 <a className="contact__email" href={`mailto:${cv.email}`}>
                   {cv.email}
@@ -250,9 +260,9 @@ export default function App() {
             <span>
               © {new Date().getFullYear()} {fullName}
             </span>
-            <button type="button" className="link-btn" onClick={printCv}>
-              <Icon name="printer" /> Imprimer le CV
-            </button>
+            <a className="link-btn" href={cvPdf} target="_blank" rel="noreferrer">
+              <Icon name="printer" /> Voir le CV en PDF
+            </a>
           </footer>
         </section>
       </div>
