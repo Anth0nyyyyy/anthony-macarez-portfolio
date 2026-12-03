@@ -21,7 +21,9 @@ const WAVE_SPEED = 0.75; // vitesse de l'onde de choc (px/ms)
 const WAVE_BAND = 46; // épaisseur de l'onde (px)
 const WAVE_REACH = 720; // distance où l'onde s'est éteinte (px)
 const WAVE_PUSH = 7; // écart des points au passage de l'onde (px)
-const MAX_WAVES = 4;
+const MAX_WAVES = 8;
+const BURST = 6; // ondes lancées par l'événement « dots:burst » (code Konami)
+const BURST_STEP = 170; // écart entre deux ondes de la salve (ms)
 
 const INTRO_SPREAD = 1100; // durée de la vague d'apparition, du centre aux coins (ms)
 const INTRO_FADE = 450; // durée d'apparition d'un point (ms)
@@ -178,6 +180,20 @@ export function DotGrid() {
       waves.push({ x: e.clientX, y: e.clientY, t0: performance.now() });
       if (waves.length > MAX_WAVES) waves.shift();
     };
+    // Salve d'ondes : une au centre, puis au hasard sur l'écran.
+    const timers: number[] = [];
+    const onBurst = () => {
+      for (let k = 0; k < BURST; k++) {
+        timers.push(
+          window.setTimeout(() => {
+            const x = k === 0 ? w / 2 : w * (0.15 + Math.random() * 0.7);
+            const y = k === 0 ? h / 2 : h * (0.15 + Math.random() * 0.7);
+            waves.push({ x, y, t0: performance.now() });
+            if (waves.length > MAX_WAVES) waves.shift();
+          }, k * BURST_STEP),
+        );
+      }
+    };
     // Onglet caché : on arrête la boucle.
     const onVisibility = () => {
       cancelAnimationFrame(raf);
@@ -194,6 +210,7 @@ export function DotGrid() {
       window.addEventListener('pointerdown', onDown, { passive: true });
       document.documentElement.addEventListener('pointerleave', onLeave);
       document.addEventListener('visibilitychange', onVisibility);
+      window.addEventListener('dots:burst', onBurst);
       raf = requestAnimationFrame(loop);
     }
 
@@ -204,6 +221,8 @@ export function DotGrid() {
       window.removeEventListener('pointerdown', onDown);
       document.documentElement.removeEventListener('pointerleave', onLeave);
       document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('dots:burst', onBurst);
+      timers.forEach((t) => window.clearTimeout(t));
     };
   }, []);
 
