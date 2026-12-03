@@ -7,7 +7,7 @@ import { ProjectPeek, shotUrl } from './ProjectPeek';
 import { Intro } from './Intro';
 import { Throwable } from './Throwable';
 import { TimelineFilter, TimelineList, type Filter, type TimelineItem } from './Timeline';
-import { useHeroFx, useKonami } from './useFun';
+import { useKonami } from './useFun';
 import { idx, useActiveSection, useReveal } from './useMotion';
 
 const sections = [
@@ -84,7 +84,6 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   usePrintTitle();
   useReveal();
-  useHeroFx();
   const [cheat, setCheat] = useState(0);
   const [tlFilter, setTlFilter] = useState<Filter>('all');
   useKonami(() => setCheat(Date.now()));
@@ -143,55 +142,56 @@ export default function App() {
 
         <main id="top">
           <section id="accueil" className="hero">
-            <p className="hero__word" aria-hidden="true">
-              Portfolio
-            </p>
-            <div className="container hero__grid">
-              <div className="hero__photo">
-                <img src="./photo.jpg" alt={`Portrait de ${fullName}`} width={400} height={400} />
-              </div>
-
-              <div className="hero__left">
+            <div className="container hero__inner">
+              {/* Le nom passe derrière la photo ; sa copie en contour (hero__ghost) reste visible par-dessus. */}
+              <div className="hero__stage">
                 <h1 className="hero__name">
                   <span>{cv.firstName}</span>
                   <span>{cv.lastName}</span>
                 </h1>
-                <p className="hero__role">{cv.title}</p>
-                <p className="hero__intro">
-                  {cv.intro}
+                <div className="hero__photo">
+                  <img src="./photo.jpg" alt={`Portrait de ${fullName}`} width={400} height={400} />
+                </div>
+                <p className="hero__name hero__ghost" aria-hidden="true">
+                  <span>{cv.firstName}</span>
+                  <span>{cv.lastName}</span>
                 </p>
-                <div className="hero__actions">
-                  <a className="btn btn--primary" href={`mailto:${cv.email}`}>
-                    <Icon name="mail" /> Écrire un mail
-                  </a>
-                  <a className="btn" href={cvPdf} download="CV Anthony Macarez.pdf">
-                    <Icon name="download" /> Télécharger le CV
-                  </a>
-                  {cv.liveSite && (
-                    <a className="btn" href={cv.liveSite} target="_blank" rel="noreferrer">
-                      <Icon name="globe" /> Voir le site en ligne
+
+                <div className="hero__body">
+                  <p className="hero__role">{cv.title}</p>
+                  <p className="hero__intro">{cv.intro}</p>
+                  <div className="hero__actions">
+                    <a className="btn btn--primary" href={`mailto:${cv.email}`}>
+                      <Icon name="mail" /> Écrire un mail
                     </a>
-                  )}
+                    <a className="btn" href={cvPdf} download="CV Anthony Macarez.pdf">
+                      <Icon name="download" /> Télécharger le CV
+                    </a>
+                    {cv.liveSite && (
+                      <a className="btn" href={cv.liveSite} target="_blank" rel="noreferrer">
+                        <Icon name="globe" /> Voir le site en ligne
+                      </a>
+                    )}
+                  </div>
+                  <p className="hero__where">
+                    <Icon name="pin" />
+                    <span>
+                      {cv.location}
+                      <LocalTime />
+                    </span>
+                  </p>
                 </div>
               </div>
 
-              <div className="hero__right">
-                <h2 className="hero__now-title">
-                  En ce moment
-                </h2>
-                <ul className="hero__now">
-                  {cv.now.map((n, i) => (
-                    <li key={n} style={idx(i)}>{n}</li>
-                  ))}
-                </ul>
-                <p className="hero__where">
-                  <Icon name="pin" />
-                  <span>
-                    {cv.location}
-                    <LocalTime />
-                  </span>
-                </p>
-              </div>
+              <h2 className="sr-only">En ce moment</h2>
+              <ul className="hero__now">
+                {cv.now.map((n, i) => (
+                  <li key={n.label} style={idx(i)}>
+                    <span className="hero__now-label">{n.label}</span>
+                    {n.text}
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
 

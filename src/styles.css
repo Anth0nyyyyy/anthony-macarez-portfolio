@@ -109,28 +109,28 @@ img { display: block; max-width: 100%; }
 
 /* HERO */
 .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
-.hero__word {
-  position: absolute; top: 0; left: 50%; translate: -50% 0;
-  font: 800 clamp(120px, 24.5vw, 380px)/.8 var(--display); text-transform: uppercase; white-space: nowrap;
-  color: var(--accent); pointer-events: none; user-select: none;
-}
-.hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, .8fr); grid-template-areas: 'left photo right'; gap: 24px; min-height: min(820px, calc(100svh - var(--nav-h))); padding-top: clamp(80px, 12vw, 170px); }
-.hero__photo {
-  grid-area: photo; position: relative; align-self: stretch; width: 128%; margin-left: -14%;
-  --fade: linear-gradient(180deg, transparent 0%, #000 30%), radial-gradient(ellipse 50% 85% at 50% 60%, #000 55%, transparent 100%);
-  -webkit-mask-image: var(--fade); mask-image: var(--fade); -webkit-mask-composite: source-in; mask-composite: intersect;
-}
-.hero__photo img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; object-position: 50% 20%; filter: saturate(.85) contrast(1.04) brightness(.92); }
-.hero__left { grid-area: left; position: relative; z-index: 1; align-self: end; padding-bottom: 64px; }
-.hero__name { font: 800 clamp(64px, 7.6vw, 120px)/.84 var(--display); text-transform: uppercase; }
+/* --name : taille du nom, bornée par la largeur ET la hauteur de l'écran pour que tout le hero tienne */
+.hero__inner { --name: clamp(76px, min(16.5vw, 23svh), 232px); padding-top: clamp(28px, 5svh, 64px); }
+.hero__stage { display: grid; grid-template-columns: minmax(0, 1fr); }
+.hero__stage > * { grid-column: 1; }
+.hero__name { grid-row: 1; position: relative; z-index: 1; margin: 0; font: 800 var(--name)/.8 var(--display); letter-spacing: -.005em; text-transform: uppercase; }
 .hero__name span { display: block; }
-.hero__role { margin-top: 20px; font-size: 19px; font-weight: 600; }
-.hero__intro { margin-top: 8px; max-width: 36ch; color: var(--muted); }
-.hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-.hero__right { grid-area: right; position: relative; z-index: 1; align-self: end; padding-bottom: 64px; }
-.hero__now-title { margin-bottom: 10px; font-size: 15px; font-weight: 600; color: var(--accent); }
-.hero__now li { padding: 12px 0; border-top: 1px solid var(--line); font-size: 15.5px; line-height: 1.45; }
-.hero__where { display: flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.hero__name span + span { text-align: right; }
+/* même nom, en contour ocre, posé au-dessus de la photo */
+/* --ph : largeur de la photo ; le contour n'est dessiné que sur la photo (clip-path) */
+.hero__stage { --ph: min(31%, 380px); --pr: 9%; }
+.hero__ghost { z-index: 3; clip-path: inset(calc(var(--name) * .4) var(--pr) 0 calc(100% - var(--pr) - var(--ph))); color: transparent; -webkit-text-stroke: 1.5px var(--accent); pointer-events: none; user-select: none; }
+.hero__photo { grid-row: 1 / 3; align-self: start; justify-self: end; position: relative; z-index: 2; margin: calc(var(--name) * .4) var(--pr) 0 0; width: var(--ph); aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface); }
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: saturate(.9) contrast(1.03); }
+/* le texte remonte dans le vide laissé sous « Anthony », à gauche de « Macarez » */
+.hero__body { grid-row: 2; align-self: start; position: relative; z-index: 4; max-width: min(40%, 480px); margin-top: calc(var(--name) * -.74); }
+.hero__role { font-size: 21px; font-weight: 600; }
+.hero__intro { margin-top: 8px; max-width: 40ch; color: var(--muted); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.hero__where { display: flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 14px; color: var(--muted); }
+.hero__now { position: relative; z-index: 4; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: clamp(36px, 6svh, 72px); padding: 18px 0 32px; border-top: 1px solid var(--line-2); }
+.hero__now li { font-size: 15px; line-height: 1.45; }
+.hero__now-label { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 600; color: var(--accent); }
 
 /* BLOCS DE CONTENU */
 .block { padding-top: 128px; }
@@ -210,12 +210,13 @@ img { display: block; max-width: 100%; }
 
 /* RESPONSIVE */
 @media (max-width: 960px) {
-  .hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'photo' 'left' 'right'; min-height: 0; padding-top: 40px; gap: 0; }
-  .hero__word { top: 24px; font-size: 29vw; }
-  .hero__photo { width: min(480px, 100%); justify-self: center; margin: 8vw 0 0; aspect-ratio: 1; }
-  .hero__photo img { min-height: 0; }
-  .hero__left { margin-top: -40px; padding-bottom: 40px; }
-  .hero__right { padding-bottom: 48px; }
+  /* la photo passe sous le nom et remonte sur le bas de « Macarez » */
+  .hero__inner { --name: clamp(64px, 22vw, 200px); }
+  .hero__stage { --ph: 78%; --pr: 0%; }
+  .hero__photo { grid-row: 2; margin: calc(var(--name) * -.3) 0 0; }
+  .hero__ghost { clip-path: inset(calc(var(--name) * 1.3) 0 0 22%); }
+  .hero__body { grid-row: 3; max-width: none; margin-top: 28px; }
+  .hero__now { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
   .block { padding-top: 96px; }
   .block__head { grid-template-columns: minmax(0, 1fr); margin-bottom: 40px; }
   .client { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 32px 0 40px; }
@@ -229,6 +230,7 @@ img { display: block; max-width: 100%; }
 
 }
 @media (max-width: 720px) {
+  .hero__now { grid-template-columns: minmax(0, 1fr); }
   :root { --gutter: 20px; }
   .nav__toggle { display: inline-flex; align-items: center; justify-content: center; }
   .nav__links { display: none; position: absolute; top: var(--nav-h); left: 0; right: 0; flex-direction: column; gap: 0; background: var(--black); border-bottom: 1px solid var(--line-2); }
@@ -254,7 +256,6 @@ img { display: block; max-width: 100%; }
   :root { --ease: cubic-bezier(.2, .7, .2, 1); }
 
   @keyframes fade-up { from { opacity: 0; transform: translateY(18px); } }
-  @keyframes line-up { from { opacity: 0; transform: translateY(.3em); clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 
   /* Survols : seulement ce qui se clique */
   .nav__links a::after { transition: transform .35s var(--ease); }
@@ -267,20 +268,18 @@ img { display: block; max-width: 100%; }
   .contact__email:hover { text-underline-offset: 3px; }
 
   /* Hero, au chargement : la seule séquence animée de la page */
-  .motion .hero__word { animation: word-in 1.4s var(--ease) backwards; }
-  @keyframes word-in { from { opacity: 0; translate: -50% 14%; clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
-  .motion .hero__photo img { animation: photo-in 1.6s .15s var(--ease) backwards; }
-  @keyframes photo-in { from { opacity: 0; transform: scale(1.06); } }
-  .motion .hero__name span { animation: line-up .9s .3s var(--ease) backwards; }
-  .motion .hero__name span + span { animation-delay: .4s; }
-  .motion .hero__role { animation: fade-up .8s .55s var(--ease) backwards; }
-  .motion .hero__intro { animation: fade-up .8s .62s var(--ease) backwards; }
-  .motion .hero__actions { animation: fade-up .8s .7s var(--ease) backwards; }
-  .motion .hero__right { animation: fade-up .8s .8s var(--ease) backwards; }
-  /* le mot PORTFOLIO glisse un peu moins vite que la page (--scroll posé par useHeroFx) */
-  .hero__word { transform: translate3d(0, calc(var(--scroll, 0px) * .15), 0); }
-  /* pendant l'ouverture, le hero attend */
-  .intro-hold .hero *, .intro-hold .hero__word { animation-play-state: paused !important; }
+  /* les deux lignes du nom arrivent de part et d'autre et se croisent derrière la photo */
+  .motion .hero__name span { animation: from-left 1.2s .1s var(--ease) backwards; }
+  .motion .hero__name span + span { animation-name: from-right; animation-delay: .2s; }
+  @keyframes from-left { from { opacity: 0; transform: translateX(-12%); } }
+  @keyframes from-right { from { opacity: 0; transform: translateX(12%); } }
+  .motion .hero__photo { animation: photo-in 1.1s .45s cubic-bezier(.7, 0, .2, 1) backwards; }
+  .motion .hero__photo img { animation: photo-zoom 1.8s .45s var(--ease) backwards; }
+  @keyframes photo-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes photo-zoom { from { transform: scale(1.15); } }
+  .motion .hero__body { animation: fade-up .8s .8s var(--ease) backwards; }
+  .motion .hero__now li { animation: fade-up .7s var(--ease) backwards; animation-delay: calc(.95s + var(--i) * .08s); }
+  .intro-hold .hero * { animation-play-state: paused !important; }
 
   /* le « ? » du contact tombe et rebondit comme un ballon */
   .motion .qmark { animation: q-bounce 1.1s .3s backwards paused; }

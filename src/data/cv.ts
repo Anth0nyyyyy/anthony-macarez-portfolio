@@ -37,10 +37,10 @@ export const cv = {
 
   // Colonne de droite du hero.
   now: [
-    'En stage chez Wappli jusqu’en décembre 2026.',
-    'En bachelier d’informatique à la HELHa, diplôme en janvier 2027.',
-    'En train de développer un jeu sur Roblox.',
-    'Ailier droit au HC Mouscron : 11 saisons en compétition, et ça continue.',
+    { label: 'Stage', text: 'Chez Wappli jusqu’en décembre 2026.' },
+    { label: 'Études', text: 'Bachelier en informatique à la HELHa, diplôme en janvier 2027.' },
+    { label: 'Jeu vidéo', text: 'Je développe un jeu sur Roblox, en Luau.' },
+    { label: 'Handball', text: 'Ailier droit au HC Mouscron : 11 saisons en compétition, et ça continue.' },
   ],
 
   // Profil du CV imprimé.
