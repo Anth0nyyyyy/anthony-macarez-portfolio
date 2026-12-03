@@ -37,6 +37,42 @@ img { display: block; max-width: 100%; }
 .skip-link { position: absolute; left: -999px; top: 8px; z-index: 100; padding: 10px 16px; background: var(--red); color: #fff; }
 .skip-link:focus { left: 8px; }
 
+/* FOND : grille de points (DotGrid) fixée derrière tout le contenu */
+.dots { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+.screen > main, .screen > .contact { position: relative; z-index: 1; }
+
+/* CURSEUR + PROJECTEUR (Pointer) : seulement à la souris */
+.cur { position: fixed; top: 0; left: 0; z-index: 999; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 1.5px solid var(--red); border-radius: 50%; pointer-events: none; opacity: 0; transition: width .3s, height .3s, margin .3s, background-color .3s, border-color .3s, opacity .3s; }
+.cur.is-on { opacity: 1; }
+.cur.is-big { width: 44px; height: 44px; margin: -22px 0 0 -22px; background: rgba(224, 38, 28, .16); }
+.cur.is-light { border-color: var(--text); background: rgba(238, 232, 224, .12); }
+.cur.is-down { width: 10px; height: 10px; margin: -5px 0 0 -5px; }
+.cur.is-big.is-down { width: 36px; height: 36px; margin: -18px 0 0 -18px; }
+/* boutons magnétiques : Pointer règle `translate`, la transition adoucit le mouvement et le retour */
+.has-cur .btn { transition: background-color .15s, border-color .15s, translate .4s cubic-bezier(.22, 1, .36, 1); }
+.has-cur, .has-cur * { cursor: none !important; }
+
+.world__frame, .client { position: relative; --sx: -999px; --sy: -999px; }
+.world__frame::before, .world__frame::after, .client::after { content: ''; position: absolute; pointer-events: none; opacity: 0; transition: opacity .4s; }
+/* reflet dans la carte */
+.world__frame::before { inset: 0; z-index: 2; background: radial-gradient(240px circle at var(--sx) var(--sy), rgba(224, 38, 28, .12), transparent 65%); }
+/* bord qui s'allume : un dégradé masqué pour ne garder que le liseré de 1px */
+.world__frame::after {
+  inset: 0; z-index: 3; padding: 1px;
+  background: radial-gradient(260px circle at var(--sx) var(--sy), rgba(224, 38, 28, .95), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+/* projets : la ligne du haut s'allume et un reflet très léger suit la souris */
+.client::after {
+  inset: -1px 0 0; z-index: -1;
+  background:
+    radial-gradient(260px circle at var(--sx) 0, rgba(224, 38, 28, .95), transparent 70%) top / 100% 1px no-repeat,
+    radial-gradient(320px circle at var(--sx) var(--sy), rgba(224, 38, 28, .07), transparent 70%);
+}
+.world__frame.is-lit::before, .world__frame.is-lit::after, .client.is-lit::after { opacity: 1; }
+@media (hover: none) { .world__frame::before, .world__frame::after, .client::after { display: none; } }
+
 /* NAV */
 .nav { position: sticky; top: 0; z-index: 50; background: var(--black); border-bottom: 1px solid var(--line); }
 .nav__inner { display: flex; align-items: center; justify-content: space-between; height: var(--nav-h); }
