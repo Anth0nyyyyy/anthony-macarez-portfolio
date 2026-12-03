@@ -2,7 +2,7 @@
 // Le viewBox recadre le terrain (200 x 140) en carré et laisse voir le but au-dessus de y = 0.
 export function Court({ photo, name }: { photo: string; name: string }) {
   return (
-    <svg className="court" viewBox="23 -16 154 156" role="img" aria-label={`Terrain de handball : ${name} tire depuis les 9 mètres et marque.`}>
+    <svg className="court" viewBox="23 -16 154 156" preserveAspectRatio="xMidYMax meet" role="img" aria-label={`Terrain de handball : ${name} tire depuis les 9 mètres et marque.`}>
       <defs>
         <clipPath id="court-clip">
           <rect x="0" y="0" width="200" height="140" />
