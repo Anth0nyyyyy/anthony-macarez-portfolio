@@ -1,9 +1,12 @@
 :root {
-  --black: #000;
-  --surface: #141111;
-  --text: #eee8e0;
-  --muted: #968d85;
-  --red: #e0261c;
+  /* Palette adoucie : noir chaud au lieu du noir pur, rouge brique au lieu du rouge vif */
+  --black: #0e0c0b;
+  --surface: #181514;
+  --text: #ebe5dc;
+  --muted: #978e86;
+  --red: #cc5641;
+  --red-rgb: 204, 86, 65;
+  --red-hover: #d96a53;
   --line: rgba(238, 232, 224, 0.13);
   --line-2: rgba(238, 232, 224, 0.28);
   --display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
@@ -49,7 +52,7 @@ img { display: block; max-width: 100%; }
 /* CURSEUR + PROJECTEUR (Pointer) : seulement à la souris */
 .cur { position: fixed; top: 0; left: 0; z-index: 1001; width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 1.5px solid var(--red); border-radius: 50%; pointer-events: none; opacity: 0; transition: width .45s var(--spring), height .45s var(--spring), margin .45s var(--spring), background-color .25s, border-color .25s, opacity .25s; }
 .cur.is-on { opacity: 1; }
-.cur.is-big { width: 38px; height: 38px; margin: -19px 0 0 -19px; background: rgba(224, 38, 28, .12); }
+.cur.is-big { width: 38px; height: 38px; margin: -19px 0 0 -19px; background: rgba(var(--red-rgb), .12); }
 .cur.is-light { border-color: var(--text); background: rgba(238, 232, 224, .12); }
 .cur.is-down { width: 8px; height: 8px; margin: -4px 0 0 -4px; }
 .cur.is-big.is-down { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
@@ -60,11 +63,11 @@ img { display: block; max-width: 100%; }
 .world__frame, .client { position: relative; --sx: -999px; --sy: -999px; }
 .world__frame::before, .world__frame::after, .client::after { content: ''; position: absolute; pointer-events: none; opacity: 0; transition: opacity .5s; }
 /* reflet dans la carte */
-.world__frame::before { inset: 0; z-index: 2; background: radial-gradient(200px circle at var(--sx) var(--sy), rgba(224, 38, 28, .09), transparent 70%); }
+.world__frame::before { inset: 0; z-index: 2; background: radial-gradient(200px circle at var(--sx) var(--sy), rgba(var(--red-rgb), .09), transparent 70%); }
 /* bord qui s'allume : un dégradé masqué pour ne garder que le liseré de 1px */
 .world__frame::after {
   inset: 0; z-index: 3; padding: 1px;
-  background: radial-gradient(180px circle at var(--sx) var(--sy), rgba(224, 38, 28, .85), transparent 75%);
+  background: radial-gradient(180px circle at var(--sx) var(--sy), rgba(var(--red-rgb), .85), transparent 75%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
@@ -72,8 +75,8 @@ img { display: block; max-width: 100%; }
 .client::after {
   inset: -1px 0 0; z-index: -1;
   background:
-    radial-gradient(220px circle at var(--sx) 0, rgba(224, 38, 28, .85), transparent 75%) top / 100% 1px no-repeat,
-    radial-gradient(280px circle at var(--sx) var(--sy), rgba(224, 38, 28, .06), transparent 72%);
+    radial-gradient(220px circle at var(--sx) 0, rgba(var(--red-rgb), .85), transparent 75%) top / 100% 1px no-repeat,
+    radial-gradient(280px circle at var(--sx) var(--sy), rgba(var(--red-rgb), .06), transparent 72%);
 }
 .world__frame.is-lit::before, .world__frame.is-lit::after, .client.is-lit::after { opacity: 1; }
 @media (hover: none) { .world__frame::before, .world__frame::after, .client::after { display: none; } }
@@ -147,7 +150,7 @@ img { display: block; max-width: 100%; }
 .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 1px solid var(--line-2); background: transparent; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color .15s, border-color .15s; }
 .btn:hover { border-color: var(--text); }
 .btn--primary { background: var(--red); border-color: var(--red); color: #fff; }
-.btn--primary:hover { background: #f23a2f; border-color: #f23a2f; }
+.btn--primary:hover { background: var(--red-hover); border-color: var(--red-hover); }
 .link-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer; font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; }
 .link-btn:hover { color: var(--text); }
 
@@ -193,6 +196,7 @@ img { display: block; max-width: 100%; }
 .work h4 { font: 700 32px/.95 var(--display); text-transform: uppercase; }
 .work p { color: var(--muted); }
 .work p + p { margin-top: 10px; }
+.work .work__pitch { color: var(--text); font-weight: 500; }
 
 /* UNIVERS : code, terrain, manette */
 .worlds { padding-top: 136px; }
@@ -255,13 +259,13 @@ img { display: block; max-width: 100%; }
 
 /* Terrain (cadre Terrain) */
 .court { display: block; width: 100%; height: 100%; }
-.court__floor { fill: #9e1610; }
-.court__zone { fill: #141111; }
+.court__floor { fill: #7e3427; }
+.court__zone { fill: var(--surface); }
 .court__lines { fill: none; stroke: #f4efe8; stroke-width: .9; }
 .court__dashed { stroke-dasharray: 3 3; }
 .court__goal { stroke: #f4efe8; stroke-width: 1.2; }
 .court__net-mesh { stroke: rgba(244, 239, 232, .35); stroke-width: .35; }
-.court__defense circle { fill: #000; stroke: #f4efe8; stroke-width: .8; }
+.court__defense circle { fill: var(--black); stroke: #f4efe8; stroke-width: .8; }
 .court__keeper { fill: #f4efe8; stroke: #000; stroke-width: .8; }
 .court__shot { fill: none; stroke: #f4efe8; stroke-width: 1.1; stroke-linecap: round; stroke-dasharray: 2.4 2; }
 .court__player-ring { fill: #f4efe8; stroke: #000; stroke-width: 1; }
