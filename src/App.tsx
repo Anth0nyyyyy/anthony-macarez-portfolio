@@ -7,7 +7,8 @@ import { DotGrid } from './DotGrid';
 import { Pointer } from './Pointer';
 import { Intro } from './Intro';
 import { Split } from './Split';
-import { useHeroFx, useKonami } from './useFun';
+import { Throwable } from './Throwable';
+import { useHeroFx, useKonami, useScrollDraw } from './useFun';
 import { idx, useActiveSection, useReveal } from './useMotion';
 
 const sections = [
@@ -73,6 +74,7 @@ export default function App() {
   usePrintTitle();
   useReveal();
   useHeroFx();
+  useScrollDraw();
   const [cheat, setCheat] = useState(0);
   useKonami(() => {
     window.dispatchEvent(new Event('dots:burst'));
@@ -109,7 +111,11 @@ export default function App() {
               aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
               onClick={() => setMenuOpen((o) => !o)}
             >
-              <Icon name={menuOpen ? 'close' : 'menu'} size={22} />
+              <span className={`burger ${menuOpen ? 'is-open' : ''}`} aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
             </button>
             <nav id="nav-links" className={`nav__links ${menuOpen ? 'open' : ''}`} aria-label="Sections">
               {sections.map((s) => (
@@ -265,7 +271,7 @@ export default function App() {
               </span>
               <span style={idx(2)}>
                 <Split text="un projet" />
-                &nbsp;<span className="qmark">?</span>
+                &nbsp;<Throwable className="qmark">?</Throwable>
               </span>
             </h2>
             <div className="contact__grid" data-reveal>
