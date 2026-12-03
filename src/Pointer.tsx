@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 // plus un projecteur rouge sur les cartes : leur bord s'allume là où passe la souris,
 // et des boutons « magnétiques » qui se décalent un peu vers la souris.
 // Seulement avec une souris ; le curseur reste natif si « réduire les animations » est activé.
-const HOVERABLE = 'a, button';
+const HOVERABLE = 'a, button, .is-throwable';
 const ON_RED = '.btn--primary'; // sur fond rouge, l'anneau passe en crème pour rester visible
 const SPOT = '.world__frame, .client';
 const FOLLOW = 0.2; // part de la distance rattrapée à chaque image
