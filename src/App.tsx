@@ -8,6 +8,8 @@ import { Pointer } from './Pointer';
 import { Intro } from './Intro';
 import { Split } from './Split';
 import { Throwable } from './Throwable';
+import { Lines } from './Lines';
+import { TimelineFilter, TimelineList, type Filter, type TimelineItem } from './Timeline';
 import { useHeroFx, useKonami, useScrollDraw } from './useFun';
 import { idx, useActiveSection, useReveal } from './useMotion';
 
@@ -25,9 +27,9 @@ const fullName = `${cv.firstName} ${cv.lastName}`;
 const list = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} et ${items[items.length - 1]}`);
 
 // Expériences + formation dans la même timeline
-const timeline = [
-  ...cv.experiences.map((xp) => ({ period: xp.period, title: xp.role, where: `${xp.company}, ${xp.context.toLowerCase()}` })),
-  ...cv.education.map((e) => ({ period: e.period, title: e.title, where: e.school })),
+const timeline: TimelineItem[] = [
+  ...cv.experiences.map((xp) => ({ period: xp.period, title: xp.role, where: `${xp.company}, ${xp.context.toLowerCase()}`, kind: 'xp' as const })),
+  ...cv.education.map((e) => ({ period: e.period, title: e.title, where: e.school, kind: 'edu' as const })),
 ];
 
 // Le navigateur propose le titre de la page comme nom du PDF : on le change le temps de l'impression.
@@ -76,6 +78,7 @@ export default function App() {
   useHeroFx();
   useScrollDraw();
   const [cheat, setCheat] = useState(0);
+  const [tlFilter, setTlFilter] = useState<Filter>('all');
   useKonami(() => {
     window.dispatchEvent(new Event('dots:burst'));
     setCheat(Date.now());
@@ -149,7 +152,9 @@ export default function App() {
                   <span>{cv.lastName}</span>
                 </h1>
                 <p className="hero__role">{cv.title}</p>
-                <p className="hero__intro">{cv.intro}</p>
+                <p className="hero__intro">
+                  <Lines text={cv.intro} />
+                </p>
                 <div className="hero__actions">
                   <a className="btn btn--primary" href={`mailto:${cv.email}`}>
                     <Icon name="mail" /> Écrire un mail
@@ -186,7 +191,9 @@ export default function App() {
               <h2>
                 <Split text="Quatre projets, tous en production" />
               </h2>
-              <p>Deux pendant mon stage chez Wappli, deux pour le HC Mouscron, où je suis développeur bénévole.</p>
+              <p>
+                <Lines text="Deux pendant mon stage chez Wappli, deux pour le HC Mouscron, où je suis développeur bénévole." />
+              </p>
             </header>
 
             {cv.experiences.map((xp) => (
@@ -222,19 +229,10 @@ export default function App() {
               <h2>
                 <Split text="Parcours et compétences" />
               </h2>
+              <TimelineFilter items={timeline} value={tlFilter} onChange={setTlFilter} />
             </header>
             <div className="cv-grid">
-              <ol className="timeline" aria-label="Parcours" data-reveal>
-                {timeline.map((t, i) => (
-                  <li key={t.title} style={idx(i)}>
-                    <span className="timeline__period">{t.period}</span>
-                    <div>
-                      <h3>{t.title}</h3>
-                      <p>{t.where}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
+              <TimelineList items={timeline} filter={tlFilter} />
 
               <div className="skills" data-reveal>
                 {cv.skills.map((g) => (
@@ -292,7 +290,9 @@ export default function App() {
               </div>
               <div className="contact__looking">
                 <h3>Ce que je cherche</h3>
-                <p>{cv.lookingFor}</p>
+                <p>
+                  <Lines text={cv.lookingFor} />
+                </p>
               </div>
             </div>
           </div>
