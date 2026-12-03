@@ -3,12 +3,9 @@ import { cv } from './data/cv';
 import { Icon } from './Icon';
 import { PrintCv } from './PrintCv';
 import { DotGrid } from './DotGrid';
-import { Pointer } from './Pointer';
 import { ProjectPeek, shotUrl } from './ProjectPeek';
 import { Intro } from './Intro';
-import { Split } from './Split';
 import { Throwable } from './Throwable';
-import { Lines } from './Lines';
 import { TimelineFilter, TimelineList, type Filter, type TimelineItem } from './Timeline';
 import { useHeroFx, useKonami } from './useFun';
 import { idx, useActiveSection, useReveal } from './useMotion';
@@ -107,14 +104,13 @@ export default function App() {
       <Intro />
       <div className="screen">
         <DotGrid />
-        <Pointer />
         <ProjectPeek />
         <a className="skip-link" href="#projets">Aller au contenu</a>
 
         <header className="nav">
           <div className="container nav__inner">
             <a className="nav__brand" href="#top">
-              <Split text={fullName} />
+              {fullName}
             </a>
             <button
               className="nav__toggle"
@@ -162,7 +158,7 @@ export default function App() {
                 </h1>
                 <p className="hero__role">{cv.title}</p>
                 <p className="hero__intro">
-                  <Lines text={cv.intro} />
+                  {cv.intro}
                 </p>
                 <div className="hero__actions">
                   <a className="btn btn--primary" href={`mailto:${cv.email}`}>
@@ -181,7 +177,7 @@ export default function App() {
 
               <div className="hero__right">
                 <h2 className="hero__now-title">
-                  <span className="live" aria-hidden="true" /> En ce moment
+                  En ce moment
                 </h2>
                 <ul className="hero__now">
                   {cv.now.map((n, i) => (
@@ -202,10 +198,10 @@ export default function App() {
           <section id="projets" className="block container">
             <header className="block__head" data-reveal>
               <h2>
-                <Split text="Quatre projets, tous en production" />
+                Quatre projets, tous en production
               </h2>
               <p>
-                <Lines text="Deux pendant mon stage chez Wappli, deux pour le HC Mouscron, où je suis développeur bénévole." />
+                Deux pendant mon stage chez Wappli, deux pour le HC Mouscron, où je suis développeur bénévole.
               </p>
             </header>
 
@@ -239,7 +235,7 @@ export default function App() {
           <section id="parcours" className="block container">
             <header className="block__head" data-reveal>
               <h2>
-                <Split text="Parcours et compétences" />
+                Parcours et compétences
               </h2>
               <TimelineFilter items={timeline} value={tlFilter} onChange={setTlFilter} />
             </header>
@@ -274,13 +270,13 @@ export default function App() {
           <div className="container">
             <h2 className="contact__title" data-reveal>
               <span style={idx(0)}>
-                <Split text="Un stage," />
+                Un stage,
               </span>
               <span style={idx(1)}>
-                <Split text="un poste," />
+                un poste,
               </span>
               <span style={idx(2)}>
-                <Split text="un projet" />
+                un projet
                 &nbsp;<Throwable className="qmark">?</Throwable>
               </span>
             </h2>
@@ -303,7 +299,7 @@ export default function App() {
               <div className="contact__looking">
                 <h3>Ce que je cherche</h3>
                 <p>
-                  <Lines text={cv.lookingFor} />
+                  {cv.lookingFor}
                 </p>
               </div>
             </div>

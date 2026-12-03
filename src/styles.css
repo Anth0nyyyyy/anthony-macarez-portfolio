@@ -50,41 +50,9 @@ img { display: block; max-width: 100%; }
 .dots { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
 .screen > main, .screen > .contact { position: relative; z-index: 1; }
 
-/* CURSEUR + PROJECTEUR (Pointer) : seulement à la souris */
-.cur { position: fixed; top: 0; left: 0; z-index: 1001; width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 1.5px solid var(--accent); border-radius: 50%; pointer-events: none; opacity: 0; transition: width .45s var(--spring), height .45s var(--spring), margin .45s var(--spring), background-color .25s, border-color .25s, opacity .25s; }
-.cur.is-on { opacity: 1; }
-.cur.is-big { width: 38px; height: 38px; margin: -19px 0 0 -19px; background: rgba(var(--accent-rgb), .12); }
-.cur.is-light { border-color: var(--text); background: rgba(238, 232, 224, .12); }
-.cur.is-down { width: 8px; height: 8px; margin: -4px 0 0 -4px; }
-.cur.is-big.is-down { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
-/* boutons magnétiques (très légers) : Pointer règle `translate`, la transition adoucit le mouvement et le retour */
-.has-cur .btn { transition: background-color .15s, border-color .15s, translate .8s var(--spring); }
-.has-cur, .has-cur * { cursor: none !important; }
-
-.client { position: relative; --sx: -999px; --sy: -999px; }
-.client::after { content: ''; position: absolute; pointer-events: none; opacity: 0; transition: opacity .5s; }
-/* projets : la ligne du haut s'allume et un reflet très léger suit la souris */
-/* Le reflet déborde un peu de chaque côté et s'efface vers les bords : sans ça, il était coupé net
-   au bord de la carte et dessinait une bande verticale sur le fond. */
-.client::after {
-  --bleed: var(--gutter);
-  inset: -1px calc(-1 * var(--bleed)) 0; z-index: -1;
-  background:
-    radial-gradient(220px circle at calc(var(--sx) + var(--bleed)) 0, rgba(var(--accent-rgb), .85), transparent 75%) top / 100% 1px no-repeat,
-    radial-gradient(360px circle at calc(var(--sx) + var(--bleed)) var(--sy), rgba(var(--accent-rgb), .05), transparent 70%);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--bleed), #000 calc(100% - var(--bleed)), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 var(--bleed), #000 calc(100% - var(--bleed)), transparent);
-}
-.client.is-lit::after { opacity: 1; }
-@media (hover: none) { .client::after { display: none; } }
-
 /* PETITS ÉLÉMENTS DES ANIMATIONS */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.split__w { display: inline-block; white-space: nowrap; }
-.split__c { display: inline-block; }
 ::selection { background: var(--accent); color: var(--on-accent); }
-.live { position: relative; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: var(--accent); vertical-align: 2px; }
-.live::after { content: ''; position: absolute; inset: -3px; border: 1px solid var(--accent); border-radius: 50%; opacity: 0; }
 .qmark { display: inline-block; color: var(--accent); transform-origin: 50% 100%; }
 /* « ? » qu'on peut lancer (Throwable) */
 .qmark.is-throwable { position: relative; z-index: 5; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
@@ -152,7 +120,7 @@ img { display: block; max-width: 100%; }
   --fade: linear-gradient(180deg, transparent 0%, #000 30%), radial-gradient(ellipse 50% 85% at 50% 60%, #000 55%, transparent 100%);
   -webkit-mask-image: var(--fade); mask-image: var(--fade); -webkit-mask-composite: source-in; mask-composite: intersect;
 }
-.hero__photo img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.2) brightness(.8); }
+.hero__photo img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; object-position: 50% 20%; filter: saturate(.85) contrast(1.04) brightness(.92); }
 .hero__left { grid-area: left; position: relative; z-index: 1; align-self: end; padding-bottom: 64px; }
 .hero__name { font: 800 clamp(64px, 7.6vw, 120px)/.84 var(--display); text-transform: uppercase; }
 .hero__name span { display: block; }
@@ -211,11 +179,6 @@ img { display: block; max-width: 100%; }
 .filter__count { font-size: 12px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
 .filter__bar { position: absolute; left: 0; bottom: 0; width: 0; height: 2px; background: var(--accent); transition: translate .6s var(--spring), width .6s var(--spring); }
 
-/* Paragraphes dont les mots montent ligne par ligne (Lines) */
-.lines__w { display: inline-block; }
-.hero__intro { --d0: .62s; }
-.block__head p { --d0: .3s; }
-.contact__looking p { --d0: .35s; }
 .timeline li:first-child { border-top-color: var(--line-2); }
 .timeline__period { font-size: 15px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
 .timeline h3 { font-size: 19px; font-weight: 600; line-height: 1.35; }
@@ -292,9 +255,8 @@ img { display: block; max-width: 100%; }
 
   @keyframes fade-up { from { opacity: 0; transform: translateY(18px); } }
   @keyframes line-up { from { opacity: 0; transform: translateY(.3em); clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
-  @keyframes draw-x { from { transform: scaleX(0); } }
 
-  /* Survols */
+  /* Survols : seulement ce qui se clique */
   .nav__links a::after { transition: transform .35s var(--ease); }
   .nav__links a:hover::after { transform: scaleX(1); }
   .btn .icon, .link-btn .icon { transition: transform .25s var(--ease); }
@@ -303,24 +265,8 @@ img { display: block; max-width: 100%; }
   .btn:active { transform: translateY(1px); }
   .contact__email { transition: color .15s, text-underline-offset .3s var(--ease); }
   .contact__email:hover { text-underline-offset: 3px; }
-  .hero__photo img { transition: filter 1.2s var(--ease); }
-  .hero__photo:hover img { filter: grayscale(.15) contrast(1.05) brightness(.9); }
-  .work h4 { transition: color .25s, translate .5s var(--spring); }
-  .work:hover h4 { color: var(--accent); translate: 6px 0; }
-  /* trait ocre qui pousse le long du projet survolé */
-  @media (hover: hover) and (min-width: 961px) {
-    .work::before { content: ''; position: absolute; left: -24px; top: 0; bottom: 0; width: 2px; background: var(--accent); transform: scaleY(0); transform-origin: top; transition: transform .6s var(--ease); }
-    .work + .work::before { top: 28px; }
-    .work:hover::before { transform: scaleY(1); }
-  }
 
-  /* Barre de lecture sous la nav (navigateurs qui gèrent animation-timeline) */
-  @supports (animation-timeline: scroll()) {
-    .nav::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); transform-origin: left; transform: scaleX(0); animation: read-progress linear both; animation-timeline: scroll(root); }
-    @keyframes read-progress { to { transform: scaleX(1); } }
-  }
-
-  /* Hero, au chargement */
+  /* Hero, au chargement : la seule séquence animée de la page */
   .motion .hero__word { animation: word-in 1.4s var(--ease) backwards; }
   @keyframes word-in { from { opacity: 0; translate: -50% 14%; clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
   .motion .hero__photo img { animation: photo-in 1.6s .15s var(--ease) backwards; }
@@ -328,16 +274,16 @@ img { display: block; max-width: 100%; }
   .motion .hero__name span { animation: line-up .9s .3s var(--ease) backwards; }
   .motion .hero__name span + span { animation-delay: .4s; }
   .motion .hero__role { animation: fade-up .8s .55s var(--ease) backwards; }
+  .motion .hero__intro { animation: fade-up .8s .62s var(--ease) backwards; }
   .motion .hero__actions { animation: fade-up .8s .7s var(--ease) backwards; }
-  .motion .hero__now-title { animation: fade-up .7s .6s var(--ease) backwards; }
-  .motion .hero__now li { animation: fade-up .7s var(--ease) backwards; animation-delay: calc(.68s + var(--i) * .08s); }
-  .motion .hero__where { animation: fade-up .7s 1s var(--ease) backwards; }
+  .motion .hero__right { animation: fade-up .8s .8s var(--ease) backwards; }
+  /* le mot PORTFOLIO glisse un peu moins vite que la page (--scroll posé par useHeroFx) */
+  .hero__word { transform: translate3d(0, calc(var(--scroll, 0px) * .15), 0); }
+  /* pendant l'ouverture, le hero attend */
+  .intro-hold .hero *, .intro-hold .hero__word { animation-play-state: paused !important; }
 
-  /* Titres et blocs */
-  .motion [data-reveal] .split__c { animation: char-up .8s var(--ease) backwards paused; animation-delay: calc(var(--i, 0) * .14s + var(--c) * .022s); }
-  @keyframes char-up { from { opacity: 0; transform: translateY(.42em) rotate(5deg); } }
   /* le « ? » du contact tombe et rebondit comme un ballon */
-  .motion .qmark { animation: q-bounce 1.1s .75s backwards paused; }
+  .motion .qmark { animation: q-bounce 1.1s .3s backwards paused; }
   @keyframes q-bounce {
     0% { opacity: 0; transform: translateY(-1.3em); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
     34% { opacity: 1; transform: translateY(0) scale(1.14, .82); animation-timing-function: cubic-bezier(0, .4, .5, 1); }
@@ -346,51 +292,7 @@ img { display: block; max-width: 100%; }
     82% { transform: translateY(-.07em); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
     92% { transform: translateY(0) scale(1.02, .98); }
   }
-  /* paragraphes : mot par mot, ligne après ligne (--l, --w posés par Lines) */
-  .motion .lines__w { animation: word-up .75s var(--ease) backwards; animation-delay: calc(var(--d0, 0s) + var(--l, 0) * .09s + var(--w, 0) * .014s); }
-  .motion [data-reveal] .lines__w { animation-play-state: paused; }
-  @keyframes word-up { from { opacity: 0; transform: translateY(.6em); } }
-  .motion .filter { animation: fade-up .8s .3s var(--ease) backwards paused; }
-  .motion .client { position: relative; border-top-color: transparent; }
-  .motion .client::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 1px; background: var(--line-2); transform-origin: left; animation: draw-x 1.1s var(--ease) backwards paused; }
-  .motion .client__head { animation: fade-up .8s .1s var(--ease) backwards paused; }
-  .motion .work { animation: fade-up .8s var(--ease) backwards paused; animation-delay: calc(.25s + var(--i) * .12s); }
-  .motion .timeline li { animation: fade-up .7s var(--ease) backwards paused; animation-delay: calc(var(--i) * .08s); }
-  .motion .skills { animation: fade-up .8s .2s var(--ease) backwards paused; }
-  .motion .contact__grid { animation: fade-up .8s .1s var(--ease) backwards paused; }
-
-  /* Hero : profondeur au défilement et photo qui s'incline vers la souris (variables posées par useHeroFx) */
-  .hero__word { transform: translate3d(0, calc(var(--scroll, 0px) * .15), 0); opacity: calc(1 - var(--sp, 0) * .9); }
-  .hero__photo { transform: translate3d(0, calc(var(--scroll, 0px) * .14), 0) perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
-  /* le texte reste net pendant qu'on le lit et ne s'efface qu'une fois le hero presque sorti */
-  .hero__left, .hero__right { opacity: calc(1 - max(0, var(--sp, 0) - .5) * 2.4); }
-  @media (max-width: 960px) { .hero__left, .hero__right { opacity: 1; } }
-  /* pendant l'ouverture, le hero attend */
-  .intro-hold .hero *, .intro-hold .hero__word { animation-play-state: paused !important; }
-
-  /* « En ce moment » : petit signal en direct */
-  .live::after { animation: live 2.4s 1.5s ease-out infinite; }
-  @keyframes live { 0% { opacity: .8; transform: scale(.6); } 70%, 100% { opacity: 0; transform: scale(1.9); } }
-
-  /* Nom dans la barre : vague de lettres au survol */
-  .nav__brand:hover .split__c { animation: hop .5s var(--ease); animation-delay: calc(var(--c) * .025s); }
-  @keyframes hop { 40% { transform: translateY(-4px); color: var(--accent); } }
-
-  /* Parcours : chaque ligne se trace, puis passe au rouge au survol */
-  .motion .timeline li { position: relative; border-top-color: transparent; }
-  .motion .timeline li::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 1px; background: var(--line); transform-origin: left; transition: background-color .3s, opacity .35s; animation: draw-x .9s var(--ease) backwards paused; animation-delay: calc(var(--i) * .08s); }
-  .motion .timeline li:first-child::before { background: var(--line-2); }
-  .motion .timeline li:hover::before { background: var(--accent); }
-  .motion .timeline li.is-out::before { opacity: 0; }
-  .timeline h3 { transition: translate .5s var(--spring); }
-  .timeline li:hover h3 { translate: 4px 0; }
-
-  /* Compétences : celles du quotidien s'allument une à une (rouge, puis blanc) */
-  .motion .skills .is-main { animation: lit .9s var(--ease) backwards paused; animation-delay: calc(.5s + var(--k, 0) * .11s); }
-  @keyframes lit { from { color: var(--muted); } 45% { color: var(--accent); } }
-
-  /* Lancement des animations en pause quand le bloc entre à l'écran */
-  .motion .is-in, .motion .is-in *, .motion .is-in::before, .motion .is-in::after, .motion .is-in *::before, .motion .is-in *::after { animation-play-state: running !important; }
+  .motion .is-in .qmark { animation-play-state: running; }
 }
 
 /* CV IMPRIMÉ
