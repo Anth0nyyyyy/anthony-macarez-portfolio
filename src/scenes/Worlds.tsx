@@ -2,6 +2,18 @@ import { cv } from '../data/cv';
 import { Court } from './Court';
 import { Terminal } from './Terminal';
 import { idx } from '../useMotion';
+import { Icon } from '../Icon';
+import { Split } from '../Split';
+import { replay } from '../useFun';
+
+// Bouton « Rejouer » : relance l'animation de la scène qui le contient.
+function Replay({ what }: { what: string }) {
+  return (
+    <button type="button" className="world__replay" aria-label={`Rejouer l'animation : ${what}`} onClick={(e) => replay(e.currentTarget.closest<HTMLElement>('.world__frame'))}>
+      <Icon name="replay" size={14} /> Rejouer
+    </button>
+  );
+}
 
 // Disposition en Y : code et terrain sur 2 colonnes, le jeu en dessous entre les 2 branches SVG.
 // Sous 960px, le Y est masqué et .worlds__row devient une rangée qu'on fait défiler au doigt.
@@ -11,7 +23,7 @@ export function Worlds() {
   return (
     <section id="univers" className="worlds container" aria-labelledby="worlds-title">
       <h2 id="worlds-title" className="worlds__title" data-reveal>
-        Code, terrain, manette
+        <Split text="Code, terrain, manette" />
       </h2>
 
       <div className="worlds__row">
@@ -19,6 +31,7 @@ export function Worlds() {
           <figure className="world world--code" data-reveal>
             <div className="world__frame">
               <Terminal />
+              <Replay what="terminal" />
             </div>
             <figcaption>{cv.worlds.code}</figcaption>
             <h3 className="world__name">Code</h3>
@@ -29,6 +42,7 @@ export function Worlds() {
           <figure className="world world--terrain" data-reveal>
             <div className="world__frame">
               <Court photo="./photo.jpg" name={fullName} />
+              <Replay what="tir au but" />
             </div>
             <figcaption>{cv.worlds.terrain}</figcaption>
             <h3 className="world__name">Terrain</h3>
@@ -55,6 +69,7 @@ export function Worlds() {
                   </li>
                 ))}
               </ol>
+              <Replay what="route du jeu" />
             </div>
             <figcaption>{cv.worlds.game}</figcaption>
           </figure>

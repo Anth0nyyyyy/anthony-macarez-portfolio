@@ -1,10 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { cv } from './data/cv';
 import { Icon } from './Icon';
 import { Worlds } from './scenes/Worlds';
 import { PrintCv } from './PrintCv';
 import { DotGrid } from './DotGrid';
 import { Pointer } from './Pointer';
+import { Intro } from './Intro';
+import { Split } from './Split';
+import { useHeroFx, useKonami } from './useFun';
 import { idx, useActiveSection, useReveal } from './useMotion';
 
 const sections = [
@@ -69,12 +72,26 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   usePrintTitle();
   useReveal();
+  useHeroFx();
+  const [cheat, setCheat] = useState(0);
+  useKonami(() => {
+    window.dispatchEvent(new Event('dots:burst'));
+    setCheat(Date.now());
+  });
+  useEffect(() => {
+    if (!cheat) return;
+    const t = window.setTimeout(() => setCheat(0), 3200);
+    return () => window.clearTimeout(t);
+  }, [cheat]);
+  // Rang de chaque compétence « principale » : elles s'allument l'une après l'autre.
+  let mainRank = 0;
   const active = useActiveSection(spiedIds);
   // Le CV téléchargeable est le PDF de public/ ; Ctrl+P imprime toujours la version de PrintCv.
   const cvPdf = './cv-anthony-macarez.pdf';
 
   return (
     <>
+      <Intro />
       <div className="screen">
         <DotGrid />
         <Pointer />
@@ -83,7 +100,7 @@ export default function App() {
         <header className="nav">
           <div className="container nav__inner">
             <a className="nav__brand" href="#top">
-              {fullName}
+              <Split text={fullName} />
             </a>
             <button
               className="nav__toggle"
@@ -143,7 +160,9 @@ export default function App() {
               </div>
 
               <div className="hero__right">
-                <h2 className="hero__now-title">En ce moment</h2>
+                <h2 className="hero__now-title">
+                  <span className="live" aria-hidden="true" /> En ce moment
+                </h2>
                 <ul className="hero__now">
                   {cv.now.map((n, i) => (
                     <li key={n} style={idx(i)}>{n}</li>
@@ -158,7 +177,9 @@ export default function App() {
 
           <section id="projets" className="block container">
             <header className="block__head" data-reveal>
-              <h2>Quatre projets, tous en production</h2>
+              <h2>
+                <Split text="Quatre projets, tous en production" />
+              </h2>
               <p>Deux pendant mon stage chez Wappli, deux pour le HC Mouscron, où je suis développeur bénévole.</p>
             </header>
 
@@ -192,7 +213,9 @@ export default function App() {
 
           <section id="parcours" className="block container">
             <header className="block__head" data-reveal>
-              <h2>Parcours et compétences</h2>
+              <h2>
+                <Split text="Parcours et compétences" />
+              </h2>
             </header>
             <div className="cv-grid">
               <ol className="timeline" aria-label="Parcours" data-reveal>
@@ -213,7 +236,7 @@ export default function App() {
                     <h3>{g.label}</h3>
                     <p>
                       {g.items.map((s, i) => (
-                        <span key={s.name} className={s.highlight ? 'is-main' : undefined}>
+                        <span key={s.name} className={s.highlight ? 'is-main' : undefined} style={s.highlight ? ({ '--k': mainRank++ } as CSSProperties) : undefined}>
                           {s.name}
                           {i < g.items.length - 1 && ', '}
                         </span>
@@ -234,9 +257,16 @@ export default function App() {
         <section id="contact" className="contact">
           <div className="container">
             <h2 className="contact__title" data-reveal>
-              <span style={idx(0)}>Un stage,</span>
-              <span style={idx(1)}>un poste,</span>
-              <span style={idx(2)}>un projet&nbsp;?</span>
+              <span style={idx(0)}>
+                <Split text="Un stage," />
+              </span>
+              <span style={idx(1)}>
+                <Split text="un poste," />
+              </span>
+              <span style={idx(2)}>
+                <Split text="un projet" />
+                &nbsp;<span className="qmark">?</span>
+              </span>
             </h2>
             <div className="contact__grid" data-reveal>
               <div>
@@ -270,6 +300,12 @@ export default function App() {
           </footer>
         </section>
       </div>
+
+      {cheat > 0 && (
+        <p key={cheat} className="toast" role="status">
+          <Icon name="gamepad" size={18} /> Code Konami activé : +30 vies.
+        </p>
+      )}
 
       <PrintCv />
     </>
