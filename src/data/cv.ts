@@ -5,7 +5,8 @@ export type Experience = {
   company: string;
   context: string;
   period: string;
-  projects: { name: string; points: string[] }[];
+  // shot : nom de la capture dans src/assets/projets/ (sans extension) ; voir le README de ce dossier.
+  projects: { name: string; shot?: string; points: string[] }[];
   stack: string[];
 };
 
@@ -77,10 +78,12 @@ export const cv = {
       projects: [
         {
           name: 'Site B2B et particuliers pour un traiteur',
+          shot: 'traiteur',
           points: ['Développé sur Odoo le site du client, pour ses ventes aux professionnels (B2B) et aux particuliers.'],
         },
         {
           name: 'Application métier pour une imprimerie',
+          shot: 'imprimerie',
           points: ['Développé une application sur mesure à partir d’un framework existant : gestion des tarifs, historique…'],
         },
       ],
@@ -94,6 +97,7 @@ export const cv = {
       projects: [
         {
           name: 'Site officiel du club',
+          shot: 'site-club',
           points: [
             'Conçu et développé le site de A à Z en React et TypeScript : architecture en composants, responsive mobile-first.',
             'Conçu le pipeline CI/CD (build, déploiement automatique) et mis en place l’hébergement.',
@@ -101,6 +105,7 @@ export const cv = {
         },
         {
           name: 'Application de gestion de caisse',
+          shot: 'caisse',
           points: [
             'Développé les modules ventes, stocks et comptes utilisateurs des événements du club.',
             'Interface utilisable sans formation par des bénévoles, en plein rush au comptoir.',

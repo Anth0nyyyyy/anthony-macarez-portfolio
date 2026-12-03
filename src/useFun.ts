@@ -126,8 +126,11 @@ export function useKonami(onWin: () => void) {
 // Relance depuis le début toutes les animations CSS d'un bloc : .is-replay les retire le temps
 // d'un recalcul de style, puis le navigateur les recrée. (getAnimations ne suffit pas :
 // une animation terminée n'y figure plus.)
+// L'événement « replay » prévient la scène (le terminal se vide, par exemple).
 export function replay(el: HTMLElement | null) {
-  if (!el || still()) return;
+  if (!el) return;
+  el.dispatchEvent(new Event('replay'));
+  if (still()) return;
   el.classList.add('is-replay');
   void el.offsetWidth;
   el.classList.remove('is-replay');
