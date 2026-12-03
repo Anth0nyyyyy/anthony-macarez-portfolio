@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import '@fontsource/big-shoulders-display/700';
 import '@fontsource/big-shoulders-display/800';
 import '@fontsource-variable/instrument-sans/wght';
+import '@fontsource-variable/instrument-sans/wght-italic.css';
 import App from './App';
 import './styles.css';
 

@@ -245,66 +245,97 @@ img { display: block; max-width: 100%; }
 }
 
 /* CV IMPRIMÉ
-   À l'impression on cache .screen et on affiche .cv.
+   À l'impression on cache .screen et on affiche .cv (fond sombre, une page A4).
    @page margin 0 : plus de place pour l'URL, la date et les numéros de page du navigateur,
-   les marges sont refaites avec le padding de .cv. */
+   les marges sont refaites avec le padding de .cv. print-color-adjust garde les fonds sombres
+   même si « Graphiques d'arrière-plan » est décoché. */
 @media screen {
   .cv { display: none; }
 }
 
 @media print {
   @page { size: A4; margin: 0; }
-  html, body { background: #fff !important; color: #16161a; }
+  html, body { background: #0c0b0b !important; }
   .screen { display: none !important; }
+  .cv, .cv * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
   .cv {
-    --ink: #16161a;
-    --soft: #57544f;
-    --rule: #dbd7d0;
-    --accent: #c8161a;
+    --ink: #f3eee8;
+    --soft: #a69d95;
+    --rule: rgba(243, 238, 232, .16);
+    --accent: #e0261c;
+    --card: #151313;
     display: block;
     width: 210mm;
-    padding: 16mm 16mm 14mm;
-    font: 400 9.8pt/1.5 var(--sans);
+    height: 296.6mm;
+    overflow: hidden;
+    padding: 10mm 11mm 9mm;
+    background: #0c0b0b;
+    font: 400 8.9pt/1.5 var(--sans);
     color: var(--ink);
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
   }
+  .cv .icon { color: var(--accent); }
+  .cv__mono, .cv__tagline, .cv__date, .cv__stack, .cv__qrsub { font-family: var(--mono); }
 
-  .cv__head { display: grid; grid-template-columns: 24mm minmax(0, 1fr) auto; gap: 6mm; align-items: center; padding-bottom: 5mm; border-bottom: 1.6pt solid var(--ink); }
-  .cv__photo { width: 24mm; height: 24mm; object-fit: cover; border-radius: 1.2mm; }
-  .cv__name { font: 800 30pt/.9 var(--display); text-transform: uppercase; }
-  .cv__title { margin-top: 2mm; font-size: 11pt; font-weight: 600; color: var(--accent); }
-  .cv__contact { text-align: right; font-size: 8.6pt; line-height: 1.62; color: var(--soft); }
-  .cv__mail { color: var(--ink); font-weight: 600; }
+  /* En-tête */
+  .cv__head { display: grid; grid-template-columns: minmax(0, 1fr) 54mm; gap: 8mm; align-items: start; }
+  .cv__name { font: 700 34pt/1 var(--sans); letter-spacing: -.02em; }
+  .cv__name span { color: var(--accent); }
+  .cv__title { margin-top: 2mm; font-size: 15pt; font-style: italic; font-weight: 500; }
+  .cv__tagline { margin-top: 2.2mm; font-size: 9pt; letter-spacing: .04em; color: var(--soft); }
+  .cv__tagline span { color: var(--accent); }
+  .cv__bar { display: block; width: 18mm; height: .9mm; margin: 2.4mm 0 3.4mm; background: var(--accent); }
+  .cv__contact { display: grid; grid-template-columns: auto auto; justify-content: start; font-size: 8.8pt; }
+  .cv__contact ul + ul { margin-left: 5mm; padding-left: 5mm; border-left: .6pt solid var(--rule); }
+  .cv__contact li { display: flex; align-items: center; gap: 2.4mm; line-height: 1.9; }
+  .cv__contact .icon { width: 3.6mm; height: 3.6mm; }
+  .cv__qrcard { padding: 5mm 5mm 4mm; border: .8pt solid var(--accent); border-radius: 4mm; background: var(--card); text-align: center; }
+  .cv__qr { display: block; width: 33mm; height: 33mm; margin: 0 auto; border-radius: 2mm; }
+  .cv__qrlabel { margin-top: 3mm; font-size: 9.4pt; font-weight: 700; }
+  .cv__qrsub { margin-top: .6mm; font-size: 7.6pt; color: var(--accent); }
 
-  .cv__cols { display: grid; grid-template-columns: minmax(0, 1fr) 57mm; gap: 8mm; margin-top: 8mm; }
-  .cv__side { padding-left: 6mm; border-left: .6pt solid var(--rule); }
-  .cv__block + .cv__block { margin-top: 7.5mm; }
-  .cv__block h2 { margin-bottom: 2.6mm; padding-bottom: 1.3mm; border-bottom: .6pt solid var(--rule); font: 800 12.5pt/1 var(--display); text-transform: uppercase; letter-spacing: .02em; color: var(--accent); }
-  .cv__block > p { color: #2f2d2a; }
+  /* Colonnes */
+  .cv__cols { display: grid; grid-template-columns: 68mm minmax(0, 1fr); gap: 8mm; margin-top: 6mm; }
+  .cv__side { padding: 6mm 6mm 5mm; border: .8pt solid var(--accent); border-radius: 5mm; background: var(--card); }
+  .cv__photo { display: block; width: 31mm; height: 31mm; margin: 0 auto 4.5mm; border: .9mm solid var(--accent); border-radius: 50%; object-fit: cover; }
+  .cv__block + .cv__block { margin-top: 5mm; }
+  .cv__block h2 { display: flex; align-items: center; gap: 2.4mm; font: italic 700 14pt/1 var(--sans); }
+  .cv__block h2 .icon { width: 4.6mm; height: 4.6mm; }
+  .cv__main .cv__block h2 { margin-bottom: 3.6mm; padding-bottom: 2.4mm; border-bottom: .8pt solid rgba(224, 38, 28, .55); }
+  .cv__side .cv__block h2 { margin-bottom: 2.6mm; }
+  .cv__profile { font-size: 8.8pt; line-height: 1.6; color: #ddd6cf; }
 
+  .cv__skills + .cv__skills { margin-top: 2.6mm; }
+  .cv__skills h3 { margin-bottom: 1.4mm; font-size: 7.6pt; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+  .cv__pills { display: flex; flex-wrap: wrap; gap: 1.4mm; }
+  .cv__pills li { padding: .5mm 2.2mm; border: .6pt solid rgba(243, 238, 232, .3); border-radius: 1.6mm; font-size: 8.2pt; }
+  .cv__pills .is-main { border-color: var(--accent); }
+
+  .cv__langs li { display: flex; justify-content: space-between; align-items: center; gap: 4mm; font-size: 8.8pt; }
+  .cv__langs li + li { margin-top: 2mm; }
+  .cv__meter { position: relative; flex: 0 0 26mm; height: 1.3mm; border-radius: 1mm; background: rgba(243, 238, 232, .14); }
+  .cv__meter span { position: absolute; inset: 0 auto 0 0; border-radius: 1mm; background: var(--accent); }
+
+  /* Expérience, formation, intérêts */
+  .cv__xp { padding-left: 4.5mm; border-left: .8pt solid var(--rule); break-inside: avoid; }
+  .cv__xp + .cv__xp { margin-top: 4mm; }
   .cv__line { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
-  .cv__line h3 { font-size: 10.2pt; font-weight: 700; }
-  .cv__date { flex-shrink: 0; font-size: 8.5pt; font-weight: 600; color: var(--soft); font-variant-numeric: tabular-nums; }
-  .cv__where { font-size: 8.8pt; color: var(--soft); }
-
-  .cv__xp { break-inside: avoid; }
-  .cv__xp + .cv__xp { margin-top: 6mm; }
-  .cv__bullets { margin-top: 1.8mm; }
-  .cv__bullets li { position: relative; padding-left: 4mm; color: #2f2d2a; }
-  .cv__bullets li + li { margin-top: 1.4mm; }
-  .cv__bullets li::before { content: ''; position: absolute; left: .4mm; top: .66em; width: 1.6mm; height: .5mm; background: var(--accent); }
-  .cv__bullets b { color: var(--ink); font-weight: 650; }
-  .cv__stack { margin-top: 1.8mm; font-size: 8.4pt; color: var(--soft); }
-  .cv__edu { break-inside: avoid; }
+  .cv__line h3 { font-size: 11pt; font-weight: 700; }
+  .cv__date { flex-shrink: 0; font-size: 8pt; color: var(--accent); }
+  .cv__where { margin-top: .4mm; font-size: 8.6pt; color: var(--soft); }
+  .cv__project { margin-top: 2.2mm; }
+  .cv__project h4 { font-size: 9pt; font-weight: 700; }
+  .cv__bullets { margin-top: 1mm; }
+  .cv__bullets li { position: relative; padding-left: 4mm; color: #ddd6cf; }
+  .cv__bullets li + li { margin-top: .8mm; }
+  .cv__bullets li::before { content: ''; position: absolute; left: .8mm; top: .62em; width: 1.1mm; height: 1.1mm; border-radius: 50%; background: var(--ink); }
+  .cv__stack { margin-top: 2mm; font-size: 7.6pt; color: var(--soft); }
+  .cv__edu { padding-left: 4.5mm; border-left: .8pt solid var(--rule); break-inside: avoid; }
   .cv__edu + .cv__edu { margin-top: 3mm; }
-
-  .cv__skills + .cv__skills { margin-top: 3.2mm; }
-  .cv__skills h3 { margin-bottom: .4mm; font-size: 8.6pt; font-weight: 700; color: var(--ink); }
-  .cv__skills p { font-size: 9.4pt; color: var(--soft); }
-  .cv__skills b { color: var(--ink); font-weight: 650; }
-  .cv__hint { margin-top: 2.6mm; font-size: 7.8pt; color: var(--soft); }
-  .cv__list li + li { margin-top: 1.5mm; }
-  .cv__list b { font-weight: 650; }
+  .cv__edu .cv__line h3 { font-size: 10pt; }
+  .cv__interests { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .cv__interests li { display: flex; gap: 3mm; align-items: flex-start; }
+  .cv__interests .icon { width: 6mm; height: 6mm; margin-top: .4mm; }
+  .cv__interests b { font-size: 9.4pt; }
+  .cv__interests p { font-size: 8.4pt; line-height: 1.45; color: var(--soft); }
 }

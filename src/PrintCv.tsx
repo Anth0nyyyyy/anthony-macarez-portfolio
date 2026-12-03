@@ -1,59 +1,136 @@
+import qrcode from 'qrcode-generator';
 import { cv } from './data/cv';
+import { Icon } from './Icon';
 
-// Version A4 du CV : cachée à l'écran, affichée seulement à l'impression (@media print dans styles.css).
+// Version A4 du CV, fond sombre : cachée à l'écran, affichée seulement à l'impression (@media print dans styles.css).
 
 const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
-const fullName = `${cv.firstName} ${cv.lastName}`;
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
+// Le QR code mène au site en production s'il est renseigné, sinon au portfolio.
+const qrTarget = cv.liveSite || cv.portfolio;
+const qrLabel = cv.liveSite ? 'Scannez : site en prod' : 'Scannez : mon portfolio';
+
+// QR code en SVG : un carré par module foncé, 4 modules de marge blanche autour.
+function Qr({ text }: { text: string }) {
+  const qr = qrcode(0, 'M');
+  qr.addData(text);
+  qr.make();
+  const n = qr.getModuleCount();
+  let d = '';
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+  }
+  return (
+    <svg className="cv__qr" viewBox={`-4 -4 ${n + 8} ${n + 8}`} shapeRendering="crispEdges" aria-hidden="true">
+      <rect x={-4} y={-4} width={n + 8} height={n + 8} fill="#fff" />
+      <path d={d} fill="#000" />
+    </svg>
+  );
+}
 
 export function PrintCv() {
+  const tagline = cv.tagline.slice(0, -1);
+  const taglineAccent = cv.tagline[cv.tagline.length - 1];
+
   return (
     <article className="cv">
       <header className="cv__head">
-        <img className="cv__photo" src="./photo.jpg" alt="" />
         <div>
-          <h1 className="cv__name">{fullName}</h1>
+          <h1 className="cv__name">
+            {cv.firstName} <span>{cv.lastName}</span>
+          </h1>
           <p className="cv__title">{cv.title}</p>
+          <p className="cv__tagline">
+            {'< '}
+            {tagline.join(' · ')} · <span>{taglineAccent}</span>
+            {' />'}
+          </p>
+          <span className="cv__bar" />
+          <div className="cv__contact">
+            <ul>
+              <li><Icon name="pin" /> {cv.location}</li>
+              <li><Icon name="mail" /> {cv.email}</li>
+            </ul>
+            <ul>
+              <li><Icon name="github" /> {host(cv.github)}</li>
+              <li><Icon name="linkedin" /> {host(cv.linkedin)}</li>
+              <li><Icon name="car" /> {cv.license}</li>
+            </ul>
+          </div>
         </div>
-        <ul className="cv__contact">
-          <li className="cv__mail">{cv.email}</li>
-          <li>{cv.location}</li>
-          <li>{host(cv.linkedin)}</li>
-          <li>{host(cv.github)}</li>
-        </ul>
+
+        <div className="cv__qrcard">
+          <Qr text={qrTarget} />
+          <p className="cv__qrlabel">{qrLabel}</p>
+          <p className="cv__qrsub">React · TypeScript</p>
+        </div>
       </header>
 
       <div className="cv__cols">
-        <div className="cv__main">
+        <aside className="cv__side">
+          <img className="cv__photo" src="./photo.jpg" alt="" />
+
           <section className="cv__block">
-            <h2>Profil</h2>
-            <p>{cv.about}</p>
+            <h2><Icon name="user" /> Profil</h2>
+            <p className="cv__profile">
+              {cv.about} Je cherche {lowerFirst(cv.lookingFor)}
+            </p>
           </section>
 
           <section className="cv__block">
-            <h2>Expérience</h2>
+            <h2><Icon name="code" /> Compétences</h2>
+            {cv.skills.map((g) => (
+              <div key={g.label} className="cv__skills">
+                <h3>{g.label}</h3>
+                <ul className="cv__pills">
+                  {g.items.map((s) => (
+                    <li key={s.name} className={s.highlight ? 'is-main' : undefined}>{s.name}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </section>
+
+          <section className="cv__block">
+            <h2><Icon name="globe" /> Langues</h2>
+            <ul className="cv__langs">
+              {cv.languages.map((l) => (
+                <li key={l.name}>
+                  <span>{l.name} · {l.short}</span>
+                  <span className="cv__meter"><span style={{ width: `${l.bar * 100}%` }} /></span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </aside>
+
+        <div className="cv__main">
+          <section className="cv__block">
+            <h2><Icon name="briefcase" /> Expérience et projets</h2>
             {cv.experiences.map((xp) => (
               <div key={xp.company} className="cv__xp">
                 <div className="cv__line">
                   <h3>{xp.role}</h3>
                   <span className="cv__date">{xp.period}</span>
                 </div>
-                <p className="cv__where">
-                  {xp.company}, {xp.context.toLowerCase()}
-                </p>
-                <ul className="cv__bullets">
-                  {xp.projects.map((p) => (
-                    <li key={p.name}>
-                      <b>{p.name}</b>, en production. {p.points.join(' ')}
-                    </li>
-                  ))}
-                </ul>
-                <p className="cv__stack">{xp.stack.join(', ')}</p>
+                <p className="cv__where">{xp.company} · {xp.context.toLowerCase()}</p>
+                {xp.projects.map((p) => (
+                  <div key={p.name} className="cv__project">
+                    <h4>{p.name}</h4>
+                    <ul className="cv__bullets">
+                      {p.points.map((pt) => <li key={pt}>{pt}</li>)}
+                    </ul>
+                  </div>
+                ))}
+                <p className="cv__stack">{xp.stack.join(' · ')}</p>
               </div>
             ))}
           </section>
 
           <section className="cv__block">
-            <h2>Formation</h2>
+            <h2><Icon name="cap" /> Formation</h2>
             {cv.education.map((e) => (
               <div key={e.title} className="cv__edu">
                 <div className="cv__line">
@@ -62,59 +139,27 @@ export function PrintCv() {
                 </div>
                 <p className="cv__where">
                   {e.school}
-                  {e.detail && `, ${e.detail.toLowerCase()}`}
+                  {e.detail && ` · ${e.detail.toLowerCase()}`}
                 </p>
               </div>
             ))}
           </section>
-        </div>
-
-        <aside className="cv__side">
-          <section className="cv__block">
-            <h2>Compétences</h2>
-            {cv.skills.map((g) => (
-              <div key={g.label} className="cv__skills">
-                <h3>{g.label}</h3>
-                <p>
-                  {g.items.map((s, i) => (
-                    <span key={s.name}>
-                      {s.highlight ? <b>{s.name}</b> : s.name}
-                      {i < g.items.length - 1 && ', '}
-                    </span>
-                  ))}
-                </p>
-              </div>
-            ))}
-            <p className="cv__hint">En gras : utilisé au quotidien.</p>
-          </section>
 
           <section className="cv__block">
-            <h2>Langues</h2>
-            <ul className="cv__list">
-              {cv.languages.map((l) => (
-                <li key={l.name}>
-                  <b>{l.name}</b>, {l.level}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="cv__block">
-            <h2>En dehors du code</h2>
-            <ul className="cv__list">
+            <h2><Icon name="heart" /> Centres d’intérêt</h2>
+            <ul className="cv__interests">
               {cv.interests.map((i) => (
                 <li key={i.name}>
-                  <b>{i.name}</b> : {i.detail}.
+                  <Icon name={i.name === 'Handball' ? 'ball' : 'gamepad'} size={22} />
+                  <div>
+                    <b>{i.name}</b>
+                    <p>{capitalize(i.detail)}</p>
+                  </div>
                 </li>
               ))}
             </ul>
           </section>
-
-          <section className="cv__block">
-            <h2>Ce que je cherche</h2>
-            <p>{cv.lookingFor}</p>
-          </section>
-        </aside>
+        </div>
       </div>
     </article>
   );
