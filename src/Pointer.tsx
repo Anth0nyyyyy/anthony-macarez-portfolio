@@ -7,9 +7,10 @@ import { useEffect, useRef } from 'react';
 const HOVERABLE = 'a, button';
 const ON_RED = '.btn--primary'; // sur fond rouge, l'anneau passe en crème pour rester visible
 const SPOT = '.world__frame, .client';
-const FOLLOW = 0.28; // part de la distance rattrapée à chaque image
+const FOLLOW = 0.2; // part de la distance rattrapée à chaque image
 const MAGNET = '.btn';
-const PULL = 0.28; // le bouton suit 28 % de l'écart entre la souris et son centre
+const PULL = 0.1; // le bouton suit 10 % de l'écart entre la souris et son centre…
+const PULL_MAX = 4; // …sans jamais bouger de plus de 4 px
 
 export function Pointer() {
   const ref = useRef<HTMLDivElement>(null);
@@ -62,8 +63,9 @@ export function Pointer() {
       if (pulled && pulled !== btn) release();
       if (btn) {
         const r = btn.getBoundingClientRect();
-        const dx = (e.clientX - r.left - r.width / 2) * PULL;
-        const dy = (e.clientY - r.top - r.height / 2) * PULL;
+        const clamp = (v: number) => Math.max(-PULL_MAX, Math.min(PULL_MAX, v));
+        const dx = clamp((e.clientX - r.left - r.width / 2) * PULL);
+        const dy = clamp((e.clientY - r.top - r.height / 2) * PULL);
         btn.style.translate = `${dx.toFixed(1)}px ${dy.toFixed(1)}px`;
         pulled = btn;
       }

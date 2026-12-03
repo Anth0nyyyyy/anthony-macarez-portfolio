@@ -42,24 +42,24 @@ img { display: block; max-width: 100%; }
 .screen > main, .screen > .contact { position: relative; z-index: 1; }
 
 /* CURSEUR + PROJECTEUR (Pointer) : seulement à la souris */
-.cur { position: fixed; top: 0; left: 0; z-index: 999; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 1.5px solid var(--red); border-radius: 50%; pointer-events: none; opacity: 0; transition: width .3s, height .3s, margin .3s, background-color .3s, border-color .3s, opacity .3s; }
+.cur { position: fixed; top: 0; left: 0; z-index: 999; width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 1.5px solid var(--red); border-radius: 50%; pointer-events: none; opacity: 0; transition: width .25s, height .25s, margin .25s, background-color .25s, border-color .25s, opacity .25s; }
 .cur.is-on { opacity: 1; }
-.cur.is-big { width: 44px; height: 44px; margin: -22px 0 0 -22px; background: rgba(224, 38, 28, .16); }
+.cur.is-big { width: 38px; height: 38px; margin: -19px 0 0 -19px; background: rgba(224, 38, 28, .12); }
 .cur.is-light { border-color: var(--text); background: rgba(238, 232, 224, .12); }
-.cur.is-down { width: 10px; height: 10px; margin: -5px 0 0 -5px; }
-.cur.is-big.is-down { width: 36px; height: 36px; margin: -18px 0 0 -18px; }
-/* boutons magnétiques : Pointer règle `translate`, la transition adoucit le mouvement et le retour */
-.has-cur .btn { transition: background-color .15s, border-color .15s, translate .4s cubic-bezier(.22, 1, .36, 1); }
+.cur.is-down { width: 8px; height: 8px; margin: -4px 0 0 -4px; }
+.cur.is-big.is-down { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+/* boutons magnétiques (très légers) : Pointer règle `translate`, la transition adoucit le mouvement et le retour */
+.has-cur .btn { transition: background-color .15s, border-color .15s, translate .6s cubic-bezier(.25, .8, .3, 1); }
 .has-cur, .has-cur * { cursor: none !important; }
 
 .world__frame, .client { position: relative; --sx: -999px; --sy: -999px; }
-.world__frame::before, .world__frame::after, .client::after { content: ''; position: absolute; pointer-events: none; opacity: 0; transition: opacity .4s; }
+.world__frame::before, .world__frame::after, .client::after { content: ''; position: absolute; pointer-events: none; opacity: 0; transition: opacity .5s; }
 /* reflet dans la carte */
-.world__frame::before { inset: 0; z-index: 2; background: radial-gradient(240px circle at var(--sx) var(--sy), rgba(224, 38, 28, .12), transparent 65%); }
+.world__frame::before { inset: 0; z-index: 2; background: radial-gradient(200px circle at var(--sx) var(--sy), rgba(224, 38, 28, .09), transparent 70%); }
 /* bord qui s'allume : un dégradé masqué pour ne garder que le liseré de 1px */
 .world__frame::after {
   inset: 0; z-index: 3; padding: 1px;
-  background: radial-gradient(260px circle at var(--sx) var(--sy), rgba(224, 38, 28, .95), transparent 70%);
+  background: radial-gradient(180px circle at var(--sx) var(--sy), rgba(224, 38, 28, .85), transparent 75%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
@@ -67,8 +67,8 @@ img { display: block; max-width: 100%; }
 .client::after {
   inset: -1px 0 0; z-index: -1;
   background:
-    radial-gradient(260px circle at var(--sx) 0, rgba(224, 38, 28, .95), transparent 70%) top / 100% 1px no-repeat,
-    radial-gradient(320px circle at var(--sx) var(--sy), rgba(224, 38, 28, .07), transparent 70%);
+    radial-gradient(220px circle at var(--sx) 0, rgba(224, 38, 28, .85), transparent 75%) top / 100% 1px no-repeat,
+    radial-gradient(280px circle at var(--sx) var(--sy), rgba(224, 38, 28, .06), transparent 72%);
 }
 .world__frame.is-lit::before, .world__frame.is-lit::after, .client.is-lit::after { opacity: 1; }
 @media (hover: none) { .world__frame::before, .world__frame::after, .client::after { display: none; } }
