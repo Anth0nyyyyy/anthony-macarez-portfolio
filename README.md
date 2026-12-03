@@ -26,10 +26,10 @@ Le workflow `.github/workflows/ci.yml` build le site (`tsc` + `vite build`) à c
 
 ## Déployer
 
-Le repo est privé : le code reste privé, mais le site déployé, lui, est public.
+Site en ligne : https://anth0nyyyyy.github.io/anthony-macarez-portfolio/
 
-- **GitHub Pages** : demande un compte GitHub Pro pour un repo privé. Settings → Pages → Source : *GitHub Actions*, puis Actions → *Deploy to GitHub Pages* → *Run workflow* (`.github/workflows/deploy.yml`, lancement manuel).
-- **Vercel / Netlify** (gratuit, même avec un repo privé) : import du repo, preset Vite, build `npm run build`, dossier `dist`.
+- **GitHub Pages** (actif) : chaque push sur `main` lance `.github/workflows/deploy.yml`, qui build et déploie. Relance manuelle : Actions → *Deploy to GitHub Pages* → *Run workflow*.
+- **Vercel / Netlify** (alternative) : import du repo, preset Vite, build `npm run build`, dossier `dist`.
 
 ## Structure
 
