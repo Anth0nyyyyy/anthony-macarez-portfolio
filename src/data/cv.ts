@@ -1,0 +1,164 @@
+// Tout le contenu du site et du CV imprimé est ici : modifie ce fichier, pas les composants.
+
+export type Experience = {
+  role: string;
+  company: string;
+  context: string;
+  period: string;
+  projects: { name: string; points: string[] }[];
+  stack: string[];
+};
+
+export type SkillGroup = { label: string; items: { name: string; highlight?: boolean }[] };
+
+// Une étape de la route « jeu vidéo » : la première est celle en cours.
+export type Step = { when: string; title: string; detail: string };
+
+export const cv = {
+  firstName: 'Anthony',
+  lastName: 'Macarez',
+  title: 'Développeur web et applicatif',
+  location: 'Mouscron, Belgique',
+  email: 'antho.mcrz@gmail.com',
+  github: 'https://github.com/ANTH0NYYYYY',
+  linkedin: 'https://www.linkedin.com/in/anthony-macarez-7bb3363b9/',
+  // URL d'un site en production à mettre en avant (bouton dans le hero). Vide = pas de bouton.
+  liveSite: '', // ex. 'https://www.hcmouscron.be'
+
+  intro:
+    'Je code des sites et des applications qui tournent en production : quatre projets livrés, ' +
+    'en stage chez Wappli et pour mon club de handball.',
+
+  // Colonne de droite du hero.
+  now: [
+    'En stage chez Wappli jusqu’en décembre 2026.',
+    'En bachelier d’informatique à la HELHa, diplôme en 2027.',
+    'En train de développer un jeu sur Roblox.',
+    'Toujours en compétition avec le HC Mouscron.',
+  ],
+
+  // Profil du CV imprimé.
+  about:
+    'Jeune développeur avec déjà quatre projets livrés en production, chez Wappli et pour le HC Mouscron. ' +
+    'À l’aise en front comme en back, je conçois aussi la mise en production (CI/CD, hébergement).',
+
+  lookingFor:
+    'Une équipe bienveillante qui prend le temps de bien faire : entraide, revues de code et qualité plutôt que précipitation.',
+
+  contactLine: 'Ou juste une question : écris-moi directement, je réponds vite.',
+
+  // Section « Code, terrain, manette ».
+  worlds: {
+    code:
+      'Chaque push sur main met le site du HC Mouscron en ligne. J’ai monté ce pipeline de bout en bout, du build à l’hébergement.',
+    terrain: '11 saisons en compétition au HC Mouscron, le club dont je code aussi le site et la caisse.',
+    game: 'Le jeu vidéo, c’est mon projet au long cours.',
+  },
+
+  gameRoad: [
+    { when: 'Maintenant', title: 'Mon jeu Roblox', detail: 'Je le développe en Luau, dans Roblox Studio.' },
+    { when: 'Juin 2027', title: 'Fin du bachelier', detail: 'Dernière ligne droite à la HELHa.' },
+    { when: 'Ensuite', title: 'Un gros jeu sur Unity', detail: 'En C#, le langage de mon stage chez Wappli.' },
+  ] satisfies Step[],
+
+  experiences: [
+    {
+      role: 'Stagiaire développeur',
+      company: 'Wappli',
+      context: 'Stage',
+      period: '09/2026 – 12/2026',
+      projects: [
+        {
+          name: 'Site B2B et particuliers pour un traiteur',
+          points: ['Développé sur Odoo le site du client, pour ses ventes aux professionnels (B2B) et aux particuliers.'],
+        },
+        {
+          name: 'Application métier pour une imprimerie',
+          points: ['Développé une application sur mesure à partir d’un framework existant : gestion des tarifs, historique…'],
+        },
+      ],
+      stack: ['C#', 'Entity Framework', 'Odoo', 'HTML', 'CSS', 'JavaScript'],
+    },
+    {
+      role: 'Développeur web et applicatif',
+      company: 'HC Mouscron',
+      context: 'Bénévole',
+      period: 'Depuis 06/2025',
+      projects: [
+        {
+          name: 'Site officiel du club',
+          points: [
+            'Conçu et développé le site de A à Z en React et TypeScript : architecture en composants, responsive mobile-first.',
+            'Conçu le pipeline CI/CD (build, déploiement automatique) et mis en place l’hébergement.',
+          ],
+        },
+        {
+          name: 'Application de gestion de caisse',
+          points: [
+            'Développé les modules ventes, stocks et comptes utilisateurs des événements du club.',
+            'Interface utilisable sans formation par des bénévoles, en plein rush au comptoir.',
+          ],
+        },
+      ],
+      stack: ['React', 'TypeScript', 'Git', 'CI/CD', 'Hébergement'],
+    },
+  ] satisfies Experience[],
+
+  // highlight : ce que j'utilise au quotidien (mis en avant sur le site et le CV).
+  skills: [
+    {
+      label: 'Front-end',
+      items: [
+        { name: 'HTML5', highlight: true },
+        { name: 'CSS3', highlight: true },
+        { name: 'JavaScript', highlight: true },
+        { name: 'React', highlight: true },
+        { name: 'Angular', highlight: true },
+        { name: 'TypeScript' },
+      ],
+    },
+    {
+      label: 'Back-end et données',
+      items: [
+        { name: 'C#', highlight: true },
+        { name: 'Entity Framework', highlight: true },
+        { name: 'Odoo' },
+        { name: 'SQL / MySQL' },
+        { name: 'Java' },
+      ],
+    },
+    {
+      label: 'DevOps et outils',
+      items: [{ name: 'Conception CI/CD', highlight: true }, { name: 'Git' }, { name: 'GitHub Actions' }, { name: 'Docker' }],
+    },
+    {
+      label: 'Jeu vidéo',
+      items: [{ name: 'Luau' }, { name: 'Roblox Studio' }],
+    },
+  ] satisfies SkillGroup[],
+
+  education: [
+    {
+      title: 'Bachelier en technologie de l’informatique',
+      school: 'HELHa, Tournai',
+      detail: 'Développement, bases de données',
+      period: '2023 – 2027',
+    },
+    {
+      title: 'CESS, transition technique informatique',
+      school: 'Institut Saint-Charles, Luingne',
+      detail: '',
+      period: '2023',
+    },
+  ],
+
+  languages: [
+    { name: 'Français', level: 'langue maternelle' },
+    { name: 'Anglais', level: 'niveau B2' },
+  ],
+
+  interests: [
+    { name: 'Handball', detail: '11 saisons en compétition au HC Mouscron' },
+    { name: 'Jeu vidéo', detail: 'un jeu Roblox en cours (Luau), puis un projet plus ambitieux sur Unity après le bachelier' },
+  ],
+};

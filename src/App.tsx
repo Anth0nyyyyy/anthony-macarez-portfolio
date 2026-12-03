@@ -1,0 +1,263 @@
+import { useEffect, useState } from 'react';
+import { cv } from './data/cv';
+import { Icon } from './Icon';
+import { Worlds } from './scenes/Worlds';
+import { PrintCv } from './PrintCv';
+
+const sections = [
+  { id: 'projets', label: 'Projets' },
+  { id: 'univers', label: 'Univers' },
+  { id: 'parcours', label: 'Parcours' },
+  { id: 'contact', label: 'Contact' },
+];
+
+const fullName = `${cv.firstName} ${cv.lastName}`;
+// « a, b et c »
+const list = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} et ${items[items.length - 1]}`);
+
+// Parcours et formation sur une seule ligne de temps.
+const timeline = [
+  ...cv.experiences.map((xp) => ({ period: xp.period, title: xp.role, where: `${xp.company}, ${xp.context.toLowerCase()}` })),
+  ...cv.education.map((e) => ({ period: e.period, title: e.title, where: e.school })),
+];
+
+// Le nom du fichier PDF proposé par le navigateur vient du titre de la page.
+function usePrintTitle() {
+  useEffect(() => {
+    const original = document.title;
+    const before = () => (document.title = `CV ${fullName}`);
+    const after = () => (document.title = original);
+    window.addEventListener('beforeprint', before);
+    window.addEventListener('afterprint', after);
+    return () => {
+      window.removeEventListener('beforeprint', before);
+      window.removeEventListener('afterprint', after);
+    };
+  }, []);
+}
+
+function CopyEmail() {
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const t = window.setTimeout(() => setCopied(false), 2200);
+    return () => window.clearTimeout(t);
+  }, [copied]);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(cv.email);
+      setCopied(true);
+    } catch {
+      window.location.href = `mailto:${cv.email}`;
+    }
+  };
+
+  return (
+    <button type="button" className="btn" onClick={copy} aria-live="polite">
+      <Icon name={copied ? 'check' : 'copy'} /> {copied ? 'Adresse copiée' : 'Copier l’adresse'}
+    </button>
+  );
+}
+
+export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  usePrintTitle();
+  const printCv = () => window.print();
+
+  return (
+    <>
+      <div className="screen">
+        <a className="skip-link" href="#projets">Aller au contenu</a>
+
+        <header className="nav">
+          <div className="container nav__inner">
+            <a className="nav__brand" href="#top">
+              {fullName}
+            </a>
+            <button
+              className="nav__toggle"
+              aria-expanded={menuOpen}
+              aria-controls="nav-links"
+              aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+              onClick={() => setMenuOpen((o) => !o)}
+            >
+              <Icon name={menuOpen ? 'close' : 'menu'} size={22} />
+            </button>
+            <nav id="nav-links" className={`nav__links ${menuOpen ? 'open' : ''}`} aria-label="Sections">
+              {sections.map((s) => (
+                <a key={s.id} href={`#${s.id}`} onClick={() => setMenuOpen(false)}>
+                  {s.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </header>
+
+        <main id="top">
+          <section className="hero">
+            <p className="hero__word" aria-hidden="true">
+              Portfolio
+            </p>
+            <div className="container hero__grid">
+              <div className="hero__photo">
+                <img src="./photo.jpg" alt={`Portrait de ${fullName}`} width={400} height={400} />
+              </div>
+
+              <div className="hero__left">
+                <h1 className="hero__name">
+                  <span>{cv.firstName}</span>
+                  <span>{cv.lastName}</span>
+                </h1>
+                <p className="hero__role">{cv.title}</p>
+                <p className="hero__intro">{cv.intro}</p>
+                <div className="hero__actions">
+                  <a className="btn btn--primary" href={`mailto:${cv.email}`}>
+                    <Icon name="mail" /> Écrire un mail
+                  </a>
+                  <button type="button" className="btn" onClick={printCv}>
+                    <Icon name="download" /> Télécharger le CV
+                  </button>
+                  {cv.liveSite && (
+                    <a className="btn" href={cv.liveSite} target="_blank" rel="noreferrer">
+                      <Icon name="globe" /> Voir le site en ligne
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              <div className="hero__right">
+                <h2 className="hero__now-title">En ce moment</h2>
+                <ul className="hero__now">
+                  {cv.now.map((n) => (
+                    <li key={n}>{n}</li>
+                  ))}
+                </ul>
+                <p className="hero__where">
+                  <Icon name="pin" /> {cv.location}
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="projets" className="block container">
+            <header className="block__head">
+              <h2>Quatre projets, tous en production</h2>
+              <p>Deux pendant mon stage chez Wappli, deux pour le HC Mouscron, où je suis développeur bénévole.</p>
+            </header>
+
+            {cv.experiences.map((xp) => (
+              <article key={xp.company} className="client">
+                <div className="client__head">
+                  <h3>{xp.company}</h3>
+                  <p>
+                    {xp.role}, {xp.context.toLowerCase()}
+                  </p>
+                  <p className="client__period">{xp.period}</p>
+                  <p className="client__stack">Avec {list(xp.stack)}.</p>
+                </div>
+                <ul className="client__works">
+                  {xp.projects.map((p) => (
+                    <li key={p.name} className="work">
+                      <h4>{p.name}</h4>
+                      <div>
+                        {p.points.map((pt) => (
+                          <p key={pt}>{pt}</p>
+                        ))}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </section>
+
+          <Worlds />
+
+          <section id="parcours" className="block container">
+            <header className="block__head">
+              <h2>Parcours et compétences</h2>
+            </header>
+            <div className="cv-grid">
+              <ol className="timeline" aria-label="Parcours">
+                {timeline.map((t) => (
+                  <li key={t.title}>
+                    <span className="timeline__period">{t.period}</span>
+                    <div>
+                      <h3>{t.title}</h3>
+                      <p>{t.where}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="skills">
+                {cv.skills.map((g) => (
+                  <div key={g.label} className="skills__group">
+                    <h3>{g.label}</h3>
+                    <p>
+                      {g.items.map((s, i) => (
+                        <span key={s.name} className={s.highlight ? 'is-main' : undefined}>
+                          {s.name}
+                          {i < g.items.length - 1 && ', '}
+                        </span>
+                      ))}
+                    </p>
+                  </div>
+                ))}
+                <div className="skills__group">
+                  <h3>Langues</h3>
+                  <p className="is-main-text">{cv.languages.map((l) => `${l.name} (${l.level})`).join(', ')}</p>
+                </div>
+                <p className="skills__note">En blanc, ce que j’utilise tous les jours.</p>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <section id="contact" className="contact">
+          <div className="container">
+            <h2 className="contact__title">
+              Un stage,
+              <br />
+              un poste,
+              <br />
+              un projet&nbsp;?
+            </h2>
+            <div className="contact__grid">
+              <div>
+                <a className="contact__email" href={`mailto:${cv.email}`}>
+                  {cv.email}
+                </a>
+                <p className="contact__text">{cv.contactLine}</p>
+                <div className="contact__actions">
+                  <CopyEmail />
+                  <a className="btn" href={cv.linkedin} target="_blank" rel="noreferrer">
+                    <Icon name="linkedin" /> LinkedIn
+                  </a>
+                  <a className="btn" href={cv.github} target="_blank" rel="noreferrer">
+                    <Icon name="github" /> GitHub
+                  </a>
+                </div>
+              </div>
+              <div className="contact__looking">
+                <h3>Ce que je cherche</h3>
+                <p>{cv.lookingFor}</p>
+              </div>
+            </div>
+          </div>
+          <footer className="container footer">
+            <span>
+              © {new Date().getFullYear()} {fullName}
+            </span>
+            <button type="button" className="link-btn" onClick={printCv}>
+              <Icon name="printer" /> Imprimer le CV
+            </button>
+          </footer>
+        </section>
+      </div>
+
+      <PrintCv />
+    </>
+  );
+}
