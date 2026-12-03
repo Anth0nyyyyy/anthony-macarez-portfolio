@@ -1,14 +1,15 @@
 // Demi-terrain de handball vu de dessus. 1 unité = 10 cm, but en haut (y = 0).
-// Le viewBox recadre le terrain (200 x 140) en carré et laisse voir le but au-dessus de y = 0.
+// Le viewBox montre toute la largeur du terrain (200) avec une marge de chaque côté, au format 3:2.
+// En "slice" calé à droite : si le cadre est plus étroit (mobile), on perd l'aile gauche, jamais le tir.
 export function Court({ photo, name }: { photo: string; name: string }) {
   return (
-    <svg className="court" viewBox="23 -16 154 156" preserveAspectRatio="xMidYMax meet" role="img" aria-label={`Terrain de handball : ${name} tire depuis les 9 mètres et marque.`}>
+    <svg className="court" viewBox="-8 -16 216 144" preserveAspectRatio="xMaxYMid slice" role="img" aria-label={`Terrain de handball : ${name}, ailier droit, tire depuis l'aile et marque au second poteau.`}>
       <defs>
         <clipPath id="court-clip">
           <rect x="0" y="0" width="200" height="140" />
         </clipPath>
         <clipPath id="player-clip">
-          <circle cx="62" cy="114" r="15" />
+          <circle cx="183" cy="42" r="15" />
         </clipPath>
         <pattern id="net" width="2.4" height="2.4" patternUnits="userSpaceOnUse">
           <path d="M0 0L2.4 2.4M2.4 0L0 2.4" className="court__net-mesh" />
@@ -26,19 +27,22 @@ export function Court({ photo, name }: { photo: string; name: string }) {
 
       <rect x="85" y="-9" width="30" height="9" fill="url(#net)" className="court__goal" />
 
+      {/* Défense 0-6 glissée côté ballon ; le gardien ferme le premier poteau. */}
       <g className="court__defense">
-        <circle cx="80" cy="80" r="5" />
-        <circle cx="102" cy="72" r="5" />
-        <circle cx="126" cy="82" r="5" />
-        <circle cx="146" cy="70" r="5" />
+        <circle cx="30" cy="40" r="5" />
+        <circle cx="55" cy="58" r="5" />
+        <circle cx="81" cy="66" r="5" />
+        <circle cx="111" cy="64" r="5" />
+        <circle cx="137" cy="61" r="5" />
+        <circle cx="158" cy="52" r="5" />
       </g>
-      <circle cx="91" cy="12" r="5" className="court__keeper" />
+      <circle cx="112" cy="5" r="5" className="court__keeper" />
 
-      <path d="M 70 100 Q 80 48 108 -4" className="court__shot" />
-      <circle cx="108" cy="-4.5" r="3" className="court__ball" />
+      <path d="M 167 38 Q 124 42 91 -4" className="court__shot" />
+      <circle cx="91" cy="-4.5" r="3" className="court__ball" />
 
-      <circle cx="62" cy="114" r="16.5" className="court__player-ring" />
-      <image href={photo} x="47" y="99" width="30" height="30" clipPath="url(#player-clip)" preserveAspectRatio="xMidYMid slice" />
+      <circle cx="183" cy="42" r="16.5" className="court__player-ring" />
+      <image href={photo} x="168" y="27" width="30" height="30" clipPath="url(#player-clip)" preserveAspectRatio="xMidYMid slice" />
     </svg>
   );
 }

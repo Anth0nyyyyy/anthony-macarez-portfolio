@@ -109,8 +109,8 @@ img { display: block; max-width: 100%; }
 .world--code { padding-top: 88px; }
 .world--code .world__frame { aspect-ratio: 3 / 2; }
 .world--code .world__name { margin-top: auto; padding-top: 48px; align-self: flex-end; }
-.world--terrain .world__frame, .world--terrain figcaption { width: min(100%, 430px); align-self: flex-end; }
-.world--terrain .world__frame { aspect-ratio: 154 / 156; }
+.world--terrain figcaption { width: min(100%, 430px); align-self: flex-end; }
+.world--terrain .world__frame { aspect-ratio: 216 / 144; }
 .world--terrain .world__name { margin-top: auto; padding-top: 48px; align-self: flex-start; }
 .worlds__bottom { position: relative; padding: 40px 0 120px; }
 .worlds__arms { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
