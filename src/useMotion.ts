@@ -20,7 +20,9 @@ export function useReveal() {
           io.unobserve(e.target);
         }
       },
-      { rootMargin: '0px 0px -12% 0px', threshold: 0.15 },
+      // Seuil à 0 : un bloc plus haut que l'écran (projet sur mobile, page zoomée) n'atteindrait
+      // jamais 15 % de visibilité et resterait invisible. La marge du bas suffit à retarder l'entrée.
+      { rootMargin: '0px 0px -12% 0px', threshold: 0 },
     );
     document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
 
