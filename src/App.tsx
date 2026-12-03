@@ -12,16 +12,16 @@ const sections = [
 ];
 
 const fullName = `${cv.firstName} ${cv.lastName}`;
-// « a, b et c »
+// ['a', 'b', 'c'] -> 'a, b et c'
 const list = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} et ${items[items.length - 1]}`);
 
-// Parcours et formation sur une seule ligne de temps.
+// Expériences + formation dans la même timeline
 const timeline = [
   ...cv.experiences.map((xp) => ({ period: xp.period, title: xp.role, where: `${xp.company}, ${xp.context.toLowerCase()}` })),
   ...cv.education.map((e) => ({ period: e.period, title: e.title, where: e.school })),
 ];
 
-// Le nom du fichier PDF proposé par le navigateur vient du titre de la page.
+// Le navigateur propose le titre de la page comme nom du PDF : on le change le temps de l'impression.
 function usePrintTitle() {
   useEffect(() => {
     const original = document.title;

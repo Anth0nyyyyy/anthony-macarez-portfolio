@@ -1,4 +1,4 @@
-// Tout le contenu du site et du CV imprimé est ici : modifie ce fichier, pas les composants.
+// Données partagées par le site et le CV imprimé : expériences, compétences, formation, liens.
 
 export type Experience = {
   role: string;

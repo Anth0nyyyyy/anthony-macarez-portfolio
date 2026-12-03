@@ -1,4 +1,4 @@
-// Le pipeline CI/CD du site du HC Mouscron, figé une fois le déploiement terminé.
+// Faux terminal statique qui résume le pipeline CI/CD du site du HC Mouscron.
 const STEPS = ['Installation des dépendances', 'Build React et TypeScript', 'Déploiement'];
 
 export function Terminal() {

@@ -2,9 +2,8 @@ import { cv } from '../data/cv';
 import { Court } from './Court';
 import { Terminal } from './Terminal';
 
-// Trois univers séparés par un Y : la tige descend du titre jusqu'au nœud,
-// deux branches partent vers les coins du bas. Code en haut à gauche, terrain en haut à droite,
-// jeu vidéo en bas, entre les branches. Rien ne bouge.
+// Disposition en Y : code et terrain sur 2 colonnes, le jeu en dessous entre les 2 branches SVG.
+// Sous 960px, tout passe sur une colonne et le Y est masqué.
 export function Worlds() {
   const fullName = `${cv.firstName} ${cv.lastName}`;
 

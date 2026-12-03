@@ -1,7 +1,6 @@
 import { cv } from './data/cv';
 
-// CV papier : invisible à l'écran, seul élément imprimé (voir « @media print » dans styles.css).
-// Une page A4, fond blanc, indépendante du thème sombre du site.
+// Version A4 du CV : cachée à l'écran, affichée seulement à l'impression (@media print dans styles.css).
 
 const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 const fullName = `${cv.firstName} ${cv.lastName}`;
