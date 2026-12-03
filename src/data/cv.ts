@@ -40,7 +40,7 @@ export const cv = {
     'En stage chez Wappli jusqu’en décembre 2026.',
     'En bachelier d’informatique à la HELHa, diplôme en janvier 2027.',
     'En train de développer un jeu sur Roblox.',
-    'Toujours en compétition avec le HC Mouscron.',
+    'Ailier droit au HC Mouscron : 11 saisons en compétition, et ça continue.',
   ],
 
   // Profil du CV imprimé.
