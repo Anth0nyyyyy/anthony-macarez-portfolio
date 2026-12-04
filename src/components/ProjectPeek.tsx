@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 //
 // Les captures vivent dans src/assets/projets/<shot>.(webp|png|jpg) : une capture déposée là
 // avec le bon nom active l'aperçu du projet, sans autre changement.
-const files = import.meta.glob<string>('./assets/projets/*.{webp,png,jpg,jpeg}', { eager: true, import: 'default' });
+const files = import.meta.glob<string>('../assets/projets/*.{webp,png,jpg,jpeg}', { eager: true, import: 'default' });
 const shots: Record<string, string> = {};
 for (const [path, url] of Object.entries(files)) shots[path.replace(/^.*\/|\.\w+$/g, '')] = url;
 

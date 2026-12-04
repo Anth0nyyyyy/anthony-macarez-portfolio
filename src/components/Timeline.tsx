@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { idx } from './useMotion';
+import { idx } from '../hooks/useMotion';
 
 export type TimelineItem = { period: string; title: string; where: string; kind: 'xp' | 'edu' };
 type Filter = 'all' | TimelineItem['kind'];

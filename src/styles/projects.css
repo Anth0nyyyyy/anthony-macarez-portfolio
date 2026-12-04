@@ -1,0 +1,20 @@
+/* PROJETS */
+.client { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; padding: 40px 0 48px; border-top: 1px solid var(--line-2); }
+.client__head { position: sticky; top: calc(var(--nav-h) + 32px); align-self: start; }
+.client__head h3 { font: 800 48px/.9 var(--display); text-transform: uppercase; }
+.client__head p { margin-top: 10px; font-size: 16px; }
+.client__head .client__period { margin-top: 2px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.client__head .client__stack { margin-top: 18px; max-width: 30ch; font-size: 15px; color: var(--muted); }
+.work { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; }
+.work + .work { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); }
+.work { position: relative; }
+.work h4 { font: 700 32px/.95 var(--display); text-transform: uppercase; }
+.work p { color: var(--muted); }
+.work p + p { margin-top: 10px; }
+.work .work__pitch { color: var(--text); font-weight: 500; }
+
+@media (max-width: 960px) {
+  .client { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 32px 0 40px; }
+  .client__head { position: static; }
+  .work { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}

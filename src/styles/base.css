@@ -1,0 +1,57 @@
+/* Reset, mise en page commune et accessibilité */
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 24px); }
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--text);
+  font: 400 17px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+h1, h2, h3, h4, p, figure { margin: 0; }
+p, figcaption, li { text-wrap: pretty; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+img { display: block; max-width: 100%; }
+
+.container { width: min(1180px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.icon { flex-shrink: 0; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.skip-link { position: absolute; left: -999px; top: 8px; z-index: 100; padding: 10px 16px; background: var(--accent); color: var(--on-accent); }
+.skip-link:focus { left: 8px; }
+
+/* FOND : grille de points (DotGrid) fixée derrière tout le contenu */
+.dots { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+.screen > main, .screen > .contact { position: relative; z-index: 1; }
+
+/* PETITS ÉLÉMENTS DES ANIMATIONS */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+::selection { background: var(--accent); color: var(--on-accent); }
+
+/* Blocs de contenu (Projets, Parcours) */
+.block { padding-top: 128px; }
+.block__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 48px; align-items: end; margin-bottom: 56px; }
+.block__head h2 { font: 800 clamp(44px, 6vw, 84px)/.88 var(--display); text-transform: uppercase; }
+.block__head p { max-width: 44ch; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+@media (max-width: 960px) {
+  .block { padding-top: 96px; }
+  .block__head { grid-template-columns: minmax(0, 1fr); margin-bottom: 40px; }
+}
+@media (max-width: 720px) {
+  :root { --gutter: 20px; }
+}
+
+/* ANIMATIONS
+   Discrètes et jouées une fois : au chargement (hero) ou quand un bloc [data-reveal] entre à l'écran
+   (useReveal lui ajoute .is-in). Les animations des blocs sont en pause tant que .is-in n'est pas là,
+   avec fill-mode backwards : l'état de départ ne s'applique que pendant l'attente.
+   Tout dépend de .motion (posée par useReveal) et de prefers-reduced-motion: no-preference. */
