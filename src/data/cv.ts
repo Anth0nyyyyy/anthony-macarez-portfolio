@@ -8,7 +8,8 @@ export type Experience = {
   // shot : nom de la capture dans src/assets/projets/ (sans extension) ; voir le README de ce dossier.
   // pitch : ce que le projet apporte au client ; points : ce que j'ai fait, avec des chiffres.
   // context : précision affichée après le nom sur le CV imprimé (ex. « traiteur · site Odoo »).
-  projects: { name: string; context?: string; pitch: string; shot?: string; points: string[] }[];
+  // details : points en plus, affichés seulement sur le site (le CV imprimé doit tenir sur une page).
+  projects: { name: string; context?: string; pitch: string; shot?: string; points: string[]; details?: string[] }[];
   stack: string[];
 };
 
@@ -98,6 +99,7 @@ export const cv = {
             'Développé sur Odoo le site du traiteur, avec deux parcours de vente : professionnels (B2B) et particuliers.',
             'Adapté Odoo aux besoins du client, puis livré le site en production.',
           ],
+          details: ['Seul sur le projet : lancé le 29 septembre, en production depuis le 23 novembre, en 8 semaines.'],
         },
         {
           name: 'ClapOnline',
@@ -109,6 +111,7 @@ export const cv = {
             'Développé l’application de A à Z en deux semaines, avec mon collègue Maximilien Tahon, à partir d’un framework existant.',
             'Gestion des comptes, des tarifs et de leur historique, avec indexation des prix. Livrée et mise en production chez le client.',
           ],
+          details: ['Conçu le module de statistiques, la partie la plus poussée de l’application, sur environ 60 commandes par jour.'],
         },
       ],
       stack: ['C#', 'EF Core', 'Odoo', 'HTML', 'CSS', 'JS'],

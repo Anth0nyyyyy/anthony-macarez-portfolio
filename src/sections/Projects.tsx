@@ -1,4 +1,4 @@
-import { cv } from '../data/cv';
+import { cv, type Experience } from '../data/cv';
 import { shotUrl } from '../components/ProjectPeek';
 import { idx } from '../hooks/useMotion';
 import { list } from '../lib/format';
@@ -22,12 +22,12 @@ export function Projects() {
             <p className="client__stack">Avec {list(xp.stack)}.</p>
           </div>
           <ul className="client__works">
-            {xp.projects.map((p, i) => (
+            {xp.projects.map((p: Experience['projects'][number], i) => (
               <li key={p.name} className="work" style={idx(i)} data-shot={shotUrl(p.shot) ? p.shot : undefined}>
                 <h4>{p.name}</h4>
                 <div>
                   <p className="work__pitch">{p.pitch}</p>
-                  {p.points.map((pt) => (
+                  {[...p.points, ...(p.details ?? [])].map((pt) => (
                     <p key={pt}>{pt}</p>
                   ))}
                 </div>
