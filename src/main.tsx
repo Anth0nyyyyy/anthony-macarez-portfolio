@@ -5,7 +5,7 @@ import '@fontsource/big-shoulders-display/800';
 import '@fontsource-variable/instrument-sans/wght';
 import '@fontsource-variable/instrument-sans/wght-italic.css';
 import App from './App';
-import './styles.css';
+import './styles/index.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

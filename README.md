@@ -28,12 +28,24 @@ Le bouton « Télécharger le CV » lance l'impression : une feuille de style `@
 ## Structure
 
 ```
+index.html          page HTML (point d'entrée de Vite)
 src/
-  data/cv.ts      contenu
-  App.tsx         page principale
-  PrintCv.tsx     CV au format A4
-  Icon.tsx        icônes SVG
-  styles.css      styles, responsive et impression
+  main.tsx          démarrage de React, polices et styles
+  App.tsx           assemble les sections
+  data/cv.ts        contenu (textes, liens, compétences)
+  sections/         une section de la page par fichier : Nav, Hero, Projects, Parcours, Contact
+  components/       briques réutilisables : Icon, Timeline, PrintCv (CV A4), Intro, DotGrid…
+  hooks/            comportements : useMotion (apparitions), useKonami, usePrintTitle
+  lib/format.ts     petites fonctions partagées (nom complet, listes, lien du PDF)
+  styles/
+    index.css       importe les autres feuilles dans le bon ordre
+    tokens.css      variables (couleurs, polices, courbes)
+    base.css        reset, mise en page commune
+    components.css  boutons, intro, toast, aperçu des projets
+    nav.css, hero.css, projects.css, parcours.css, contact.css
+    print.css       CV imprimé (A4)
 public/
-  photo.jpg, favicon.svg
+  photo.jpg, favicon.svg, cv-anthony-macarez.pdf
 ```
+
+Chaque feuille de style garde ses propres règles responsive et ses animations, à côté des règles qu'elles modifient.

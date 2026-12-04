@@ -1,0 +1,25 @@
+/* Variables : couleurs, polices, tailles, courbes */
+:root {
+  /* Palette douce : noir chaud au lieu du noir pur, un seul accent ocre */
+  --black: #0e0c0b;
+  --surface: #181514;
+  --text: #ebe5dc;
+  --muted: #978e86;
+  --accent: #d9a548; /* ocre doré : chaud et lisible, sans l'agressivité du rouge */
+  --accent-rgb: 217, 165, 72;
+  --accent-hover: #e6b660;
+  --on-accent: #17120a; /* texte posé sur l'ocre */
+  --line: rgba(238, 232, 224, 0.13);
+  --line-2: rgba(238, 232, 224, 0.28);
+  --display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --nav-h: 72px;
+  --gutter: 24px;
+  /* Ressort amorti (léger dépassement puis retour) : courbe calculée, repli en cubic-bezier */
+  --spring: cubic-bezier(.34, 1.36, .5, 1);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root { --spring: linear(0, 0.0347, 0.1241, 0.2477, 0.3886, 0.5327, 0.6697, 0.7925, 0.8967, 0.9803, 1.0431, 1.0866, 1.1129, 1.1248, 1.1253, 1.1175, 1.1039, 1.087, 1.0689, 1.0509, 1.0343, 1.0199, 1.0079, 0.9985, 0.9917, 0.9873, 0.9848, 0.984, 0.9845, 0.9859, 0.9878, 0.99, 0.9924, 0.9946, 0.9965, 0.9982, 1); }
+}

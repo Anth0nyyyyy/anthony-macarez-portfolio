@@ -1,0 +1,46 @@
+/* Boutons, intro, toast Konami, aperçu des projets */
+/* BOUTONS */
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 1px solid var(--line-2); background: transparent; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color .15s, border-color .15s; }
+.btn:hover { border-color: var(--text); }
+.btn--primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn--primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.link-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer; font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; }
+.link-btn:hover { color: var(--text); }
+
+/* Ouverture (Intro) */
+.intro { position: fixed; inset: 0; z-index: 1000; cursor: pointer; }
+.intro__half { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--black); transition: transform .8s cubic-bezier(.76, 0, .24, 1); }
+.intro__half--top { top: 0; }
+.intro__half--bottom { bottom: 0; }
+.intro__line { position: absolute; top: 50%; left: 0; right: 0; height: 2px; margin-top: -1px; background: var(--accent); transform-origin: left; animation: intro-line .7s cubic-bezier(.76, 0, .24, 1) both; transition: opacity .5s .1s; }
+@keyframes intro-line { from { transform: scaleX(0); } }
+.intro[data-phase='open'] { pointer-events: none; }
+.intro[data-phase='open'] .intro__half--top { transform: translateY(-100%); }
+.intro[data-phase='open'] .intro__half--bottom { transform: translateY(100%); }
+.intro[data-phase='open'] .intro__line { opacity: 0; }
+
+/* Message du code Konami */
+.toast {
+  position: fixed; left: 24px; bottom: 24px; z-index: 900; display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 18px; border: 1px solid var(--line-2); border-left: 3px solid var(--accent); background: var(--black);
+  font-size: 15px; font-weight: 600; animation: toast 3.2s cubic-bezier(.2, .7, .2, 1) both;
+}
+@keyframes toast { from { opacity: 0; translate: 0 16px; } 10%, 85% { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 8px; } }
+
+/* Aperçu des projets au survol (ProjectPeek) : la capture suit la souris */
+.peek {
+  position: fixed; top: 0; left: 0; z-index: 60; width: clamp(260px, 26vw, 400px); aspect-ratio: 16 / 10;
+  overflow: hidden; border: 1px solid var(--line-2); background: var(--surface); box-shadow: 0 24px 60px rgba(0, 0, 0, .6);
+  pointer-events: none; opacity: 0; scale: .9; transition: opacity .25s, scale .5s var(--spring);
+}
+.peek.is-on { opacity: 1; scale: 1; }
+.peek img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .2s; }
+.peek img.is-active { opacity: 1; }
+[data-shot] { cursor: zoom-in; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn .icon, .link-btn .icon { transition: transform .25s var(--ease); }
+  .btn:hover .icon, .link-btn:hover .icon { transform: translateX(3px); }
+  .btn[download]:hover .icon { transform: translateY(2px); }
+  .btn:active { transform: translateY(1px); }
+}

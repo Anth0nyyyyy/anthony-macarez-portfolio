@@ -1,5 +1,5 @@
 import qrcode from 'qrcode-generator';
-import { cv } from './data/cv';
+import { cv } from '../data/cv';
 import { Icon } from './Icon';
 
 // Version A4 du CV, fond sombre : cachée à l'écran, affichée seulement à l'impression (@media print dans styles.css).
