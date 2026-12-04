@@ -1,4 +1,5 @@
 import { cv, type Experience } from '../data/cv';
+import { LinkedText } from '../components/LinkedText';
 import { shotUrl } from '../components/ProjectPeek';
 import { idx } from '../hooks/useMotion';
 import { list } from '../lib/format';
@@ -28,7 +29,9 @@ export function Projects() {
                 <div>
                   <p className="work__pitch">{p.pitch}</p>
                   {[...p.points, ...(p.details ?? [])].map((pt) => (
-                    <p key={pt}>{pt}</p>
+                    <p key={pt}>
+                      <LinkedText text={pt} />
+                    </p>
                   ))}
                 </div>
               </li>

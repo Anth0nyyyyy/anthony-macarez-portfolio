@@ -1,4 +1,7 @@
 /* Boutons, intro, toast Konami, aperçu des projets */
+/* Lien dans un texte courant (ex. le nom d'un collègue) */
+.text-link { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .15s; }
+.text-link:hover { color: var(--accent); }
 /* BOUTONS */
 .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 1px solid var(--line-2); background: transparent; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color .15s, border-color .15s; }
 .btn:hover { border-color: var(--text); }

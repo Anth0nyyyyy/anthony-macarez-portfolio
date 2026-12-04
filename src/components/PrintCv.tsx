@@ -1,6 +1,7 @@
 import qrcode from 'qrcode-generator';
 import { cv, type Experience } from '../data/cv';
 import { Icon } from './Icon';
+import { LinkedText } from './LinkedText';
 
 // Version A4 du CV, fond sombre : cachée à l'écran, affichée seulement à l'impression (@media print dans styles.css).
 
@@ -123,7 +124,7 @@ export function PrintCv() {
                       {p.context && <span> · {p.context}</span>}
                     </h4>
                     <ul className="cv__bullets">
-                      {p.points.map((pt) => <li key={pt}>{pt}</li>)}
+                      {p.points.map((pt) => <li key={pt}><LinkedText text={pt} /></li>)}
                     </ul>
                   </div>
                 ))}
