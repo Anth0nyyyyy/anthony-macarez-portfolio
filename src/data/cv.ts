@@ -7,7 +7,8 @@ export type Experience = {
   period: string;
   // shot : nom de la capture dans src/assets/projets/ (sans extension) ; voir le README de ce dossier.
   // pitch : ce que le projet apporte au client ; points : ce que j'ai fait, avec des chiffres.
-  projects: { name: string; pitch: string; shot?: string; points: string[] }[];
+  // context : précision affichée après le nom sur le CV imprimé (ex. « traiteur · site Odoo »).
+  projects: { name: string; context?: string; pitch: string; shot?: string; points: string[] }[];
   stack: string[];
 };
 
@@ -19,7 +20,8 @@ export const cv = {
   title: 'Développeur web et applicatif',
   location: 'Mouscron, Belgique',
   email: 'antho.mcrz@gmail.com',
-  // Permis : affiché seulement sur le CV imprimé.
+  // Téléphone et permis : affichés seulement sur le CV imprimé.
+  phone: '+33 7 68 31 07 14',
   license: 'Permis B',
   github: 'https://github.com/ANTH0NYYYYY',
   linkedin: 'https://www.linkedin.com/in/anthony-macarez-7bb3363b9/',
@@ -28,8 +30,9 @@ export const cv = {
   // Adresse du portfolio : cible du QR code du CV imprimé tant que liveSite est vide.
   portfolio: 'https://anth0nyyyyy.github.io/anthony-macarez-portfolio/',
 
-  // Ligne de technos sous le titre du CV imprimé ; la dernière est en rouge.
-  tagline: ['HTML', 'CSS', 'JS', 'C#', 'React', 'Angular', 'Mise en prod'],
+  // Ligne de technos sous le titre du CV imprimé ; les taglineAccent premières sont en couleur.
+  tagline: ['C#', 'EF Core', 'HTML', 'CSS', 'JS', 'React', 'Angular'],
+  taglineAccent: 2,
 
   intro:
     'Je code des sites et des applications qui tournent en production : quatre projets livrés, ' +
@@ -39,14 +42,13 @@ export const cv = {
   now: [
     { label: 'Stage', text: 'Chez Wappli jusqu’en décembre 2026.' },
     { label: 'Études', text: 'Bachelier en informatique à la HELHa, diplôme en janvier 2027.' },
-    { label: 'Jeu vidéo', text: 'Je développe un jeu sur Roblox, en Luau.' },
+    { label: 'Jeu vidéo', text: 'Je développe un jeu de gestion-survie sous Unity, en C#.' },
     { label: 'Handball', text: 'Ailier droit au HC Mouscron : 11 saisons en compétition, et ça continue.' },
   ],
 
   // Profil du CV imprimé.
   about:
-    'Jeune développeur avec déjà quatre projets livrés en production, chez Wappli et pour le HC Mouscron. ' +
-    'À l’aise en front comme en back, je conçois aussi la mise en production (CI/CD, hébergement).',
+    'Jeune développeur motivé, avec déjà quatre projets livrés en production : deux chez Wappli, deux pour le HC Mouscron.',
 
   lookingFor:
     'Une équipe bienveillante qui prend le temps de bien faire : entraide, revues de code et qualité plutôt que précipitation.',
@@ -54,34 +56,6 @@ export const cv = {
   contactLine: 'Ou juste une question : écris-moi directement, je réponds vite.',
 
   experiences: [
-    {
-      role: 'Stagiaire développeur',
-      company: 'Wappli',
-      context: 'Stage',
-      period: '09/2026 – 12/2026',
-      projects: [
-        {
-          name: 'O’buro, groupe Moresto',
-          pitch: 'Le site de commande qui permet au groupe Moresto de développer sa livraison en France et en Belgique.',
-          shot: 'traiteur',
-          points: [
-            'Seul sur le projet : lancé le 29 septembre, en production depuis le 23 novembre, en 8 semaines.',
-            'Développé sur Odoo la boutique, les fiches produits, la commande et le paiement en ligne, avec deux parcours : professionnels (B2B) et particuliers.',
-          ],
-        },
-        {
-          name: 'Clap-online 2.0, Corelap',
-          pitch:
-            'La nouvelle version de l’application d’impression de PDF de Corelap : plus attractive, pour toucher d’autres clients que les établissements scolaires de la région mouscronnoise.',
-          shot: 'imprimerie',
-          points: [
-            'Conçu le module de statistiques, la partie la plus poussée de l’application, sur environ 60 commandes par jour.',
-            'Développé la gestion des tarifs et leur historique, avec un système d’indexation qui fait gagner du temps à l’administrateur quand les prix changent.',
-          ],
-        },
-      ],
-      stack: ['C#', 'Entity Framework', 'Odoo', 'HTML', 'CSS', 'JavaScript'],
-    },
     {
       role: 'Développeur web et applicatif',
       company: 'HC Mouscron',
@@ -93,8 +67,8 @@ export const cv = {
           pitch: 'La vitrine du HC Mouscron, qui donne aussi une vraie place à ses sponsors.',
           shot: 'site-club',
           points: [
-            'Conçu et développé le site de A à Z en React et TypeScript : architecture en composants, responsive mobile-first.',
-            'Monté le pipeline CI/CD et l’hébergement : chaque push sur main met le site en ligne, sans intervention.',
+            'Conçu et développé le site de A à Z en React + TypeScript : architecture en composants, responsive mobile-first.',
+            'Conçu le pipeline CI/CD (build, déploiement automatique) et mis en place l’hébergement ; évolutions livrées en continu.',
           ],
         },
         {
@@ -102,12 +76,42 @@ export const cv = {
           pitch: 'La caisse des afterworks et des événements du club.',
           shot: 'caisse',
           points: [
-            'Développé les modules ventes, stocks et comptes utilisateurs.',
-            'Interface utilisable sans formation par les bénévoles, en plein rush au comptoir.',
+            'Développé les modules ventes, stocks et comptes utilisateurs des événements du club.',
+            'Interface utilisable sans formation par des bénévoles, en plein rush au comptoir.',
           ],
         },
       ],
       stack: ['React', 'TypeScript', 'Git', 'CI/CD', 'Hébergement'],
+    },
+    {
+      role: 'Stagiaire développeur',
+      company: 'Wappli',
+      context: 'Stage',
+      period: '09/2026 – 12/2026',
+      projects: [
+        {
+          name: 'Moresto O’buro',
+          context: 'traiteur · site Odoo',
+          pitch: 'Le site de commande qui permet au groupe Moresto de développer sa livraison en France et en Belgique.',
+          shot: 'traiteur',
+          points: [
+            'Développé sur Odoo le site du traiteur, avec deux parcours de vente : professionnels (B2B) et particuliers.',
+            'Adapté Odoo aux besoins du client, puis livré le site en production.',
+          ],
+        },
+        {
+          name: 'ClapOnline',
+          context: 'imprimerie · application métier',
+          pitch:
+            'La nouvelle version de l’application d’impression de PDF de Corelap : plus attractive, pour toucher d’autres clients que les établissements scolaires de la région mouscronnoise.',
+          shot: 'imprimerie',
+          points: [
+            'Développé l’application de A à Z en deux semaines, avec mon collègue Maximilien Tahon, à partir d’un framework existant.',
+            'Gestion des comptes, des tarifs et de leur historique, avec indexation des prix. Livrée et mise en production chez le client.',
+          ],
+        },
+      ],
+      stack: ['C#', 'EF Core', 'Odoo', 'HTML', 'CSS', 'JS'],
     },
   ] satisfies Experience[],
 
@@ -128,7 +132,7 @@ export const cv = {
       label: 'Back-end et données',
       items: [
         { name: 'C#', highlight: true },
-        { name: 'Entity Framework', highlight: true },
+        { name: 'EF Core', highlight: true },
         { name: 'Odoo' },
         { name: 'SQL / MySQL' },
         { name: 'Java' },
@@ -137,10 +141,6 @@ export const cv = {
     {
       label: 'DevOps et outils',
       items: [{ name: 'Conception CI/CD', highlight: true }, { name: 'Git' }, { name: 'GitHub Actions' }, { name: 'Docker' }],
-    },
-    {
-      label: 'Jeu vidéo',
-      items: [{ name: 'Luau' }, { name: 'Roblox Studio' }],
     },
   ] satisfies SkillGroup[],
 
@@ -166,7 +166,7 @@ export const cv = {
   ],
 
   interests: [
-    { name: 'Handball', detail: 'ailier droit, 11 saisons en compétition au HC Mouscron' },
-    { name: 'Jeu vidéo', detail: 'un jeu Roblox en cours (Luau), puis un projet plus ambitieux sur Unity après le bachelier' },
+    { name: 'Handball', detail: '11 ans en compétition au HC Mouscron' },
+    { name: 'Jeu vidéo', detail: 'jeu de gestion-survie en cours sous Unity (C#)' },
   ],
 };
