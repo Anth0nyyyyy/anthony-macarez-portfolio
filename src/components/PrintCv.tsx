@@ -1,5 +1,5 @@
 import qrcode from 'qrcode-generator';
-import { cv } from '../data/cv';
+import { cv, type Experience } from '../data/cv';
 import { Icon } from './Icon';
 
 // Version A4 du CV, fond sombre : cachée à l'écran, affichée seulement à l'impression (@media print dans styles.css).
@@ -10,7 +10,6 @@ const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 // Le QR code mène au site en production s'il est renseigné, sinon au portfolio.
 const qrTarget = cv.liveSite || cv.portfolio;
-const qrLabel = cv.liveSite ? 'Scannez : site en prod' : 'Scannez : mon portfolio';
 
 // QR code en SVG : un carré par module foncé, 4 modules de marge blanche autour.
 function Qr({ text }: { text: string }) {
@@ -31,8 +30,8 @@ function Qr({ text }: { text: string }) {
 }
 
 export function PrintCv() {
-  const tagline = cv.tagline.slice(0, -1);
-  const taglineAccent = cv.tagline[cv.tagline.length - 1];
+  const taglineAccent = cv.tagline.slice(0, cv.taglineAccent);
+  const tagline = cv.tagline.slice(cv.taglineAccent);
 
   return (
     <article className="cv">
@@ -44,13 +43,14 @@ export function PrintCv() {
           <p className="cv__title">{cv.title}</p>
           <p className="cv__tagline">
             {'< '}
-            {tagline.join(' · ')} · <span>{taglineAccent}</span>
+            <span>{taglineAccent.join(' · ')}</span> · {tagline.join(' · ')}
             {' />'}
           </p>
           <span className="cv__bar" />
           <div className="cv__contact">
             <ul>
               <li><Icon name="pin" /> {cv.location}</li>
+              <li><Icon name="phone" /> {cv.phone}</li>
               <li><Icon name="mail" /> {cv.email}</li>
             </ul>
             <ul>
@@ -63,7 +63,7 @@ export function PrintCv() {
 
         <div className="cv__qrcard">
           <Qr text={qrTarget} />
-          <p className="cv__qrlabel">{qrLabel}</p>
+          <p className="cv__qrlabel">Scannez pour plus de détails</p>
           <p className="cv__qrsub">React · TypeScript</p>
         </div>
       </header>
@@ -108,7 +108,7 @@ export function PrintCv() {
 
         <div className="cv__main">
           <section className="cv__block">
-            <h2><Icon name="briefcase" /> Expérience et projets</h2>
+            <h2><Icon name="briefcase" /> Expérience &amp; projets</h2>
             {cv.experiences.map((xp) => (
               <div key={xp.company} className="cv__xp">
                 <div className="cv__line">
@@ -116,9 +116,12 @@ export function PrintCv() {
                   <span className="cv__date">{xp.period}</span>
                 </div>
                 <p className="cv__where">{xp.company} · {xp.context.toLowerCase()}</p>
-                {xp.projects.map((p) => (
+                {xp.projects.map((p: Experience['projects'][number]) => (
                   <div key={p.name} className="cv__project">
-                    <h4>{p.name}</h4>
+                    <h4>
+                      {p.name}
+                      {p.context && <span> · {p.context}</span>}
+                    </h4>
                     <ul className="cv__bullets">
                       {p.points.map((pt) => <li key={pt}>{pt}</li>)}
                     </ul>

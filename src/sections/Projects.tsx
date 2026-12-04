@@ -8,7 +8,7 @@ export function Projects() {
     <section id="projets" className="block container">
       <header className="block__head" data-reveal>
         <h2>Quatre projets, tous en production</h2>
-        <p>Deux pendant mon stage chez Wappli, deux pour le HC Mouscron, où je suis développeur bénévole.</p>
+        <p>Deux pour le HC Mouscron, où je suis développeur bénévole, deux pendant mon stage chez Wappli.</p>
       </header>
 
       {cv.experiences.map((xp) => (
