@@ -56,6 +56,11 @@ export const cv = {
 
   contactLine: 'Ou juste une question : écris-moi directement, je réponds vite.',
 
+  // Noms transformés en liens partout où ils apparaissent dans les textes des projets.
+  links: {
+    'Maximilien Tahon': 'https://www.linkedin.com/in/maximilien-tahon/',
+  } as Record<string, string>,
+
   experiences: [
     {
       role: 'Développeur web et applicatif',
