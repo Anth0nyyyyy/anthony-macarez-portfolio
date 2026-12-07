@@ -6,4 +6,6 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   base: './',
+  // trois pages : le portfolio et les deux pages légales
+  build: { rollupOptions: { input: ['index.html', 'mentions-legales.html', 'confidentialite.html'] } },
 });

@@ -5,6 +5,7 @@ import { fullName } from '../lib/format';
 const sections = [
   { id: 'projets', label: 'Projets' },
   { id: 'parcours', label: 'Parcours' },
+  { id: 'passions', label: 'Passions' },
   { id: 'contact', label: 'Contact' },
 ];
 // « accueil » n'a pas de lien : en haut de page, aucun lien n'est souligné.
@@ -18,6 +19,7 @@ export function Nav() {
     <header className="nav">
       <div className="container nav__inner">
         <a className="nav__brand" href="#top">
+          <img src="./logo.svg" alt="" width={40} height={24} />
           {fullName}
         </a>
         <button

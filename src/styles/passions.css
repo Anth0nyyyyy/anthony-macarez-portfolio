@@ -1,0 +1,52 @@
+/* PASSIONS */
+.passions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; list-style: none; padding: 0; }
+.passions li { border-top: 1px solid var(--line-2); }
+.passions h3 { margin-top: 18px; font-size: 19px; font-weight: 600; }
+.passions p { margin-top: 6px; color: var(--muted); }
+
+/* Les dessins : deux éléments <i> et leurs pseudo-éléments */
+.art { position: relative; height: 150px; overflow: hidden; border-bottom: 1px solid var(--line); }
+.art i, .art i::before, .art i::after { position: absolute; display: block; }
+
+/* handball : un ballon qui rebondit au-dessus de son ombre */
+.art--hand i:first-child { display: none; }
+.art--hand .ball { position: absolute; left: calc(50% - 42px); bottom: 28px; width: 84px; height: 84px; }
+.art--hand i + i { left: calc(50% - 30px); bottom: 20px; width: 60px; height: 8px; border-radius: 50%; background: var(--line-2); }
+
+/* jeu : une manette, croix et boutons */
+.art--jeu i { top: 50px; }
+.art--jeu i:first-child { left: calc(50% - 56px); width: 16px; height: 48px; background: var(--text); }
+.art--jeu i:first-child::before { content: ''; top: 16px; left: -16px; width: 48px; height: 16px; background: var(--text); }
+.art--jeu i + i { left: calc(50% + 36px); width: 18px; height: 18px; border-radius: 50%; background: var(--accent); }
+.art--jeu i + i::before { content: ''; top: 30px; left: -22px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--accent); box-sizing: border-box; }
+
+/* css : un carré et un rond qui échangent leur forme */
+.art--css i { top: 40px; width: 68px; height: 68px; transition: border-radius .6s var(--spring), rotate .6s var(--spring), translate .6s var(--spring); }
+.art--css i:first-child { left: calc(50% - 58px); background: var(--accent); }
+.art--css i + i { left: calc(50% - 10px); border: 2px solid var(--text); border-radius: 50%; box-sizing: border-box; }
+
+/* animes : le bleu et le rouge, comme dans l'easter egg */
+.art--anime i { top: 55px; width: 40px; height: 40px; border-radius: 50%; transition: translate .7s var(--ease), background-color .5s .3s, box-shadow .5s .3s; }
+.art--anime i:first-child { left: calc(50% - 62px); background: #4696ff; box-shadow: 0 0 30px 6px rgba(70, 150, 255, .55); }
+.art--anime i + i { left: calc(50% + 22px); background: #ff374b; box-shadow: 0 0 30px 6px rgba(255, 55, 75, .55); }
+
+.passions li:hover .art--jeu i { translate: 0 4px; }
+.passions li:hover .art--css i:first-child { border-radius: 50%; translate: 48px 0; }
+.passions li:hover .art--css i + i { border-radius: 0; rotate: 45deg; translate: -48px 0; }
+.passions li:hover .art--anime i { background: #a04bff; box-shadow: 0 0 36px 10px rgba(160, 75, 255, .65); }
+.passions li:hover .art--anime i:first-child { translate: 42px 0; }
+.passions li:hover .art--anime i + i { translate: -42px 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .passions li:hover .art--hand .ball { animation: bounce .55s cubic-bezier(.3, 0, .7, 1) infinite alternate-reverse; }
+  .passions li:hover .art--hand i + i { animation: shadow .55s cubic-bezier(.3, 0, .7, 1) infinite alternate-reverse; }
+  @keyframes bounce { to { translate: 0 -34px; rotate: 90deg; } }
+  @keyframes shadow { to { scale: .5; opacity: .4; } }
+}
+
+@media (max-width: 960px) {
+  .passions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .passions { grid-template-columns: minmax(0, 1fr); }
+}

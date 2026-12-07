@@ -1,4 +1,6 @@
+import { ConsoleGuard } from './components/ConsoleGuard';
 import { DotGrid } from './components/DotGrid';
+import { HollowPurple } from './components/HollowPurple';
 import { Intro } from './components/Intro';
 import { KonamiToast } from './components/KonamiToast';
 import { PrintCv } from './components/PrintCv';
@@ -9,6 +11,7 @@ import { Contact } from './sections/Contact';
 import { Hero } from './sections/Hero';
 import { Nav } from './sections/Nav';
 import { Parcours } from './sections/Parcours';
+import { Passions } from './sections/Passions';
 import { Projects } from './sections/Projects';
 
 export default function App() {
@@ -27,10 +30,13 @@ export default function App() {
           <Hero />
           <Projects />
           <Parcours />
+          <Passions />
         </main>
         <Contact />
       </div>
       <KonamiToast />
+      <HollowPurple />
+      <ConsoleGuard />
       <PrintCv />
     </>
   );

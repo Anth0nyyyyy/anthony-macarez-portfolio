@@ -1,0 +1,8 @@
+/* PAGES LÉGALES */
+.legal { max-width: 760px; padding-top: 40px; padding-bottom: 80px; }
+.legal h1 { margin-top: 48px; font: 800 clamp(44px, 8vw, 84px)/.9 var(--display); text-transform: uppercase; overflow-wrap: anywhere; }
+.legal h2 { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line-2); font-size: 19px; font-weight: 600; }
+.legal p { margin-top: 12px; color: var(--muted); }
+.legal strong { color: var(--text); }
+.legal .legal__date { font-size: 14px; }
+.legal .legal__other { margin-top: 48px; }

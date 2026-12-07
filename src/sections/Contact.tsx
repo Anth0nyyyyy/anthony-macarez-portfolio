@@ -43,6 +43,8 @@ export function Contact() {
         <span>
           © {new Date().getFullYear()} {fullName}
         </span>
+        <a className="link-btn" href="./mentions-legales.html">Mentions légales</a>
+        <a className="link-btn" href="./confidentialite.html">Confidentialité</a>
         <a className="link-btn" href={cvPdf} target="_blank" rel="noreferrer">
           <Icon name="printer" /> Voir le CV en PDF
         </a>

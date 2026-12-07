@@ -173,6 +173,14 @@ export const cv = {
     { name: 'Anglais', level: 'niveau B2', short: 'B2', bar: 0.72 },
   ],
 
+  // Section « Hors boulot » du site (pas sur le CV imprimé). id : choisit le dessin CSS.
+  passions: [
+    { id: 'hand', name: 'Handball', text: 'Ailier droit au HC Mouscron : 11 saisons en compétition, et ça continue.' },
+    { id: 'jeu', name: 'Création de jeux', text: 'Je développe un jeu de gestion-survie sous Unity, en C#.' },
+    { id: 'css', name: 'Styles CSS', text: 'J’aime fignoler une interface et inventer des effets, comme ceux de ce site.' },
+    { id: 'anime', name: 'Animes', text: 'SNK et JJK dans mes préférés. Un indice : tape « gojo ».' },
+  ],
+
   interests: [
     { name: 'Handball', detail: '11 ans en compétition au HC Mouscron' },
     { name: 'Jeu vidéo', detail: 'jeu de gestion-survie en cours sous Unity (C#)' },

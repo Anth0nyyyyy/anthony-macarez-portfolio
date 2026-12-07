@@ -1,6 +1,7 @@
 import { cv } from '../data/cv';
 import { Icon } from '../components/Icon';
 import { LocalTime } from '../components/LocalTime';
+import { NameScan } from '../components/NameScan';
 import { idx } from '../hooks/useMotion';
 import { cvPdf, fullName } from '../lib/format';
 
@@ -21,6 +22,7 @@ export function Hero() {
             <span>{cv.firstName}</span>
             <span>{cv.lastName}</span>
           </p>
+          <NameScan />
 
           <div className="hero__body">
             <p className="hero__role">{cv.title}</p>
