@@ -13,6 +13,7 @@ import { Nav } from './sections/Nav';
 import { Parcours } from './sections/Parcours';
 import { Passions } from './sections/Passions';
 import { Projects } from './sections/Projects';
+import { Terminal } from './sections/Terminal';
 
 export default function App() {
   usePrintTitle();
@@ -31,6 +32,7 @@ export default function App() {
           <Projects />
           <Parcours />
           <Passions />
+          <Terminal />
         </main>
         <Contact />
       </div>

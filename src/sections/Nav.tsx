@@ -6,6 +6,7 @@ const sections = [
   { id: 'projets', label: 'Projets' },
   { id: 'parcours', label: 'Parcours' },
   { id: 'passions', label: 'Passions' },
+  { id: 'console', label: 'Console' },
   { id: 'contact', label: 'Contact' },
 ];
 // « accueil » n'a pas de lien : en haut de page, aucun lien n'est souligné.
