@@ -16,7 +16,7 @@ const isConsoleKey = (e: KeyboardEvent) => {
 
 // hors du composant : écrit une seule fois (React rejoue les effets en développement)
 console.log('%cACCÈS INTERDIT', 'font: 800 42px sans-serif; color: #d9a548');
-console.log('Tu es dans les vestiaires. Si le code t’intéresse, écris-moi plutôt : antho.mcrz@gmail.com');
+console.log('Tu es dans les vestiaires. Pas besoin de fouiller, tout le code est public :\nhttps://github.com/Anth0nyyyyy/anthony-macarez-portfolio\nUne question ? antho.mcrz@gmail.com');
 
 export function ConsoleGuard() {
   const [tries, setTries] = useState(0);

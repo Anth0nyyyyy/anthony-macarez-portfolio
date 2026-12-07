@@ -2,6 +2,10 @@
 .client { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; padding: 40px 0 48px; border-top: 1px solid var(--line-2); }
 .client__head { position: sticky; top: calc(var(--nav-h) + 32px); align-self: start; }
 .client__head h3 { font: 800 48px/.9 var(--display); text-transform: uppercase; }
+.client__link { text-decoration: none; transition: color .2s; }
+.client__link span { display: inline-block; font-size: .5em; vertical-align: top; color: var(--accent); transition: translate .35s var(--spring); }
+.client__link:hover { color: var(--accent); }
+.client__link:hover span { translate: 3px -3px; }
 .client__head p { margin-top: 10px; font-size: 16px; }
 .client__head .client__period { margin-top: 2px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .client__head .client__stack { margin-top: 18px; max-width: 30ch; font-size: 15px; color: var(--muted); }
@@ -17,4 +21,30 @@
   .client { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 32px 0 40px; }
   .client__head { position: static; }
   .work { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}
+
+/* survol : un trait ocre descend à gauche du projet et le titre s'éclaire */
+.work::before { content: ''; position: absolute; left: -20px; bottom: 0; top: 0; width: 2px; background: var(--accent); scale: 1 0; transform-origin: top; transition: scale .4s var(--ease); }
+.work + .work::before { top: 28px; }
+.work h4 { transition: color .25s, translate .4s var(--spring); }
+@media (hover: hover) {
+  .work:hover::before { scale: 1 1; }
+  .work:hover h4 { color: var(--accent); translate: 4px 0; }
+}
+
+/* à l'arrivée à l'écran (même principe que base.css : en pause tant que .is-in manque) */
+@media (prefers-reduced-motion: no-preference) {
+  .motion .client__head > * { animation: work-in .6s var(--ease) backwards paused; }
+  .motion .client__head > :nth-child(2) { animation-delay: .08s; }
+  .motion .client__head > :nth-child(3) { animation-delay: .14s; }
+  .motion .client__head > :nth-child(4) { animation-delay: .2s; }
+  .motion .client.is-in .client__head > * { animation-play-state: running; }
+
+  /* le titre se découvre de gauche à droite, puis les paragraphes montent l'un après l'autre */
+  .motion .work h4 { animation: title-in .8s var(--ease) backwards paused; }
+  .motion .work p { animation: work-in .6s var(--ease) backwards paused; animation-delay: calc(.15s + var(--i, 0) * .11s); }
+  .motion .work.is-in :is(h4, p) { animation-play-state: running; }
+
+  @keyframes work-in { from { opacity: 0; transform: translateY(16px); } }
+  @keyframes title-in { from { clip-path: inset(0 100% 0 0); transform: translateX(-18px); } to { clip-path: inset(0 -5% 0 0); } }
 }

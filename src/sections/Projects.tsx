@@ -15,7 +15,11 @@ export function Projects() {
       {cv.experiences.map((xp) => (
         <article key={xp.company} className="client" data-reveal>
           <div className="client__head">
-            <h3>{xp.company}</h3>
+            <h3>
+              <a className="client__link" href={xp.url} target="_blank" rel="noreferrer">
+                {xp.company} <span aria-hidden="true">↗</span>
+              </a>
+            </h3>
             <p>
               {xp.role}, {xp.context.toLowerCase()}
             </p>
@@ -23,13 +27,13 @@ export function Projects() {
             <p className="client__stack">Avec {list(xp.stack)}.</p>
           </div>
           <ul className="client__works">
-            {xp.projects.map((p: Experience['projects'][number], i) => (
-              <li key={p.name} className="work" style={idx(i)} data-shot={shotUrl(p.shot) ? p.shot : undefined}>
+            {xp.projects.map((p: Experience['projects'][number]) => (
+              <li key={p.name} className="work" data-reveal data-shot={shotUrl(p.shot) ? p.shot : undefined}>
                 <h4>{p.name}</h4>
                 <div>
                   <p className="work__pitch">{p.pitch}</p>
-                  {[...p.points, ...(p.details ?? [])].map((pt) => (
-                    <p key={pt}>
+                  {[...p.points, ...(p.details ?? [])].map((pt, i) => (
+                    <p key={pt} style={idx(i + 1)}>
                       <LinkedText text={pt} />
                     </p>
                   ))}

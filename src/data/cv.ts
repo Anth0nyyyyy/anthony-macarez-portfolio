@@ -3,6 +3,7 @@
 export type Experience = {
   role: string;
   company: string;
+  url: string; // site de l'organisation, lié depuis la section Projets
   context: string;
   period: string;
   // shot : nom de la capture dans src/assets/projets/ (sans extension) ; voir le README de ce dossier.
@@ -65,6 +66,7 @@ export const cv = {
     {
       role: 'Développeur web et applicatif',
       company: 'HC Mouscron',
+      url: 'https://www.hcmouscron.be',
       context: 'Bénévole',
       period: 'Depuis 06/2025',
       projects: [
@@ -92,6 +94,7 @@ export const cv = {
     {
       role: 'Stagiaire développeur',
       company: 'Wappli',
+      url: 'https://www.wappli.be',
       context: 'Stage',
       period: '09/2026 – 12/2026',
       projects: [
