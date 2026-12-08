@@ -27,52 +27,6 @@ img { display: block; max-width: 100%; }
 .dots { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
 .screen > main, .screen > .contact { position: relative; z-index: 1; }
 
-/* FOND (essai) : cristaux (CrystalBg), lueur sous la souris et braises qui montent */
-.crystals { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.crystals canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.embers i {
-  position: absolute; left: var(--x); bottom: -12px; width: var(--s); height: var(--s); border-radius: 50%;
-  background: #f0c57a; box-shadow: 0 0 6px 2px rgba(217, 165, 72, .55); opacity: 0;
-  animation: ember-rise var(--d) linear var(--t) infinite;
-}
-@keyframes ember-rise {
-  0% { transform: translate(0, 0); opacity: 0; }
-  10% { opacity: .8; }
-  50% { transform: translate(16px, -50vh); opacity: .6; }
-  85% { opacity: .2; }
-  100% { transform: translate(-10px, -105vh); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .embers { display: none; } }
-
-/* FOND : le vrai code du site (CodeBg), éteint, et révélé en couleur sous la souris */
-.codebg { --mx: -999px; --my: -999px; position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; font: 12.5px/20px var(--mono); }
-.codebg__layer { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px; padding: 0 40px; color: rgba(238, 232, 224, .045); }
-.codebg__col { position: relative; overflow: hidden; padding-top: calc(var(--nav-h) + 28px); }
-.codebg__code { white-space: pre; will-change: transform; }
-.codebg__file { position: absolute; top: calc(var(--nav-h) + 4px); left: 0; z-index: 1; font-size: 11px; letter-spacing: .04em; }
-.codebg .ln { display: inline-block; width: 3ch; margin-right: 2.5ch; text-align: right; opacity: .55; }
-.codebg__hello { color: rgba(var(--accent-rgb), .42); }
-.codebg__caret { display: inline-block; width: .55em; height: 1.05em; margin-left: 2px; vertical-align: -2px; background: var(--accent); animation: caret 1s steps(1) infinite; }
-.codebg.is-typed .codebg__caret { display: none; }
-@keyframes caret { 50% { opacity: 0; } }
-.codebg__layer--lit {
-  color: rgba(238, 232, 224, .62); opacity: .7; /* assez pour lire le code, pas assez pour gêner le texte devant */
-  -webkit-mask-image: radial-gradient(230px circle at var(--mx) var(--my), #000 0, rgba(0, 0, 0, .45) 45%, transparent 100%);
-  mask-image: radial-gradient(230px circle at var(--mx) var(--my), #000 0, rgba(0, 0, 0, .45) 45%, transparent 100%);
-}
-.codebg__layer--lit .k { color: var(--accent); }
-.codebg__layer--lit .s { color: #b8c98a; }
-.codebg__layer--lit .n { color: #e08a5c; }
-.codebg__layer--lit .t, .codebg__layer--lit .T { color: #8fbccc; }
-.codebg__layer--lit .c { color: var(--muted); font-style: italic; }
-.codebg__layer--lit .codebg__hello .c { color: var(--accent); }
-.codebg__layer--lit .codebg__file { color: var(--accent); }
-@media (max-width: 960px) {
-  .codebg__layer { grid-template-columns: minmax(0, 1fr); padding: 0 20px; }
-  .codebg__col + .codebg__col { display: none; }
-}
-@media (prefers-reduced-motion: reduce) { .codebg__caret { display: none; } }
-
 /* FOND : ciel d'étoiles (SpaceBg) sur deux nébuleuses très pâles */
 .space {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
