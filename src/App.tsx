@@ -1,5 +1,6 @@
 import { ConsoleGuard } from './components/ConsoleGuard';
-import { DotGrid } from './components/DotGrid';
+import { SpaceBg } from './components/SpaceBg';
+import { ErenTitan } from './components/ErenTitan';
 import { HollowPurple } from './components/HollowPurple';
 import { Intro } from './components/Intro';
 import { KonamiToast } from './components/KonamiToast';
@@ -23,7 +24,8 @@ export default function App() {
     <>
       <Intro />
       <div className="screen">
-        <DotGrid />
+        {/* Fond « espace » ; l'ancien fond de points reste dans DotGrid.tsx. */}
+        <SpaceBg />
         <ProjectPeek />
         <a className="skip-link" href="#projets">Aller au contenu</a>
         <Nav />
@@ -38,6 +40,7 @@ export default function App() {
       </div>
       <KonamiToast />
       <HollowPurple />
+      <ErenTitan />
       <ConsoleGuard />
       <PrintCv />
     </>

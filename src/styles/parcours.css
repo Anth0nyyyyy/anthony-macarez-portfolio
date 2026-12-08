@@ -17,12 +17,70 @@
 .timeline__period { font-size: 15px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
 .timeline h3 { font-size: 19px; font-weight: 600; line-height: 1.35; }
 .timeline p { margin-top: 2px; color: var(--muted); }
+.timeline .timeline__detail { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.timeline__note { margin: 14px 0 0; padding: 2px 0 2px 14px; border-left: 2px solid var(--accent); font-size: 15px; font-style: italic; line-height: 1.55; color: var(--text); opacity: .85; }
 .skills { padding-top: 20px; border-top: 1px solid var(--line-2); }
 .skills__group + .skills__group { margin-top: 24px; }
 .skills h3 { margin-bottom: 4px; font-size: 15px; font-weight: 600; color: var(--accent); }
 .skills p { color: var(--muted); }
 .skills .is-main, .skills .is-main-text { color: var(--text); }
+
+/* Survol d'une compétence : elle passe en ocre, soulignée de gauche à droite */
+.skill { position: relative; transition: color .25s; }
+.skill::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--accent); scale: 0 1; transform-origin: left; transition: scale .35s var(--ease); }
+@media (hover: hover) {
+  .skills .skill:hover { color: var(--accent); }
+  .skill:hover::after { scale: 1 1; }
+}
+
+/* Langues : nom, niveau et une fine barre */
+.langs li { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; align-items: baseline; }
+.langs li + li { margin-top: 10px; }
+.langs__name { color: var(--text); }
+.langs__level { font-size: 14px; color: var(--muted); }
+.langs__bar { grid-column: 1 / -1; position: relative; height: 2px; margin-top: 6px; background: var(--line); }
+.langs__bar::after { content: ''; position: absolute; inset: 0; background: var(--accent); scale: var(--bar) 1; transform-origin: left; }
 .skills__note { margin-top: 28px; font-size: 14px; color: var(--muted); }
+
+/* Survol d'une ligne : le titre glisse un peu, la période s'éclaire */
+.timeline__row h3, .timeline__period { transition: translate .35s var(--ease), color .35s; }
+@media (hover: hover) {
+  .timeline__row:hover h3 { translate: 4px 0; }
+  .timeline__row:hover .timeline__period { color: var(--text); }
+}
+
+/* À l'arrivée à l'écran (même principe que base.css : en pause tant que .is-in manque) */
+@media (prefers-reduced-motion: no-preference) {
+  /* le contenu monte, ligne après ligne */
+  .motion .timeline__row > * { animation: row-in .6s var(--ease) backwards paused; animation-delay: calc(.15s + var(--i) * .12s); }
+  .motion .timeline__row > div { animation-delay: calc(.22s + var(--i) * .12s); }
+  /* la citation : le trait ocre se dessine de haut en bas, puis le texte apparaît */
+  .motion .timeline__note { border-left-color: transparent; position: relative; animation: row-in .7s var(--ease) backwards paused; animation-delay: calc(.55s + var(--i) * .12s); }
+  .motion .timeline__note::before {
+    content: ''; position: absolute; left: -2px; top: 0; bottom: 0; width: 2px; background: var(--accent);
+    transform-origin: top; animation: note-bar .7s var(--ease) backwards paused; animation-delay: calc(.45s + var(--i) * .12s);
+  }
+  /* (les pseudo-éléments ne peuvent pas aller dans :is(), d'où deux règles) */
+  .motion .timeline.is-in :is(.timeline__row > *, .timeline__note) { animation-play-state: running; }
+  .motion .timeline.is-in .timeline__note::before { animation-play-state: running; }
+
+  /* compétences : les groupes montent, puis ce que j'utilise tous les jours s'allume en blanc, un mot après l'autre */
+  .motion .skills__group, .motion .skills__note { animation: row-in .6s var(--ease) backwards paused; }
+  .motion .skills__group:nth-child(2) { animation-delay: .1s; }
+  .motion .skills__group:nth-child(3) { animation-delay: .2s; }
+  .motion .skills__group:nth-child(4) { animation-delay: .3s; }
+  .motion .skills__note { animation-delay: .45s; }
+  .motion .skills .is-main { animation: light-up .5s ease backwards paused; animation-delay: calc(.5s + var(--k) * .07s); }
+  .motion .skills.is-in :is(.skills__group, .skills__note, .is-main) { animation-play-state: running; }
+  /* les barres des langues se remplissent après les compétences */
+  .motion .langs__bar::after { animation: bar-fill 1.1s var(--ease) backwards paused; animation-delay: calc(.9s + var(--i) * .15s); }
+  .motion .skills.is-in .langs__bar::after { animation-play-state: running; }
+  @keyframes bar-fill { from { scale: 0 1; } }
+
+  @keyframes row-in { from { opacity: 0; transform: translateY(12px); } }
+  @keyframes note-bar { from { scale: 1 0; } }
+  @keyframes light-up { from { color: var(--muted); } }
+}
 
 @media (max-width: 960px) {
   .cv-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }

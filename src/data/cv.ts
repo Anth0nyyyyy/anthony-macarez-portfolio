@@ -60,6 +60,7 @@ export const cv = {
   // Noms transformés en liens partout où ils apparaissent dans les textes des projets.
   links: {
     'Maximilien Tahon': 'https://www.linkedin.com/in/maximilien-tahon/',
+    'Frédéric Pluquet': 'https://www.fpluquet.be/',
   } as Record<string, string>,
 
   experiences: [
@@ -136,7 +137,7 @@ export const cv = {
         { name: 'JavaScript', highlight: true },
         { name: 'React', highlight: true },
         { name: 'Angular', highlight: true },
-        { name: 'TypeScript' },
+        { name: 'TypeScript', highlight: true },
       ],
     },
     {
@@ -144,14 +145,14 @@ export const cv = {
       items: [
         { name: 'C#', highlight: true },
         { name: 'EF Core', highlight: true },
-        { name: 'Odoo' },
+        { name: 'Odoo', highlight: true },
         { name: 'SQL / MySQL' },
         { name: 'Java' },
       ],
     },
     {
       label: 'DevOps et outils',
-      items: [{ name: 'Conception CI/CD', highlight: true }, { name: 'Git' }, { name: 'GitHub Actions' }, { name: 'Docker' }],
+      items: [{ name: 'Conception CI/CD', highlight: true }, { name: 'Git', highlight: true }, { name: 'GitHub Actions', highlight: true }, { name: 'Docker', highlight: true }],
     },
   ] satisfies SkillGroup[],
 
@@ -161,6 +162,8 @@ export const cv = {
       school: 'HELHa, Tournai',
       detail: 'Développement, bases de données',
       period: '2023 – 2027',
+      // note : phrase affichée seulement sur le site, sous la formation.
+      note: 'Mon prof Frédéric Pluquet a été une grande source d’inspiration et d’admiration pour moi.',
     },
     {
       title: 'CESS, transition technique informatique',
@@ -181,7 +184,7 @@ export const cv = {
     { id: 'hand', name: 'Handball', text: 'Ailier droit au HC Mouscron : 11 saisons en compétition, et ça continue.' },
     { id: 'jeu', name: 'Création de jeux', text: 'Je développe un jeu de gestion-survie sous Unity, en C#.' },
     { id: 'css', name: 'Styles CSS', text: 'J’aime fignoler une interface et inventer des effets, comme ceux de ce site.' },
-    { id: 'anime', name: 'Animes', text: 'SNK et JJK dans mes préférés. Un indice : tape « gojo ».' },
+    { id: 'anime', name: 'Animes', text: 'SNK et JJK dans mes préférés, Eren en tête. Deux indices : tape « gojo » ou « eren ».' },
   ],
 
   interests: [

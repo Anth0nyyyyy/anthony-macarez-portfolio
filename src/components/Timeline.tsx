@@ -1,7 +1,9 @@
 import { useLayoutEffect, useRef } from 'react';
 import { idx } from '../hooks/useMotion';
+import { LinkedText } from './LinkedText';
 
-export type TimelineItem = { period: string; title: string; where: string; kind: 'xp' | 'edu' };
+// detail : projets ou matières, en petit ; note : phrase personnelle, en citation.
+export type TimelineItem = { period: string; title: string; where: string; detail?: string; note?: string; kind: 'xp' | 'edu' };
 type Filter = 'all' | TimelineItem['kind'];
 
 const FILTERS: { id: Filter; label: string }[] = [
@@ -60,6 +62,12 @@ export function TimelineList({ items, filter }: { items: TimelineItem[]; filter:
                 <div>
                   <h3>{t.title}</h3>
                   <p>{t.where}</p>
+                  {t.detail && <p className="timeline__detail">{t.detail}</p>}
+                  {t.note && (
+                    <blockquote className="timeline__note">
+                      <LinkedText text={t.note} />
+                    </blockquote>
+                  )}
                 </div>
               </div>
             </div>

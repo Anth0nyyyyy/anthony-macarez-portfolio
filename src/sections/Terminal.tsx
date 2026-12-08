@@ -56,6 +56,7 @@ const secrets: Record<string, string> = {
   sudo: 'Bien essayé. Ici, c’est l’arbitre qui décide.',
   hand: 'Ailier droit. Passe-moi la balle.',
   gojo: 'Extension du territoire…',
+  eren: 'Tatakae. Tatakae.',
 };
 
 const help = () => (
