@@ -1,6 +1,6 @@
 # Portfolio — Anthony Macarez
 
-Mon site perso : https://anth0nyyyyy.github.io/anthony-macarez-portfolio/
+Mon site perso : https://anth0nyyyyy.github.io/
 
 Une seule page avec mes projets, mon parcours et un CV imprimable. Fait avec React 18, TypeScript et Vite, sans librairie de composants.
 
@@ -23,7 +23,7 @@ Le bouton « Télécharger le CV » lance l'impression : une feuille de style `@
 - `.github/workflows/ci.yml` : build (`tsc` + `vite build`) à chaque push sur `main` et à chaque pull request.
 - `.github/workflows/deploy.yml` : déploiement sur GitHub Pages à chaque push sur `main`.
 
-`base: './'` dans `vite.config.ts` garde des chemins relatifs, pour que le site marche aussi dans le sous-dossier `/anthony-macarez-portfolio/` de GitHub Pages.
+`base: './'` dans `vite.config.ts` garde des chemins relatifs, pour que le site marche aussi bien à la racine d'un domaine que dans un sous-dossier.
 
 ## Structure
 

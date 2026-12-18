@@ -30,7 +30,7 @@ export const cv = {
   // URL d'un site en production à mettre en avant (bouton dans le hero). Vide = pas de bouton.
   liveSite: '', // ex. 'https://www.hcmouscron.be'
   // Adresse du portfolio : cible du QR code du CV imprimé tant que liveSite est vide.
-  portfolio: 'https://anth0nyyyyy.github.io/anthony-macarez-portfolio/',
+  portfolio: 'https://anth0nyyyyy.github.io/',
 
   // Ligne de technos sous le titre du CV imprimé ; les taglineAccent premières sont en couleur.
   tagline: ['C#', 'EF Core', 'HTML', 'CSS', 'JS', 'React', 'Angular'],
