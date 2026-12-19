@@ -5,6 +5,7 @@ import LocalTime from '../components/LocalTime.astro';
 import NameScan from '../components/NameScan.astro';
 import { idx } from '../lib/motion';
 import { cvPdf, fullName } from '../lib/format';
+import { url } from '../lib/url';
 ---
 <section id="accueil" class="hero">
   <div class="container hero__inner">
@@ -15,7 +16,7 @@ import { cvPdf, fullName } from '../lib/format';
         <span>{cv.lastName}</span>
       </h1>
       <div class="hero__photo">
-        <img src="/photo.jpg" alt={`Portrait de ${fullName}`} width="400" height="400" />
+        <img src={url('photo.jpg')} alt={`Portrait de ${fullName}`} width="400" height="400" />
       </div>
       <p class="hero__name hero__ghost" aria-hidden="true">
         <span>{cv.firstName}</span>

@@ -5,10 +5,11 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/components.css';
 import '../styles/legal.css';
+import { url } from '../lib/url';
 ---
 <Base title="Confidentialité — Anthony Macarez">
   <main class="container legal">
-    <a class="text-link" href="/">← Retour au portfolio</a>
+    <a class="text-link" href={url()}>← Retour au portfolio</a>
     <h1>Confidentialité</h1>
     <p class="legal__date">Dernière mise à jour : 7 décembre 2026</p>
 
@@ -30,6 +31,6 @@ import '../styles/legal.css';
     <h2>Vos droits</h2>
     <p>Vous pouvez demander l’accès à vos données, leur correction, leur effacement, la limitation de leur traitement, leur portabilité, ou vous y opposer, en écrivant à <a class="text-link" href="mailto:antho.mcrz@gmail.com">antho.mcrz@gmail.com</a>.</p>
     <p>Vous pouvez aussi déposer une plainte auprès de l’<a class="text-link" href="https://www.autoriteprotectiondonnees.be">Autorité de protection des données</a>, rue de la Presse 35, 1000 Bruxelles.</p>
-    <p class="legal__other"><a class="text-link" href="/mentions-legales.html">Mentions légales</a></p>
+    <p class="legal__other"><a class="text-link" href={url('mentions-legales.html')}>Mentions légales</a></p>
   </main>
 </Base>

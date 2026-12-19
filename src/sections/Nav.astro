@@ -1,11 +1,12 @@
 ---
 import { site } from '../data/site';
 import { fullName } from '../lib/format';
+import { url } from '../lib/url';
 ---
 <header class="nav">
   <div class="container nav__inner">
     <a class="nav__brand" href="#top">
-      <img src="/logo.svg" alt="" width="40" height="24" />
+      <img src={url('logo.svg')} alt="" width="40" height="24" />
       {fullName}
     </a>
     <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Ouvrir le menu">

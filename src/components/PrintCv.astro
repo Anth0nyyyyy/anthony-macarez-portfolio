@@ -5,6 +5,7 @@ import qrcode from 'qrcode-generator';
 import { cv, type Experience } from '../data/cv';
 import Icon from './Icon.astro';
 import LinkedText from './LinkedText.astro';
+import { url } from '../lib/url';
 
 const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -57,7 +58,7 @@ const tagline = cv.tagline.slice(cv.taglineAccent);
 
   <div class="cv__cols">
     <aside class="cv__side">
-      <img class="cv__photo" src="/photo.jpg" alt="" />
+      <img class="cv__photo" src={url('photo.jpg')} alt="" />
 
       <section class="cv__block">
         <h2><Icon name="user" /> Profil</h2>

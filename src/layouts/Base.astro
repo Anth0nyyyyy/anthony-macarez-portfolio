@@ -4,6 +4,7 @@ import '@fontsource/big-shoulders-display/700';
 import '@fontsource/big-shoulders-display/800';
 import '@fontsource-variable/instrument-sans/wght';
 import '@fontsource-variable/instrument-sans/wght-italic.css';
+import { url } from '../lib/url';
 
 interface Props {
   title: string;
@@ -17,7 +18,7 @@ const { title } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="theme-color" content="#0e0c0b" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
     <slot name="head" />
     {/*
       .motion active les états de départ des animations (voir base.css). Posée ici, avant l'affichage,
