@@ -1,0 +1,25 @@
+---
+// Une passion par colonne, chacune avec un petit dessin en code (passions.css, et HandBall pour le ballon).
+import HandBall from '../components/HandBall.astro';
+import { cv } from '../data/cv';
+import { site } from '../data/site';
+---
+<section id="passions" class="block container">
+  <header class="block__head" data-reveal>
+    <h2>{site.passions.title}</h2>
+    <p>{site.passions.intro}</p>
+  </header>
+  <ul class="passions" data-reveal>
+    {cv.passions.map((p) => (
+      <li>
+        <div class={`art art--${p.id}`} aria-hidden="true">
+          <i />
+          <i />
+          {p.id === 'hand' && <HandBall />}
+        </div>
+        <h3>{p.name}</h3>
+        <p>{p.text}</p>
+      </li>
+    ))}
+  </ul>
+</section>

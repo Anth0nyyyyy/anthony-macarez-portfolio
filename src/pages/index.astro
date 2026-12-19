@@ -1,0 +1,70 @@
+---
+// Le portfolio. Chaque section est un composant .astro : rendu en HTML au build,
+// avec une balise <script> seulement là où quelque chose bouge.
+import Base from '../layouts/Base.astro';
+import '../styles/index.css';
+import { site } from '../data/site';
+
+import ConsoleGuard from '../components/ConsoleGuard.astro';
+import ErenTitan from '../components/ErenTitan.astro';
+import HollowPurple from '../components/HollowPurple.astro';
+import Intro from '../components/Intro.astro';
+import KonamiToast from '../components/KonamiToast.astro';
+import PrintCv from '../components/PrintCv.astro';
+import ProjectPeek from '../components/ProjectPeek.astro';
+import SpaceBg from '../components/SpaceBg.astro';
+import Contact from '../sections/Contact.astro';
+import Hero from '../sections/Hero.astro';
+import Nav from '../sections/Nav.astro';
+import Parcours from '../sections/Parcours.astro';
+import Passions from '../sections/Passions.astro';
+import Projects from '../sections/Projects.astro';
+import Terminal from '../sections/Terminal.astro';
+
+---
+<Base title={site.title}>
+  <Fragment slot="head">
+    <meta name="description" content={site.description} />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.ogDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anth0nyyyyy.github.io/" />
+    <meta property="og:image" content="https://anth0nyyyyy.github.io/photo.jpg" />
+    <meta property="og:image:width" content="400" />
+    <meta property="og:image:height" content="400" />
+    <meta name="twitter:card" content="summary" />
+  </Fragment>
+
+  <Intro />
+  <div class="screen">
+    <SpaceBg />
+    <ProjectPeek />
+    <a class="skip-link" href="#projets">Aller au contenu</a>
+    <Nav />
+    <main id="top">
+      <Hero />
+      <Projects />
+      <Parcours />
+      <Passions />
+      <Terminal />
+    </main>
+    <Contact />
+  </div>
+  <KonamiToast />
+  <HollowPurple />
+  <ErenTitan />
+  <ConsoleGuard />
+  <PrintCv />
+</Base>
+
+<script>
+  import { initReveal } from '../scripts/reveal';
+  import { fullName } from '../lib/format';
+
+  initReveal();
+
+  // Le navigateur propose le titre de la page comme nom du PDF : on le change le temps de l'impression.
+  const original = document.title;
+  window.addEventListener('beforeprint', () => (document.title = `CV ${fullName}`));
+  window.addEventListener('afterprint', () => (document.title = original));
+</script>

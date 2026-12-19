@@ -1,0 +1,23 @@
+---
+// Aperçu des projets : au survol d'un projet ([data-shot]), sa capture suit la souris (scripts/project-peek.ts).
+// Les images sont dans un <template> : rien n'est téléchargé sur mobile ou sans souris.
+import { shots } from '../lib/shots';
+---
+{Object.keys(shots).length > 0 && (
+  <template data-peek>
+    <div class="peek" aria-hidden="true">
+      {Object.entries(shots).map(([name, url]) => <img src={url} alt="" data-name={name} decoding="async" />)}
+    </div>
+  </template>
+)}
+
+<script>
+  import { initProjectPeek } from '../scripts/project-peek';
+
+  const tpl = document.querySelector<HTMLTemplateElement>('[data-peek]');
+  if (tpl && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    tpl.replaceWith(tpl.content);
+    const el = document.querySelector<HTMLElement>('.peek');
+    if (el) initProjectPeek(el);
+  }
+</script>

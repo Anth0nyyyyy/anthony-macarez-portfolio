@@ -1,0 +1,44 @@
+---
+import { cv, type Experience } from '../data/cv';
+import { site } from '../data/site';
+import LinkedText from '../components/LinkedText.astro';
+import { idx } from '../lib/motion';
+import { list } from '../lib/format';
+import { shotUrl } from '../lib/shots';
+---
+<section id="projets" class="block container">
+  <header class="block__head" data-reveal>
+    <h2>{site.projects.title}</h2>
+    <p>{site.projects.intro}</p>
+  </header>
+
+  {cv.experiences.map((xp) => (
+    <article class="client" data-reveal>
+      <div class="client__head">
+        <h3>
+          <a class="client__link" href={xp.url} target="_blank" rel="noreferrer">
+            {xp.company} <span aria-hidden="true">↗</span>
+          </a>
+        </h3>
+        <p>{xp.role}, {xp.context.toLowerCase()}</p>
+        <p class="client__period">{xp.period}</p>
+        <p class="client__stack">Avec {list(xp.stack)}.</p>
+      </div>
+      <ul class="client__works">
+        {xp.projects.map((p: Experience['projects'][number]) => (
+          <li class="work" data-reveal data-shot={shotUrl(p.shot) ? p.shot : undefined}>
+            <h4>{p.name}</h4>
+            <div>
+              <p class="work__pitch">{p.pitch}</p>
+              {[...p.points, ...(p.details ?? [])].map((pt, i) => (
+                <p style={idx(i + 1)}>
+                  <LinkedText text={pt} />
+                </p>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </article>
+  ))}
+</section>

@@ -1,0 +1,32 @@
+---
+import { cv } from '../data/cv';
+import Icon from './Icon.astro';
+---
+<button type="button" class="btn" data-copy-email={cv.email} aria-live="polite">
+  <Icon name="copy" /> Copier l’adresse
+</button>
+{/* contenu affiché après la copie ; un <template> n'est jamais affiché tel quel */}
+<template data-copy-done>
+  <Icon name="check" /> Adresse copiée
+</template>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+  const done = document.querySelector<HTMLTemplateElement>('[data-copy-done]');
+  if (btn && done) {
+    const idleHtml = btn.innerHTML;
+    let timer = 0;
+
+    btn.addEventListener('click', async () => {
+      const email = btn.dataset.copyEmail ?? '';
+      try {
+        await navigator.clipboard.writeText(email);
+        btn.innerHTML = done.innerHTML;
+        clearTimeout(timer);
+        timer = window.setTimeout(() => (btn.innerHTML = idleHtml), 2200);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  }
+</script>

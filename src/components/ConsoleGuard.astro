@@ -1,0 +1,27 @@
+---
+// Blague : « accès à la console interdit ». Les raccourcis sont refusés deux fois, la troisième passe.
+// Ce n'est pas une protection (le menu du navigateur ouvre toujours la console), et ce n'est pas le but.
+---
+<script>
+  import { consoleGuard } from '../data/fun';
+  import { toaster } from '../scripts/toast';
+
+  const REFUS = consoleGuard.refusals;
+
+  const isConsoleKey = (e: KeyboardEvent) => {
+    const k = e.key.toLowerCase();
+    // Windows/Linux : F12 ou Ctrl+Maj+I/J/C ; Mac : Cmd+Option+I/J/C
+    return k === 'f12' || (e.ctrlKey && e.shiftKey && 'ijc'.includes(k)) || (e.metaKey && e.altKey && ['keyi', 'keyj', 'keyc'].includes(e.code.toLowerCase()));
+  };
+
+  console.log(`%c${consoleGuard.banner}`, 'font: 800 42px sans-serif; color: #d9a548');
+  console.log(consoleGuard.message);
+
+  const show = toaster();
+  let count = 0;
+  window.addEventListener('keydown', (e) => {
+    if (!isConsoleKey(e) || e.repeat || count >= REFUS.length) return;
+    e.preventDefault();
+    show(REFUS[count++]);
+  });
+</script>

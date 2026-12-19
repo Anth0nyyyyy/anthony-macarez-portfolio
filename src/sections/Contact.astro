@@ -1,0 +1,58 @@
+---
+import { cv } from '../data/cv';
+import { site } from '../data/site';
+import CopyEmail from '../components/CopyEmail.astro';
+import Icon from '../components/Icon.astro';
+import Throwable from '../components/Throwable.astro';
+import { idx } from '../lib/motion';
+import { cvPdf, fullName } from '../lib/format';
+---
+<section id="contact" class="contact">
+  <div class="container">
+    <h2 class="contact__title" data-reveal>
+      {site.contact.title.map((line, i, all) => (
+        <span style={idx(i)}>
+          {line}
+          {i === all.length - 1 && <Fragment>&nbsp;<Throwable class="qmark">?</Throwable></Fragment>}
+        </span>
+      ))}
+    </h2>
+    <div class="contact__grid" data-reveal>
+      <div>
+        <a class="contact__email" href={`mailto:${cv.email}`}>{cv.email}</a>
+        <p class="contact__text">{cv.contactLine}</p>
+        <div class="contact__actions">
+          <CopyEmail />
+          <a class="btn" href={cv.linkedin} target="_blank" rel="noreferrer">
+            <Icon name="linkedin" /> LinkedIn
+          </a>
+          <a class="btn" href={cv.github} target="_blank" rel="noreferrer">
+            <Icon name="github" /> GitHub
+          </a>
+        </div>
+      </div>
+      <div class="contact__looking">
+        <h3>{site.contact.lookingForTitle}</h3>
+        <p>{cv.lookingFor}</p>
+      </div>
+    </div>
+  </div>
+  <footer class="container footer">
+    <span>© <span data-year>{new Date().getFullYear()}</span> {fullName}</span>
+    <a class="link-btn" href="/mentions-legales.html">Mentions légales</a>
+    <a class="link-btn" href="/confidentialite.html">Confidentialité</a>
+    <a class="link-btn" href={cvPdf} target="_blank" rel="noreferrer">
+      <Icon name="printer" /> Voir le CV en PDF
+    </a>
+  </footer>
+</section>
+
+<script>
+  import { makeThrowable } from '../scripts/throwable';
+
+  document.querySelectorAll<HTMLElement>('[data-throwable]').forEach(makeThrowable);
+
+  // L'année est écrite au build ; on la recale au cas où le site n'a pas été reconstruit depuis le 1er janvier.
+  const year = document.querySelector('[data-year]');
+  if (year) year.textContent = String(new Date().getFullYear());
+</script>

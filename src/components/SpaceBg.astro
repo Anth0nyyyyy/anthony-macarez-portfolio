@@ -1,0 +1,13 @@
+---
+// Fond « espace » : ciel d'étoiles fixe derrière la page (animation dans scripts/space-bg.ts).
+---
+<div class="space" aria-hidden="true">
+  <canvas></canvas>
+</div>
+
+<script>
+  import { initSpaceBg } from '../scripts/space-bg';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('.space canvas');
+  if (canvas) initSpaceBg(canvas);
+</script>

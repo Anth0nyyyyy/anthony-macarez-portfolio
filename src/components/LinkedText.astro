@@ -1,0 +1,14 @@
+---
+// Affiche un texte en transformant en liens les noms listés dans cv.links.
+import { cv } from '../data/cv';
+
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const names = Object.keys(cv.links);
+const parts = names.length ? text.split(new RegExp(`(${names.map(escape).join('|')})`)) : [text];
+---
+{parts.map((part) => (cv.links[part] ? <a class="text-link" href={cv.links[part]} target="_blank" rel="noreferrer">{part}</a> : part))}

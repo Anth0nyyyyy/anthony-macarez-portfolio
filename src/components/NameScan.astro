@@ -1,0 +1,11 @@
+---
+// Balayage du hero : le nom et la photo passent en caractères (logique dans scripts/name-scan.ts).
+---
+<canvas class="hero__scan" aria-hidden="true"></canvas>
+
+<script>
+  import { initNameScan } from '../scripts/name-scan';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('.hero__scan');
+  if (canvas) initNameScan(canvas);
+</script>

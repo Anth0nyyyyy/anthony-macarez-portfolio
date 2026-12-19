@@ -61,6 +61,6 @@ img { display: block; max-width: 100%; }
 
 /* ANIMATIONS
    Discrètes et jouées une fois : au chargement (hero) ou quand un bloc [data-reveal] entre à l'écran
-   (useReveal lui ajoute .is-in). Les animations des blocs sont en pause tant que .is-in n'est pas là,
+   (scripts/reveal.ts lui ajoute .is-in). Les animations des blocs sont en pause tant que .is-in n'est pas là,
    avec fill-mode backwards : l'état de départ ne s'applique que pendant l'attente.
-   Tout dépend de .motion (posée par useReveal) et de prefers-reduced-motion: no-preference. */
+   Tout dépend de .motion (posée par le layout Base.astro) et de prefers-reduced-motion: no-preference. */

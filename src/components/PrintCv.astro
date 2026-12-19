@@ -1,0 +1,150 @@
+---
+// Version A4 du CV, fond sombre : cachée à l'écran, affichée seulement à l'impression (print.css).
+// Tout est calculé au build, QR code compris : rien de tout ça n'arrive dans le JavaScript du navigateur.
+import qrcode from 'qrcode-generator';
+import { cv, type Experience } from '../data/cv';
+import Icon from './Icon.astro';
+import LinkedText from './LinkedText.astro';
+
+const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
+// Le QR code mène au site en production s'il est renseigné, sinon au portfolio.
+// Un carré par module foncé, 4 modules de marge blanche autour.
+const qr = qrcode(0, 'M');
+qr.addData(cv.liveSite || cv.portfolio);
+qr.make();
+const n = qr.getModuleCount();
+let qrPath = '';
+for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) qrPath += `M${c} ${r}h1v1h-1z`;
+
+const taglineAccent = cv.tagline.slice(0, cv.taglineAccent);
+const tagline = cv.tagline.slice(cv.taglineAccent);
+---
+<article class="cv">
+  <header class="cv__head">
+    <div>
+      <h1 class="cv__name">{cv.firstName} <span>{cv.lastName}</span></h1>
+      <p class="cv__title">{cv.title}</p>
+      <p class="cv__tagline">
+        {'< '}<span>{taglineAccent.join(' · ')}</span> · {tagline.join(' · ')}{' />'}
+      </p>
+      <span class="cv__bar"></span>
+      <div class="cv__contact">
+        <ul>
+          <li><Icon name="pin" /> {cv.location}</li>
+          <li><Icon name="phone" /> {cv.phone}</li>
+          <li><Icon name="mail" /> {cv.email}</li>
+        </ul>
+        <ul>
+          <li><Icon name="github" /> {host(cv.github)}</li>
+          <li><Icon name="linkedin" /> {host(cv.linkedin)}</li>
+          <li><Icon name="car" /> {cv.license}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cv__qrcard">
+      <svg class="cv__qr" viewBox={`-4 -4 ${n + 8} ${n + 8}`} shape-rendering="crispEdges" aria-hidden="true">
+        <rect x={-4} y={-4} width={n + 8} height={n + 8} fill="#fff" />
+        <path d={qrPath} fill="#000" />
+      </svg>
+      <p class="cv__qrlabel">Scannez pour plus de détails</p>
+      <p class="cv__qrsub">React · TypeScript</p>
+    </div>
+  </header>
+
+  <div class="cv__cols">
+    <aside class="cv__side">
+      <img class="cv__photo" src="/photo.jpg" alt="" />
+
+      <section class="cv__block">
+        <h2><Icon name="user" /> Profil</h2>
+        <p class="cv__profile">{cv.about} Je cherche {lowerFirst(cv.lookingFor)}</p>
+      </section>
+
+      <section class="cv__block">
+        <h2><Icon name="code" /> Compétences</h2>
+        {cv.skills.map((g) => (
+          <div class="cv__skills">
+            <h3>{g.label}</h3>
+            <ul class="cv__pills">
+              {g.items.map((s) => <li class={s.highlight ? 'is-main' : undefined}>{s.name}</li>)}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      <section class="cv__block">
+        <h2><Icon name="globe" /> Langues</h2>
+        <ul class="cv__langs">
+          {cv.languages.map((l) => (
+            <li>
+              <span>{l.name} · {l.short}</span>
+              <span class="cv__meter"><span style={`width: ${l.bar * 100}%`}></span></span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </aside>
+
+    <div class="cv__main">
+      <section class="cv__block">
+        <h2><Icon name="briefcase" /> Expérience &amp; projets</h2>
+        {cv.experiences.map((xp) => (
+          <div class="cv__xp">
+            <div class="cv__line">
+              <h3>{xp.role}</h3>
+              <span class="cv__date">{xp.period}</span>
+            </div>
+            <p class="cv__where">{xp.company} · {xp.context.toLowerCase()}</p>
+            {xp.projects.map((p: Experience['projects'][number]) => (
+              <div class="cv__project">
+                <h4>
+                  {p.name}
+                  {p.context && <span> · {p.context}</span>}
+                </h4>
+                <ul class="cv__bullets">
+                  {p.points.map((pt) => <li><LinkedText text={pt} /></li>)}
+                </ul>
+              </div>
+            ))}
+            <p class="cv__stack">{xp.stack.join(' · ')}</p>
+          </div>
+        ))}
+      </section>
+
+      <section class="cv__block">
+        <h2><Icon name="cap" /> Formation</h2>
+        {cv.education.map((e) => (
+          <div class="cv__edu">
+            <div class="cv__line">
+              <h3>{e.title}</h3>
+              <span class="cv__date">{e.period}</span>
+            </div>
+            <p class="cv__where">
+              {e.school}
+              {e.detail && ` · ${e.detail.toLowerCase()}`}
+            </p>
+          </div>
+        ))}
+      </section>
+
+      <section class="cv__block">
+        <h2><Icon name="heart" /> Centres d’intérêt</h2>
+        <ul class="cv__interests">
+          {cv.interests.map((i) => (
+            <li>
+              <Icon name={i.name === 'Handball' ? 'ball' : 'gamepad'} size={22} />
+              <div>
+                <b>{i.name}</b>
+                <p>{capitalize(i.detail)}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </div>
+</article>

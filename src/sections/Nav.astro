@@ -1,0 +1,57 @@
+---
+import { site } from '../data/site';
+import { fullName } from '../lib/format';
+---
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="nav__brand" href="#top">
+      <img src="/logo.svg" alt="" width="40" height="24" />
+      {fullName}
+    </a>
+    <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Ouvrir le menu">
+      <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <nav id="nav-links" class="nav__links" aria-label="Sections">
+      {site.nav.map((s) => <a href={`#${s.id}`}>{s.label}</a>)}
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Menu mobile
+  const toggle = document.querySelector<HTMLButtonElement>('.nav__toggle')!;
+  const burger = toggle.querySelector('.burger')!;
+  const links = document.getElementById('nav-links')!;
+  const setOpen = (open: boolean) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    burger.classList.toggle('is-open', open);
+    links.classList.toggle('open', open);
+  };
+  toggle.addEventListener('click', () => setOpen(!links.classList.contains('open')));
+  links.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('a')) setOpen(false);
+  });
+
+  // Lien souligné : la section qui traverse une bande au tiers de l'écran.
+  // « accueil » n'a pas de lien : en haut de page, aucun lien n'est souligné.
+  const anchors = [...links.querySelectorAll<HTMLAnchorElement>('a')];
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        for (const a of anchors) {
+          const on = a.hash === `#${e.target.id}`;
+          a.classList.toggle('is-active', on);
+          if (on) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        }
+      }
+    },
+    { rootMargin: '-35% 0px -60% 0px' },
+  );
+  for (const id of ['accueil', ...anchors.map((a) => a.hash.slice(1))]) {
+    const el = document.getElementById(id);
+    if (el) io.observe(el);
+  }
+</script>

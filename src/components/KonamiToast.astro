@@ -1,0 +1,26 @@
+---
+// Message affiché quelques secondes quand on tape le code Konami : ↑ ↑ ↓ ↓ ← → ← → B A.
+import Icon from './Icon.astro';
+import { konami } from '../data/fun';
+---
+<template data-konami>
+  <Icon name="gamepad" size={18} /> {konami}
+</template>
+
+<script>
+  import { toaster } from '../scripts/toast';
+
+  const KONAMI = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
+  const message = document.querySelector<HTMLTemplateElement>('[data-konami]')!;
+  const show = toaster();
+
+  let pos = 0;
+  window.addEventListener('keydown', (e) => {
+    const k = e.key.toLowerCase();
+    pos = k === KONAMI[pos] ? pos + 1 : k === KONAMI[0] ? 1 : 0;
+    if (pos === KONAMI.length) {
+      pos = 0;
+      show(message.content.cloneNode(true) as DocumentFragment);
+    }
+  });
+</script>

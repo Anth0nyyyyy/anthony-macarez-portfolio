@@ -1,0 +1,33 @@
+---
+// Petite console pour faire connaissance.
+// Textes : data/fun.ts ; réponses : lib/terminal.ts ; affichage et saisie : scripts/terminal.ts.
+import { terminal } from '../data/fun';
+import { site } from '../data/site';
+---
+<section id="console" class="block container">
+  <header class="block__head" data-reveal>
+    <h2>{site.console.title}</h2>
+    <p>{site.console.intro}</p>
+  </header>
+
+  <div class="term" data-reveal>
+    <div class="term__screen">
+      <p class="term__hello">{terminal.hello}</p>
+      <div aria-live="polite" data-log></div>
+      <form class="term__line">
+        <span aria-hidden="true">&gt;</span>
+        <input aria-label="Commande" autocomplete="off" autocapitalize="none" spellcheck="false" />
+      </form>
+    </div>
+    <div class="term__chips">
+      {terminal.chips.map((c) => <button type="button" data-cmd={c}>{c}</button>)}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initTerminal } from '../scripts/terminal';
+
+  const root = document.querySelector<HTMLElement>('#console .term');
+  if (root) initTerminal(root);
+</script>

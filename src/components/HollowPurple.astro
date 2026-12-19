@@ -1,0 +1,22 @@
+---
+// Easter egg JJK : le « Hollow Purple » de Gojo (animation dans scripts/hollow-purple.ts).
+// Déclencheurs : taper « gojo », ou cliquer 5 fois vite sur la photo. Échap ou un clic l'interrompt.
+---
+<script>
+  import { playHollowPurple } from '../scripts/hollow-purple';
+  import { onTyped, overlay } from '../scripts/overlay';
+
+  const TAPS = 5;
+  const fire = overlay(playHollowPurple);
+  onTyped('gojo', fire);
+
+  let taps: number[] = [];
+  window.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('.hero__photo')) return;
+    taps = [...taps.filter((t) => e.timeStamp - t < 2000), e.timeStamp];
+    if (taps.length >= TAPS) {
+      taps = [];
+      fire();
+    }
+  });
+</script>

@@ -1,6 +1,6 @@
 name: CI
 
-# Vérifie à chaque push et pull request que le site compile (tsc + vite build).
+# Vérifie à chaque push et pull request que le site compile (astro check + astro build).
 # Le site construit est téléchargeable dans l'onglet Actions (artifact « site »).
 on:
   push:

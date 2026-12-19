@@ -1,0 +1,10 @@
+---
+// Élément qu'on attrape à la souris ou au doigt et qu'on lance (logique dans scripts/throwable.ts).
+// Pas de <script> ici : Astro le placerait à l'endroit du composant, donc au milieu d'un titre.
+// La section qui l'utilise appelle makeThrowable (voir Contact.astro).
+interface Props {
+  class: string;
+}
+const { class: className } = Astro.props;
+---
+<span class={className} data-throwable><slot /></span>

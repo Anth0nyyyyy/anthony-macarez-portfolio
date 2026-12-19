@@ -1,0 +1,10 @@
+---
+// Easter egg SNK : l'éclair de la transformation d'Eren (animation dans scripts/eren-titan.ts).
+// Déclencheur : taper « eren ». Échap ou un clic l'interrompt.
+---
+<script>
+  import { playErenTitan } from '../scripts/eren-titan';
+  import { onTyped, overlay } from '../scripts/overlay';
+
+  onTyped('eren', overlay(playErenTitan));
+</script>

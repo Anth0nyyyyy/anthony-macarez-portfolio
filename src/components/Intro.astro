@@ -1,0 +1,43 @@
+---
+// Ouverture : un trait ocre traverse l'écran, puis la page s'ouvre en deux.
+// Une fois par visite (sessionStorage), jamais avec « réduire les animations ». Un clic l'écourte.
+// Pendant le trait, .intro-hold met en pause les animations du hero pour qu'elles jouent à l'ouverture.
+//
+// Le script est « is:inline » : il tourne tout de suite, pendant la lecture du HTML, avant que le hero
+// soit affiché. Un script normal (différé) laisserait voir la page une fraction de seconde avant l'intro.
+---
+<div class="intro" data-phase="line" aria-hidden="true" hidden>
+  <span class="intro__half intro__half--top"></span>
+  <span class="intro__half intro__half--bottom"></span>
+  <span class="intro__line"></span>
+</div>
+<script is:inline>
+  (() => {
+    const KEY = 'intro-vue';
+    const LINE_MS = 750;
+    const OPEN_MS = 800;
+    const intro = document.currentScript.previousElementSibling;
+    let play = false;
+    try {
+      play = !matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem(KEY);
+      if (play) sessionStorage.setItem(KEY, '1');
+    } catch {
+      /* navigation privée stricte : pas d'intro */
+    }
+    if (!play) return intro.remove();
+
+    const root = document.documentElement;
+    root.classList.add('intro-hold');
+    intro.hidden = false;
+    let opened = false;
+    const open = () => {
+      if (opened) return;
+      opened = true;
+      root.classList.remove('intro-hold');
+      intro.dataset.phase = 'open';
+      setTimeout(() => intro.remove(), OPEN_MS);
+    };
+    intro.addEventListener('click', open);
+    setTimeout(open, LINE_MS);
+  })();
+</script>
