@@ -1,6 +1,6 @@
 # Portfolio — Anthony Macarez
 
-Mon site perso : https://anth0nyyyyy.github.io/
+Mon site perso : https://anth0nyyyyy.github.io/anthony-macarez-portfolio/
 
 Une seule page avec mes projets, mon parcours et un CV imprimable. Fait avec Astro et TypeScript, sans framework côté navigateur : les pages sont générées en HTML au build, et seules les parties qui bougent envoient un peu de JavaScript.
 

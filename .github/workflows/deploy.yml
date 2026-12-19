@@ -1,6 +1,6 @@
 name: Deploy to GitHub Pages
 
-# Chaque push sur main met le site en ligne : https://anth0nyyyyy.github.io/
+# Chaque push sur main met le site en ligne : https://anth0nyyyyy.github.io/anthony-macarez-portfolio/
 # Relance manuelle possible : onglet Actions → Deploy to GitHub Pages → Run workflow.
 on:
   push:

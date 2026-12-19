@@ -34,7 +34,7 @@ export const consoleGuard = {
     'Bon, tu es têtu. Refais le raccourci et entre, on recrute des gens comme toi.',
   ],
   banner: 'ACCÈS INTERDIT',
-  message: 'Tu es dans les vestiaires. Pas besoin de fouiller, tout le code est public :\nhttps://github.com/Anth0nyyyyy/anth0nyyyyy.github.io\nUne question ? antho.mcrz@gmail.com',
+  message: 'Tu es dans les vestiaires. Pas besoin de fouiller, tout le code est public :\nhttps://github.com/Anth0nyyyyy/anthony-macarez-portfolio\nUne question ? antho.mcrz@gmail.com',
 };
 
 export const konami = 'Code Konami activé : +30 vies.';
