@@ -35,7 +35,7 @@ export const site = {
   },
   contact: {
     // Une ligne par morceau du grand titre ; un « ? » qu'on peut lancer à la souris suit la dernière.
-    title: ['Un stage,', 'un poste,', 'un projet'],
+    title: ['Un job étudiant,', 'un emploi,', 'un projet'],
     lookingForTitle: 'Ce que je cherche',
   },
 };
