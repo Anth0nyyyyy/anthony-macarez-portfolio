@@ -50,3 +50,19 @@
 @media (max-width: 720px) {
   .passions { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* le ballon est un bouton : un clic ouvre la photo en match */
+.art__btn { all: unset; position: absolute; inset: 0; cursor: pointer; }
+.art__btn:focus-visible .ball { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 50%; }
+
+.match { margin: auto; padding: 0; border: 1px solid var(--line-2); border-left: 3px solid var(--accent); background: var(--black); overflow: visible; }
+.match::backdrop { background: rgba(0, 0, 0, .78); }
+.match img { display: block; width: auto; height: auto; max-width: 92vw; max-height: 86vh; cursor: zoom-out; }
+.match__close {
+  position: absolute; top: -14px; right: -14px; width: 32px; height: 32px; border: 1px solid var(--line-2); border-radius: 50%;
+  background: var(--black); color: var(--text); font-size: 20px; line-height: 1; cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .match[open] { animation: match-in .35s var(--spring); }
+  @keyframes match-in { from { opacity: 0; scale: .92; } }
+}

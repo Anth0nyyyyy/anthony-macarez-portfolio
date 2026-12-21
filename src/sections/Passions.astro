@@ -1,6 +1,8 @@
 ---
 // Une passion par colonne, chacune avec un petit dessin en code (passions.css, et HandBall pour le ballon).
+// Un clic sur le ballon ouvre une photo en match.
 import HandBall from '../components/HandBall.astro';
+import match from '../assets/handball.jpg';
 import { cv } from '../data/cv';
 import { site } from '../data/site';
 ---
@@ -12,14 +14,30 @@ import { site } from '../data/site';
   <ul class="passions" data-reveal>
     {cv.passions.map((p) => (
       <li>
-        <div class={`art art--${p.id}`} aria-hidden="true">
-          <i />
-          <i />
-          {p.id === 'hand' && <HandBall />}
+        <div class={`art art--${p.id}`}>
+          <i aria-hidden="true" />
+          <i aria-hidden="true" />
+          {p.id === 'hand' && (
+            <button class="art__btn" type="button" aria-label="Voir une photo en match" data-match-open>
+              <HandBall />
+            </button>
+          )}
         </div>
         <h3>{p.name}</h3>
         <p>{p.text}</p>
       </li>
     ))}
   </ul>
+
+  <dialog class="match" data-match aria-label="Photo en match au HC Mouscron">
+    <img src={match.src} width={match.width} height={match.height} alt="Anthony en match avec le HC Mouscron, maillot n° 15" loading="lazy" decoding="async" />
+    <button class="match__close" type="button" aria-label="Fermer" data-match-close>×</button>
+  </dialog>
 </section>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-match]');
+  document.querySelector('[data-match-open]')?.addEventListener('click', () => dialog?.showModal());
+  // un clic n'importe où (photo, fond ou croix) referme
+  dialog?.addEventListener('click', () => dialog.close());
+</script>
