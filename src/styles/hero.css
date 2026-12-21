@@ -18,6 +18,8 @@
 /* le texte remonte dans le vide laissé sous « Anthony », à gauche de « Macarez » */
 .hero__body { grid-row: 2; align-self: start; position: relative; z-index: 4; max-width: min(40%, 480px); margin-top: calc(var(--name) * -.74); }
 .hero__role { font-size: 21px; font-weight: 600; }
+.hero__seeking { display: inline-block; margin-top: 10px; padding: 4px 10px; border: 1px solid var(--accent); font-size: 14px; font-weight: 600; color: var(--accent); }
+.hero__seeking + .hero__intro { margin-top: 12px; }
 .hero__intro { margin-top: 8px; max-width: 40ch; color: var(--muted); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .hero__where { display: flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 14px; color: var(--muted); }

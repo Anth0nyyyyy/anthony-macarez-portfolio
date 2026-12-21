@@ -3,9 +3,9 @@
 // Les petits libellés d'interface (boutons, textes pour lecteurs d'écran) restent dans les composants.
 
 export const site = {
-  title: 'Anthony Macarez — Développeur Web & Applicatif',
+  title: 'Anthony Macarez — Développeur Full Stack',
   description:
-    "Portfolio d'Anthony Macarez, développeur web et applicatif : quatre projets livrés en production, React, Angular, C#. Handballeur et développeur de jeux.",
+    "Portfolio d'Anthony Macarez, développeur full stack : quatre projets livrés en production, Astro, React, Angular, C#. Handballeur et développeur de jeux.",
   ogDescription: 'C# · EF Core · React · Angular · Mise en production',
 
   // Liens de la barre de navigation : id de la section visée et libellé.

@@ -36,6 +36,7 @@
   .cv__name { font: 700 34pt/1 var(--sans); letter-spacing: -.02em; }
   .cv__name span { color: var(--accent); }
   .cv__title { margin-top: 2mm; font-size: 15pt; font-style: italic; font-weight: 500; }
+  .cv__seeking { display: inline-block; margin-top: 2.2mm; padding: .8mm 2.6mm; border: .3mm solid var(--accent); border-radius: 1.6mm; font-size: 8.6pt; font-weight: 600; }
   .cv__tagline { margin-top: 2.2mm; font-size: 9pt; letter-spacing: .04em; color: var(--soft); }
   .cv__tagline span { color: var(--accent); }
   .cv__bar { display: block; width: 18mm; height: .9mm; margin: 2.4mm 0 3.4mm; background: var(--accent); }
@@ -92,6 +93,8 @@
   .cv__interests { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
   .cv__interests li { display: flex; gap: 3mm; align-items: flex-start; }
   .cv__interests .icon { width: 6mm; height: 6mm; margin-top: .4mm; }
+  .cv__interests .is-wide { grid-column: 1 / -1; }
   .cv__interests b { font-size: 9.4pt; }
+  .cv__interests p b { font-size: inherit; color: var(--ink); }
   .cv__interests p { font-size: 8.4pt; line-height: 1.45; color: var(--soft); }
 }
