@@ -8,7 +8,7 @@ export function overlay(play: Play) {
     if (active) return;
     active = true;
     const cv = document.createElement('canvas');
-    cv.className = 'hollow';
+    cv.className = 'egg';
     cv.setAttribute('aria-hidden', 'true');
     document.body.append(cv);
 

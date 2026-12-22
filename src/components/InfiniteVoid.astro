@@ -1,13 +1,13 @@
 ---
-// Easter egg JJK : le « Hollow Purple » de Gojo (animation dans scripts/hollow-purple.ts).
+// Easter egg JJK : l'extension du territoire de Gojo (animation dans scripts/infinite-void.ts).
 // Déclencheurs : taper « gojo », ou cliquer 5 fois vite sur la photo. Échap ou un clic l'interrompt.
 ---
 <script>
-  import { playHollowPurple } from '../scripts/hollow-purple';
+  import { playInfiniteVoid } from '../scripts/infinite-void';
   import { onTyped, overlay } from '../scripts/overlay';
 
   const TAPS = 5;
-  const fire = overlay(playHollowPurple);
+  const fire = overlay(playInfiniteVoid);
   onTyped('gojo', fire);
 
   let taps: number[] = [];

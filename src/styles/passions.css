@@ -25,7 +25,7 @@
 .art--css i:first-child { left: calc(50% - 58px); background: var(--accent); }
 .art--css i + i { left: calc(50% - 10px); border: 2px solid var(--text); border-radius: 50%; box-sizing: border-box; }
 
-/* animes : le bleu et le rouge, comme dans l'easter egg */
+/* animes : le bleu et le rouge de Gojo, qui fusionnent en violet au survol */
 .art--anime i { top: 55px; width: 40px; height: 40px; border-radius: 50%; transition: translate .7s var(--ease), background-color .5s .3s, box-shadow .5s .3s; }
 .art--anime i:first-child { left: calc(50% - 62px); background: #4696ff; box-shadow: 0 0 30px 6px rgba(70, 150, 255, .55); }
 .art--anime i + i { left: calc(50% + 22px); background: #ff374b; box-shadow: 0 0 30px 6px rgba(255, 55, 75, .55); }

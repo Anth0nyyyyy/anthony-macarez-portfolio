@@ -42,15 +42,9 @@ export const konami = 'Code Konami activé : +30 vies.';
 // Répliques des easter eggs : [texte japonais, traduction].
 type Line = readonly [string, string];
 
-export const hollowPurple: { opening: Line; chant: Line[]; name: Line } = {
-  opening: ['天上天下唯我独尊', 'Entre ciel et terre, je suis le seul digne d’honneur'],
-  chant: [
-    ['九綱', 'Neuf cordes'],
-    ['偏光', 'Lumière polarisée'],
-    ['烏と声明', 'Le corbeau et la déclaration'],
-    ['表裏の間', 'Entre l’endroit et l’envers'],
-  ],
-  name: ['虚式「茈」', 'Technique du vide : Violet'],
+export const infiniteVoid: { expansion: Line; name: Line } = {
+  expansion: ['領域展開', 'Extension du territoire'],
+  name: ['無量空処', 'Vide infini'],
 };
 
 export const erenTitan: { quote: Line } = {
