@@ -3,6 +3,7 @@
 // Déroulé : un œil s'ouvre dans le noir, on plonge dans sa pupille jusqu'à un trou noir qui aspire
 // les mots de la page, puis l'image se fige, se fissure et tombe en éclats sur la page revenue.
 import { infiniteVoid } from '../data/fun';
+import { clamp, easeOut, mix, openStage, span } from './cinema';
 import frag from './infinite-void.frag?raw';
 
 // Moments clés, en secondes
@@ -15,58 +16,12 @@ const SHATTER = 8; // les éclats tombent
 const END = 9.8;
 
 const GLOW = '120, 190, 255';
-const JP = "'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif";
 const TAU = Math.PI * 2;
-
-const clamp = (v: number) => Math.max(0, Math.min(1, v));
-const span = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
-const mix = (a: number, b: number, p: number) => a + (b - a) * p;
-const easeOut = (p: number) => 1 - (1 - p) ** 3;
 
 type Point = { x: number; y: number };
 type Word = { img: HTMLCanvasElement; angle: number; phase: number; speed: number; size: number };
 // Éclat : un triangle autour de son centre, et sa chute
 type Shard = Point & { pts: Point[]; near: number; vx: number; vy: number; spin: number; flip: number; shift: Point; tint: number };
-
-const UNIFORMS = ['uRes', 'uTime', 'uOpen', 'uZoom', 'uDist', 'uWarp'] as const;
-
-// Le décor, rendu par la carte graphique dans son propre canvas. Sans WebGL : null, le fond reste noir.
-function createScene() {
-  const canvas = document.createElement('canvas');
-  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false });
-  // copie 2D de l'image : lire le canvas WebGL est lent, on ne le fait qu'une fois par image
-  const copy = document.createElement('canvas');
-  const copyCtx = copy.getContext('2d', { alpha: false });
-  if (!gl || !copyCtx) return null;
-  const program = gl.createProgram();
-  const add = (type: number, source: string) => {
-    const shader = gl.createShader(type)!;
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    gl.attachShader(program, shader);
-  };
-  // un seul triangle qui déborde de l'écran
-  add(gl.VERTEX_SHADER, '#version 300 es\nvoid main() { gl_Position = vec4(gl_VertexID == 1 ? 3 : -1, gl_VertexID == 2 ? 3 : -1, 0, 1); }');
-  add(gl.FRAGMENT_SHADER, frag);
-  gl.linkProgram(program);
-  gl.useProgram(program);
-  const [uRes, ...rest] = UNIFORMS.map((name) => gl.getUniformLocation(program, name));
-  return {
-    canvas: copy,
-    dispose: () => gl.getExtension('WEBGL_lose_context')?.loseContext(),
-    render(w: number, h: number, ...values: number[]) {
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = copy.width = w;
-        canvas.height = copy.height = h;
-        gl.viewport(0, 0, w, h);
-      }
-      gl.uniform2f(uRes, w, h);
-      rest.forEach((u, i) => gl.uniform1f(u, values[i]));
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      copyCtx.drawImage(canvas, 0, 0);
-    },
-  };
-}
 
 // Un mot dessiné une fois pour toutes, haut de 40 px : étirer une image coûte bien moins que redessiner du texte déformé.
 function wordImage(text: string): HTMLCanvasElement {
@@ -126,30 +81,15 @@ function breakGlass(o: Point, radius: number): Shard[] {
 }
 
 export function playInfiniteVoid(cv: HTMLCanvasElement, stop: () => void): () => void {
-  const ctx = cv.getContext('2d');
-  if (!ctx) return () => {};
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  cv.width = w * dpr;
-  cv.height = h * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const stage = openStage(cv, frag, ['uTime', 'uOpen', 'uZoom', 'uDist', 'uWarp']);
+  if (!stage) return () => {};
+  const { ctx, still, w, h, backdrop, caption, run } = stage;
 
   const cx = w / 2;
   const cy = h / 2;
   const far = Math.hypot(cx, cy);
   const horizon = Math.min(w, h) * 0.27; // bord du trou noir à l'écran
   const base = Math.min(w * 0.08, 64); // taille des kanji
-
-  let scene: ReturnType<typeof createScene> | undefined;
-  // Résolution du décor : 800 000 pixels au plus, réduite en route si la machine peine.
-  let scale = Math.min(dpr, Math.sqrt(8e5 / (w * h)));
-  const bloom = document.createElement('canvas');
-  bloom.width = 96;
-  bloom.height = Math.max(1, Math.round((96 * h) / w));
-  const bctx = bloom.getContext('2d');
-  if (bctx) bctx.imageSmoothingQuality = 'high'; // sinon les traits fins laissent des taches
 
   // Le vide noie l'esprit sous l'information : ici, les projets, compétences et passions de la page.
   const pageWords = Array.from(document.querySelectorAll('main :is(h4, .skill, .passions h3)'), (el) => el.textContent?.trim() ?? '');
@@ -168,33 +108,14 @@ export function playInfiniteVoid(cv: HTMLCanvasElement, stop: () => void): () =>
     ctx.globalAlpha = still ? 1 : span(t, 0, OPEN);
     ctx.fillStyle = '#020308';
     ctx.fillRect(0, 0, w, h);
+    ctx.globalAlpha = 1;
     if (!still && t < OPEN) return;
-    // Compiler le shader fige la page jusqu'à une seconde : on attend que l'écran soit noir, ça ne se voit pas.
-    if (scene === undefined) scene = createScene();
-    if (!scene) return;
     const dive = span(t, DIVE, VOID);
     const lid = 0.3 * easeOut(span(t, OPEN, OPEN + 0.5)) + 0.7 * easeOut(span(t, OPEN + 0.6, OPEN + 1.1));
     const zoom = (1 + 0.1 * span(t, OPEN, DIVE)) * Math.exp(Math.log(70) * dive ** 2.2);
     const dist = mix(70, 13.5, easeOut(span(t, DIVE + 0.3, VOID + 0.5))) - 2.2 * span(t, VOID, CRACK);
     const warp = span(t, DIVE + 0.4, VOID - 0.3) * (1 - span(t, VOID, VOID + 0.9));
-    scene.render(Math.round(w * scale), Math.round(h * scale), t, lid, zoom, dist, warp);
-
-    const shake = still ? 0 : 12 * dive * (1 - span(t, VOID, VOID + 0.6));
-    const x = (Math.random() - 0.5) * shake;
-    const y = (Math.random() - 0.5) * shake;
-    ctx.drawImage(scene.canvas, x - shake, y - shake, w + shake * 2, h + shake * 2);
-    // halo : l'image réduite, multipliée par elle-même pour ne garder que le clair, puis étalée
-    if (bctx) {
-      bctx.globalCompositeOperation = 'source-over';
-      bctx.drawImage(scene.canvas, 0, 0, bloom.width, bloom.height);
-      bctx.globalCompositeOperation = 'multiply';
-      bctx.drawImage(bloom, 0, 0);
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.globalAlpha *= 0.5;
-      ctx.drawImage(bloom, 0, 0, w, h);
-      ctx.globalCompositeOperation = 'source-over';
-    }
-    ctx.globalAlpha = 1;
+    backdrop([t, lid, zoom, dist, warp], still ? 0 : 12 * dive * (1 - span(t, VOID, VOID + 0.6)));
   };
 
   // Les mots tombent en spirale vers l'horizon, étirés par la gravité.
@@ -213,41 +134,6 @@ export function playInfiniteVoid(cv: HTMLCanvasElement, stop: () => void): () =>
       ctx.drawImage(o.img, -o.img.width / 2, -20);
       ctx.restore();
     }
-  };
-
-  // une réplique : kanji, puis la traduction en dessous
-  const caption = (t: number, [kanji, fr]: readonly [string, string], start: number, end: number, size: number) => {
-    const a = Math.min(span(t, start, start + 0.25), 1 - span(t, end - 0.25, end));
-    if (a <= 0) return;
-    const enter = easeOut(span(t, start, start + 0.7));
-    const y = h * 0.84;
-    ctx.save();
-    ctx.globalAlpha = a;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'alphabetic';
-    // un voile sombre derrière le texte, pour le lire sur le disque
-    const veil = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
-    veil.addColorStop(0, 'rgba(2, 3, 8, .8)');
-    veil.addColorStop(1, 'rgba(2, 3, 8, 0)');
-    ctx.save();
-    ctx.translate(cx, y - size * 0.1);
-    ctx.scale(size * 4, size * 1.7);
-    ctx.fillStyle = veil;
-    ctx.fillRect(-1, -1, 2, 2);
-    ctx.restore();
-    ctx.shadowColor = `rgba(${GLOW}, .9)`;
-    ctx.shadowBlur = 26 * dpr;
-    ctx.fillStyle = '#f3f9ff';
-    ctx.font = `600 ${size}px ${JP}`;
-    // les kanji se resserrent en arrivant
-    const gap = size * (1.12 + 0.5 * (1 - enter));
-    [...kanji].forEach((c, i, all) => ctx.fillText(c, cx + (i - (all.length - 1) / 2) * gap, y));
-    ctx.shadowBlur = 0;
-    ctx.fillStyle = 'rgba(225, 236, 248, .85)';
-    const small = Math.max(14, size * 0.26);
-    ctx.font = `500 ${small}px 'Instrument Sans Variable', sans-serif`;
-    ctx.fillText(fr, cx, y + size * 0.3 + small * 1.2);
-    ctx.restore();
   };
 
   const drawShards = (t: number) => {
@@ -290,8 +176,8 @@ export function playInfiniteVoid(cv: HTMLCanvasElement, stop: () => void): () =>
     if (!snap) {
       drawScene(t);
       drawWords(t);
-      caption(t, infiniteVoid.expansion, OPEN + 0.9, DIVE + 0.5, base * 0.8);
-      caption(t, infiniteVoid.name, NAME, END, Math.min(w * 0.13, 100));
+      caption(t, infiniteVoid.expansion, OPEN + 0.9, DIVE + 0.5, base * 0.8, GLOW);
+      caption(t, infiniteVoid.name, NAME, END, Math.min(w * 0.13, 100), GLOW);
       if (still || t < CRACK) return;
       snap = document.createElement('canvas');
       snap.width = cv.width;
@@ -303,48 +189,5 @@ export function playInfiniteVoid(cv: HTMLCanvasElement, stop: () => void): () =>
     drawShards(t);
   };
 
-  const onKey = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') stop();
-  };
-  window.addEventListener('keydown', onKey);
-  window.addEventListener('pointerdown', stop);
-  const cleanup = () => {
-    window.removeEventListener('keydown', onKey);
-    window.removeEventListener('pointerdown', stop);
-    scene?.dispose();
-  };
-
-  // « réduire les animations » : une image fixe du trou noir
-  if (still) {
-    draw(NAME + 1.5);
-    const timer = window.setTimeout(stop, 2500);
-    return () => {
-      cleanup();
-      window.clearTimeout(timer);
-    };
-  }
-
-  let raf = 0;
-  let last = 0;
-  let t = 0;
-  let slow = 0; // durée moyenne d'une image
-  const frame = (now: number) => {
-    // pas borné : la compilation du shader ou un à-coup ne fait pas sauter la scène
-    const dt = Math.min(0.05, (now - (last || now)) / 1000);
-    last = now;
-    t += dt;
-    if (t >= END) return stop();
-    slow = mix(slow, dt, 0.1);
-    if (slow > 0.022 && scale > 0.5) {
-      scale *= 0.8;
-      slow = 0;
-    }
-    draw(t);
-    raf = requestAnimationFrame(frame);
-  };
-  raf = requestAnimationFrame(frame);
-  return () => {
-    cleanup();
-    cancelAnimationFrame(raf);
-  };
+  return run(stop, END, NAME + 1.5, draw);
 }

@@ -47,6 +47,7 @@ export const infiniteVoid: { expansion: Line; name: Line } = {
   name: ['無量空処', 'Vide infini'],
 };
 
-export const erenTitan: { quote: Line } = {
+export const erenTitan: { quote: Line; name: Line } = {
   quote: ['戦わなければ勝てない', 'Si on ne se bat pas, on ne peut pas gagner.'],
+  name: ['地鳴らし', 'Le Grand Terrassement'],
 };
